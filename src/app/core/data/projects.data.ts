@@ -13,6 +13,14 @@ export const PROJECTS: readonly ProjectItem[] = [
       'High-availability Angular frontends paired with .NET Core services and SQL Server for trading-floor operations and downstream regulatory reporting.',
     architecture:
       'Containerized workloads migrating onto Kubernetes with Control-M orchestrating overnight batch dependencies, governed by Azure DevOps, GitLab CI, and SonarQube coverage gates.',
+    caseStudy: {
+      problem:
+        'Trading-floor operations and overnight regulatory reporting require strict auditability, zero-downtime releases, and dependable batch dependency handling.',
+      approach:
+        'Built modular Angular UIs and .NET Core APIs backed by SQL Server, migrating workloads to Kubernetes with Control-M batch scheduling and CI quality gates.',
+      outcome:
+        'Consistent L3 production stability with runbook-backed incident response, segregation of duties, and repeatable SonarQube-gated deployments.',
+    },
     deliveryNotes: [
       'Audit-trailed change controls and segregation of duties across environments',
       'Overnight Control-M batch orchestration feeding downstream regulatory reporting',
@@ -32,6 +40,14 @@ export const PROJECTS: readonly ProjectItem[] = [
       'Network-wide operational dashboards and internal management platforms built for public-sector transit teams using React.js, Node.js, and .NET Core.',
     architecture:
       'Modular TypeScript SPA interfaces backed by RESTful APIs and SQL Server, replacing manual TFS deployments with automated Azure DevOps YAML pipelines.',
+    caseStudy: {
+      problem:
+        'Transit operations relied on fragmented internal tools and manual TFS release handoffs that slowed multi-team delivery.',
+      approach:
+        'Delivered TypeScript/React.js operational dashboards over Node.js and .NET Core APIs, and standardized releases on Azure DevOps YAML pipelines.',
+      outcome:
+        'Unified operational visibility across transit teams and eliminated manual deployment steps with repeatable CI/CD pipelines.',
+    },
     deliveryNotes: [
       'Transitioned manual deployment handoffs into repeatable YAML CI/CD pipelines',
       'Consolidated operational visibility across internal transit network tools',
@@ -51,6 +67,14 @@ export const PROJECTS: readonly ProjectItem[] = [
       'Automated equity screening and portfolio-construction utility for regional equities with repeatable fundamental scoring and CSV export.',
     architecture:
       'Python ingestion pipeline retrieving financial series via Yahoo Finance API, normalizing ratios in Pandas, scoring candidates via multi-factor value weights, and exporting allocation sheets.',
+    caseStudy: {
+      problem:
+        'Manual fundamental screening across regional equities is repetitive and prone to inconsistent weighting across weekly reviews.',
+      approach:
+        'Built a Python + Pandas CLI pipeline that ingests financial data via Yahoo Finance API, normalizes valuation ratios, and applies multi-factor scoring.',
+      outcome:
+        'Repeatable weekly screening workflow producing deterministic portfolio allocation sheets exported directly to CSV.',
+    },
     deliveryNotes: [
       'Multi-factor value scoring across valuation and balance-sheet fundamentals',
       'Deterministic portfolio allocation builder with structured CSV export',
@@ -70,6 +94,14 @@ export const PROJECTS: readonly ProjectItem[] = [
       'Standardized Angular testing configuration and Karma + Jasmine reporting pipeline engineered to satisfy SonarQube quality gates in TFS and CI.',
     architecture:
       'Combines headless Chrome Karma execution with lcov coverage and SonarQube generic execution XML reporters orchestrated via PowerShell and CI steps.',
+    caseStudy: {
+      problem:
+        'Enterprise Angular pipelines frequently fail SonarQube gates due to coverage-path mismatches and non-isolated test configurations.',
+      approach:
+        'Packaged a reusable Karma + Jasmine headless Chrome setup with lcov and generic XML reporters orchestrated through PowerShell and CI.',
+      outcome:
+        'Reliable lcov.info and sonar-report.xml generation across enterprise CI builds with zoneless test isolation and strict zero-any typing.',
+    },
     deliveryNotes: [
       'Produces SonarQube-compatible lcov.info and sonar-report.xml reliably',
       'Enforces zoneless test isolation and strict zero-any type discipline',
@@ -89,6 +121,14 @@ export const PROJECTS: readonly ProjectItem[] = [
       'Zoneless, signals-first Angular 22 + Material 3 portfolio hardened with strict CSP, unprivileged Nginx Alpine hosting, Trivy scanning, and BMAD v7.3.0.',
     architecture:
       'Defense-in-depth security headers enforced across every Nginx location block, non-root read-only container runtime, and traceable BMAD specifications in _bmad-output/.',
+    caseStudy: {
+      problem:
+        'Portfolio sites often accumulate vulnerable dependencies, permissive CSP rules, and undocumented UI decisions.',
+      approach:
+        'Upgraded to zoneless Angular 22 + @angular/build, replaced innerHTML icons with a typed SVG registry, hardened Nginx/Docker, and tracked delivery with BMAD v7.3.0.',
+      outcome:
+        'Zero npm vulnerabilities, Trivy-scanned unprivileged container hosting, strict script-src self CSP, and traceable requirements in _bmad-output/.',
+    },
     deliveryNotes: [
       'Zero bypassSecurityTrustHtml — closed typed SVG IconRegistryService',
       'Unprivileged Nginx 1.27 container dropping all Linux capabilities',

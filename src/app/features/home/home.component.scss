@@ -186,11 +186,30 @@ h1 {
   color: var(--accent-deep);
 }
 
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 14px 0 42px;
+}
+
+.about-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 @media (max-width: 920px) {
   .hero-grid {
     grid-template-columns: 1fr;
     gap: 28px;
   }
+  .about-grid,
   .pathways-grid {
     grid-template-columns: 1fr;
   }

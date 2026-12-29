@@ -47,11 +47,7 @@
             [attr.aria-expanded]="expandedId() === project.id"
             (click)="toggleDetails(project.id)"
           >
-            {{
-              expandedId() === project.id
-                ? 'Hide architecture notes −'
-                : 'Architecture & delivery +'
-            }}
+            {{ expandedId() === project.id ? 'Hide case study −' : 'Case study & architecture +' }}
           </button>
 
           @if (project.repoUrl) {
@@ -64,7 +60,21 @@
 
         @if (expandedId() === project.id) {
           <div class="project-details">
-            <div class="details-label mono">ARCHITECTURE & APPROACH</div>
+            <div class="case-study-grid">
+              <div class="case-block">
+                <div class="details-label mono">PROBLEM</div>
+                <p class="details-text">{{ project.caseStudy.problem }}</p>
+              </div>
+              <div class="case-block">
+                <div class="details-label mono">APPROACH</div>
+                <p class="details-text">{{ project.caseStudy.approach }}</p>
+              </div>
+              <div class="case-block">
+                <div class="details-label mono">OUTCOME</div>
+                <p class="details-text">{{ project.caseStudy.outcome }}</p>
+              </div>
+            </div>
+            <div class="details-label mono">ARCHITECTURE & DELIVERY</div>
             <p class="details-text">{{ project.architecture }}</p>
             <ul class="delivery-list">
               @for (note of project.deliveryNotes; track note) {

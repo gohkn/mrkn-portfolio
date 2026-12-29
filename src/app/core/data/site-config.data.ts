@@ -1,9 +1,30 @@
-import { ContactLink, StatItem } from '../models/era.model';
+import { AboutHighlight, ContactLink, StatItem } from '../models/era.model';
 
 /**
  * Single source of truth for content that appears across multiple components.
  * Edit values here without touching templates.
  */
+
+export const ABOUT_HIGHLIGHTS: readonly AboutHighlight[] = [
+  {
+    label: 'WHAT I BUILD',
+    title: 'Full-Stack Enterprise Systems',
+    description:
+      'Banking-grade Angular and React frontends backed by .NET Core, C#, and SQL Server services designed for auditability and long-term maintainability.',
+  },
+  {
+    label: 'HOW I DELIVER',
+    title: 'Automated Pipelines & Cloud Ops',
+    description:
+      'Containerized workloads on Kubernetes and Docker, overnight Control-M batch orchestration, and CI/CD quality gates with Azure DevOps, GitLab CI, and SonarQube.',
+  },
+  {
+    label: 'WHAT I AM LOOKING FOR',
+    title: 'Senior & Platform Engineering Roles',
+    description:
+      'Teams where system architecture, production reliability, and clear end-to-end ownership from requirements to running code matter.',
+  },
+] as const;
 
 export const SITE_STATS: readonly StatItem[] = [
   { value: '10', suffix: '+', label: 'Years in Production Engineering' },

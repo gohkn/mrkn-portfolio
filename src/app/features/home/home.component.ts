@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 
 import { PROJECTS } from '@core/data/projects.data';
-import { SITE_META, SITE_STATS } from '@core/data/site-config.data';
+import { ABOUT_HIGHLIGHTS, SITE_META, SITE_STATS } from '@core/data/site-config.data';
 import { EraIconColor, IconKey } from '@core/models/era.model';
 import { IconComponent } from '@shared/components/era-card/icon.component';
 import { ProfileCardComponent } from '@shared/components/profile-card/profile-card.component';
@@ -53,6 +53,7 @@ const HOME_PATHWAYS: readonly HomePathway[] = [
   styleUrl: './home.component.scss',
 })
 export class HomeComponent {
+  protected readonly aboutHighlights = ABOUT_HIGHLIGHTS;
   protected readonly stats = SITE_STATS;
   protected readonly meta = SITE_META;
   protected readonly pathways = HOME_PATHWAYS;

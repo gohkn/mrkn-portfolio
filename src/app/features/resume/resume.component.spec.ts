@@ -20,12 +20,14 @@ describe('ResumeComponent', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render all career eras and certifications', () => {
+  it('should render all career eras, certifications, and PDF download link', () => {
     const fixture = TestBed.createComponent(ResumeComponent);
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelectorAll('.timeline-item').length).toBe(ERAS.length);
     expect(el.querySelectorAll('.cert-row').length).toBe(CERTIFICATIONS.length);
+    const pdfLink = el.querySelector('a[href="khai-ning-resume.pdf"]');
+    expect(pdfLink).toBeTruthy();
   });
 
   it('should invoke window.print on printResume()', () => {

@@ -91,6 +91,7 @@ export class IconRegistryService {
       'M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z',
       'M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z',
     ],
+    download: ['M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'm7 10 5 5 5-5', 'M12 15V3'],
   };
 
   getPaths(key: IconKey): readonly string[] {

@@ -44,6 +44,7 @@ describe('IconRegistryService', () => {
       'sparkles',
       'home',
       'book',
+      'download',
     ];
     for (const key of keys) {
       const paths = service.getPaths(key);

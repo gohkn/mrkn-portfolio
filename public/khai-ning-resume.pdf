@@ -1,0 +1,139 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 3382 >>
+stream
+BT
+/F2 18 Tf
+1 0 0 1 48 752 Tm
+(Khai Ning \(Mr KN\)) Tj
+/F2 11 Tf
+1 0 0 1 48 730 Tm
+(Senior Full-Stack Engineer | 10+ Years Experience) Tj
+/F1 9.5 Tf
+1 0 0 1 48 715 Tm
+(kn.code.dev@gmail.com  |  linkedin.com/in/gohkhaining  |  github.com/gohkn) Tj
+/F2 11 Tf
+1 0 0 1 48 697 Tm
+(SUMMARY) Tj
+/F1 9.5 Tf
+1 0 0 1 48 682 Tm
+(Senior full-stack engineer with over a decade delivering banking-grade Angular and React) Tj
+/F1 9.5 Tf
+1 0 0 1 48 669 Tm
+(frontends, .NET Core / C# APIs, SQL Server data layers, and containerized Kubernetes /) Tj
+/F1 9.5 Tf
+1 0 0 1 48 656 Tm
+(Control-M production pipelines across investment banking, public-sector transit, and) Tj
+/F1 9.5 Tf
+1 0 0 1 48 643 Tm
+(enterprise platforms.) Tj
+/F2 11 Tf
+1 0 0 1 48 622 Tm
+(EXPERIENCE & ENGINEERING BUILDS) Tj
+/F2 10 Tf
+1 0 0 1 48 607 Tm
+(2022 - Now | Investment Banking ? Trading-Floor & Batch Systems) Tj
+/F1 9.2 Tf
+1 0 0 1 48 593 Tm
+(Delivering and supporting high-availability trading-floor applications \(Angular, .NET Core,) Tj
+/F1 9.2 Tf
+1 0 0 1 48 580.5 Tm
+(SQL Server\) while migrating workloads onto Kubernetes and orchestrating overnight batch) Tj
+/F1 9.2 Tf
+1 0 0 1 48 568.0 Tm
+(dependencies via Control-M, Azure DevOps, GitLab CI, and SonarQube.) Tj
+/F2 10 Tf
+1 0 0 1 48 550.5 Tm
+(2018 - 2022 | Public-Sector Transit ? Operational Dashboards & CI/CD) Tj
+/F1 9.2 Tf
+1 0 0 1 48 536.5 Tm
+(Built operational dashboards and internal platforms across React.js, Node.js, and .NET Core) Tj
+/F1 9.2 Tf
+1 0 0 1 48 524.0 Tm
+(on SQL Server, transitioning manual TFS deployments into automated Azure DevOps YAML) Tj
+/F1 9.2 Tf
+1 0 0 1 48 511.5 Tm
+(pipelines.) Tj
+/F2 10 Tf
+1 0 0 1 48 494.0 Tm
+(2014 - 2018 | Enterprise Foundations ? Web Forms to Modern SPAs) Tj
+/F1 9.2 Tf
+1 0 0 1 48 480.0 Tm
+(Delivered enterprise applications from requirements gathering through .NET Framework,) Tj
+/F1 9.2 Tf
+1 0 0 1 48 467.5 Tm
+(ASP.NET Web Forms, AngularJS, and SQL Server, establishing production ownership habits.) Tj
+/F2 10 Tf
+1 0 0 1 48 450.0 Tm
+(Independent Builds | Multi-Factor Stock Screener & Angular SonarQube Kit) Tj
+/F1 9.2 Tf
+1 0 0 1 48 436.0 Tm
+(Built a Python/Pandas multi-factor equity screener with CSV export and a reusable Angular) Tj
+/F1 9.2 Tf
+1 0 0 1 48 423.5 Tm
+(Karma/Jasmine + SonarQube test kit for enterprise CI gates.) Tj
+/F2 11 Tf
+1 0 0 1 48 406.0 Tm
+(TECHNICAL CAPABILITIES) Tj
+/F1 9.5 Tf
+1 0 0 1 48 391.0 Tm
+(Frontend: Angular, TypeScript, React.js, NgRx, Signals, RxJS, Material 3, SCSS) Tj
+/F1 9.5 Tf
+1 0 0 1 48 378.0 Tm
+(Backend & Data: .NET Core, C#, Node.js, REST APIs, SQL Server, T-SQL, Python, Pandas) Tj
+/F1 9.5 Tf
+1 0 0 1 48 365.0 Tm
+(Cloud & Ops: Kubernetes, Docker, Control-M, Azure DevOps, GitLab CI/CD, TFS, Nginx) Tj
+/F1 9.5 Tf
+1 0 0 1 48 352.0 Tm
+(Quality & Security: SonarQube, Karma/Jasmine, CSP, OWASP, Trivy, Scrum \(PSM I\)) Tj
+/F2 11 Tf
+1 0 0 1 48 331.0 Tm
+(CERTIFICATIONS) Tj
+/F1 9.5 Tf
+1 0 0 1 48 316.0 Tm
+(- Professional Cloud Developer Certification ? Google Cloud \(Dec 2025\)) Tj
+/F1 9.5 Tf
+1 0 0 1 48 303.0 Tm
+(- Associate Cloud Engineer Certification ? Google Cloud \(May 2025\)) Tj
+/F1 9.5 Tf
+1 0 0 1 48 290.0 Tm
+(- GitLab Certified CI/CD Associate ? GitLab \(Feb 2025\)) Tj
+/F1 9.5 Tf
+1 0 0 1 48 277.0 Tm
+(- Professional Scrum Master I \(PSM I\) ? Scrum.org \(Dec 2024\)) Tj
+/F1 9.5 Tf
+1 0 0 1 48 264.0 Tm
+(- GitLab Certified Git Associate ? GitLab \(Nov 2024\)) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3830
+%%EOF

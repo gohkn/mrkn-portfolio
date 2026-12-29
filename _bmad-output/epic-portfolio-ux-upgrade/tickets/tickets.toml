@@ -59,3 +59,18 @@ after = [3]
 hitl = false
 risk = "low"
 refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "Location-free professional intro, case studies, PDF resume, and SEO metadata"
+description = "Remove personal location metadata, add Credly certification links and a personal icon to ProfileCardComponent, add an About Me section and Contact Me CTA on Home, add Problem/Approach/Outcome case studies on /projects, ship a downloadable ATS-friendly PDF resume, and add Open Graph / Twitter / sitemap.xml SEO metadata."
+verify = "Run `npm run lint && npm run format:check && npm run test:ci && npm run build:gh && npm run build:docker && npm run audit`, run `tickets.py trace`, and verify in browser."
+covers = ["REQ-09", "REQ-10"]
+okrs = ["OKR-1", "OKR-2"]
+invariants = ["INV-1", "INV-2"]
+context = ["src/app/core/data/site-config.data.ts", "src/app/core/data/projects.data.ts", "src/app/shared/components/profile-card/profile-card.component.html", "src/index.html", "public/khai-ning-resume.pdf"]
+after = [4]
+hitl = false
+risk = "low"
+refine = true

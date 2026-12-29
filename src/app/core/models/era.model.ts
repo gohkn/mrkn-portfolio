@@ -33,7 +33,8 @@ export type IconKey =
   | 'external'
   | 'sparkles'
   | 'home'
-  | 'book';
+  | 'book'
+  | 'download';
 
 export interface Era {
   readonly date: string;
@@ -63,6 +64,12 @@ export interface Certification {
   readonly credentialUrl: string;
 }
 
+export interface ProjectCaseStudy {
+  readonly problem: string;
+  readonly approach: string;
+  readonly outcome: string;
+}
+
 export interface ProjectItem {
   readonly id: string;
   readonly category: Exclude<ProjectCategory, 'all'>;
@@ -73,6 +80,7 @@ export interface ProjectItem {
   readonly title: string;
   readonly summary: string;
   readonly architecture: string;
+  readonly caseStudy: ProjectCaseStudy;
   readonly deliveryNotes: readonly string[];
   readonly tags: readonly string[];
   readonly repoUrl?: string;
@@ -91,4 +99,10 @@ export interface StatItem {
   readonly value: string;
   readonly suffix?: string;
   readonly label: string;
+}
+
+export interface AboutHighlight {
+  readonly label: string;
+  readonly title: string;
+  readonly description: string;
 }

@@ -5,13 +5,19 @@
       <h1 class="page-title resume-heading">Resume</h1>
     </div>
     <div class="toolbar-actions">
-      <button
-        type="button"
+      <a
+        href="khai-ning-resume.pdf"
+        download="Khai-Ning-Resume.pdf"
         mat-flat-button
         color="primary"
         class="action-btn"
-        (click)="printResume()"
       >
+        <span class="btn-inner">
+          <app-icon name="download" [size]="18" />
+          <span>Download PDF</span>
+        </span>
+      </a>
+      <button type="button" mat-stroked-button class="action-btn" (click)="printResume()">
         <span class="btn-inner">
           <app-icon name="printer" [size]="18" />
           <span>Print / Save PDF</span>

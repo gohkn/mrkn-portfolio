@@ -158,6 +158,20 @@
   border-top: 1px solid var(--card-border);
 }
 
+.case-study-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.case-block {
+  background: var(--card-muted);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
 .details-label {
   font-size: 11px;
   letter-spacing: 0.14em;
@@ -219,6 +233,9 @@
 }
 
 @media (max-width: 700px) {
+  .case-study-grid {
+    grid-template-columns: 1fr;
+  }
   .project-card {
     padding: 22px 18px;
   }

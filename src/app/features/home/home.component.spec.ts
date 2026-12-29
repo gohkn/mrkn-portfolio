@@ -31,4 +31,12 @@ describe('HomeComponent', () => {
     const cards = (fixture.nativeElement as HTMLElement).querySelectorAll('.stat-card');
     expect(cards.length).toBe(3);
   });
+
+  it('should render About Me highlights and Contact Me CTA', () => {
+    const fixture = TestBed.createComponent(HomeComponent);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelectorAll('.about-card').length).toBe(3);
+    expect(el.textContent).toContain('Contact Me');
+  });
 });
