@@ -22,7 +22,7 @@ COPY package.json package-lock.json* ./
 RUN npm ci --no-audit --no-fund --ignore-scripts
 
 # Copy source after deps (better cache)
-COPY tsconfig*.json angular.json karma.conf.js eslint.config.js ./
+COPY tsconfig.json tsconfig.app.json angular.json ./
 COPY src ./src
 COPY public ./public
 
