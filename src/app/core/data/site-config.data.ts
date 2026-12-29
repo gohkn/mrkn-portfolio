@@ -44,7 +44,6 @@ export const SITE_META = {
   displayName: 'Khai Ning (Mr KN)',
   role: 'Senior Full-Stack Engineer',
   tagline: 'Enterprise Web Architecture · Angular · .NET Core · Cloud & Kubernetes',
-  location: 'Putra Heights, Selangor, MY',
   availability: 'Available for senior full-stack, fintech & platform engineering roles',
   emailAddress: 'kn.code.dev@gmail.com',
   linkedinUrl: 'https://linkedin.com/in/gohkhaining',

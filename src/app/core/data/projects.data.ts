@@ -46,9 +46,9 @@ export const PROJECTS: readonly ProjectItem[] = [
     period: 'Python / Finance',
     iconColor: 'purple',
     iconKey: 'chart',
-    title: 'Bursa Malaysia Multi-Factor Stock Screener',
+    title: 'Bursa Multi-Factor Stock Screener',
     summary:
-      'Automated equity screening and portfolio-construction utility for Bursa Malaysia equities with repeatable fundamental scoring and CSV export.',
+      'Automated equity screening and portfolio-construction utility for regional equities with repeatable fundamental scoring and CSV export.',
     architecture:
       'Python ingestion pipeline retrieving financial series via Yahoo Finance API, normalizing ratios in Pandas, scoring candidates via multi-factor value weights, and exporting allocation sheets.',
     deliveryNotes: [

@@ -19,7 +19,7 @@ import { HeaderComponent } from '@shared/components/header/header.component';
       <router-outlet />
     </main>
     <footer class="site-footer container no-print">
-      <div class="footer-meta mono">{{ meta.displayName }} · {{ meta.location }}</div>
+      <div class="footer-meta mono">{{ meta.displayName }} · {{ meta.role }}</div>
       <div class="footer-links mono">
         <a [href]="'mailto:' + meta.emailAddress">{{ meta.emailAddress }}</a>
         <a routerLink="/resume">Resume</a>

@@ -98,3 +98,42 @@
     text-decoration: underline;
   }
 }
+
+.profile-certs {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--card-border);
+}
+
+.cert-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.cert-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--accent-deep);
+
+  a {
+    color: var(--ink);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--accent-deep);
+      text-decoration: underline;
+    }
+  }
+}
+
+.cert-date {
+  font-size: 11px;
+  color: var(--ink-soft);
+}

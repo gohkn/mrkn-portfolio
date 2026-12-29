@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { CERTIFICATIONS } from '@core/data/certifications.data';
 import { SITE_META } from '@core/data/site-config.data';
 import { IconComponent } from '@shared/components/era-card/icon.component';
 
@@ -22,10 +23,6 @@ const PROFILE_ROWS: readonly ProfileMatrixRow[] = [
     label: 'DOMAINS',
     value: 'Investment Banking · Public-Sector Transit · Enterprise',
   },
-  {
-    label: 'CREDENTIALS',
-    value: 'GCP Professional Cloud Developer · ACE · GitLab CI/CD · PSM I',
-  },
 ] as const;
 
 @Component({
@@ -38,4 +35,5 @@ const PROFILE_ROWS: readonly ProfileMatrixRow[] = [
 export class ProfileCardComponent {
   protected readonly meta = SITE_META;
   protected readonly rows = PROFILE_ROWS;
+  protected readonly certs = CERTIFICATIONS;
 }

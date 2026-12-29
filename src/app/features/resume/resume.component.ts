@@ -46,7 +46,7 @@ export class ResumeComponent {
   async copySummary(): Promise<void> {
     const summaryText = [
       `${this.meta.displayName} — ${this.meta.role}`,
-      `${this.meta.location} | ${this.meta.tagline}`,
+      this.meta.tagline,
       '',
       ...this.eras.map((era) => `${era.date}: ${era.title} — ${era.description}`),
     ].join('\n');

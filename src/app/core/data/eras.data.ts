@@ -67,7 +67,7 @@ export const ERAS: readonly Era[] = [
     iconKey: 'chart',
     title: 'Engineering Tooling & Quantitative Builds',
     description:
-      'Focused technical builds outside core delivery: a Python multi-factor equity screener for Bursa Malaysia with automated portfolio construction and CSV export, plus a reusable Angular testing framework configured for SonarQube coverage gates in TFS pipelines.',
+      'Focused technical builds outside core delivery: a Python multi-factor equity screener for regional equities with automated portfolio construction and CSV export, plus a reusable Angular testing framework configured for SonarQube coverage gates in TFS pipelines.',
     tags: ['Python', 'Pandas', 'Yahoo Finance API', 'Karma / Jasmine', 'SonarQube', 'PowerShell'],
     footerItems: ['Bursa Stock Screener', 'Angular Test Skill', 'Pipeline Tooling'],
   },

@@ -18,6 +18,7 @@ export type IconKey =
   | 'database'
   | 'settings'
   | 'shield'
+  | 'user'
   | 'mail'
   | 'sun'
   | 'moon'

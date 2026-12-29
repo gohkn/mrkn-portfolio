@@ -2,6 +2,7 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
+import { CERTIFICATIONS } from '@core/data/certifications.data';
 import { ProfileCardComponent } from './profile-card.component';
 
 describe('ProfileCardComponent', () => {
@@ -22,6 +23,8 @@ describe('ProfileCardComponent', () => {
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
     expect(el.textContent).toContain('Khai Ning (Mr KN)');
-    expect(el.querySelectorAll('.matrix-row').length).toBe(4);
+    expect(el.querySelectorAll('.matrix-row').length).toBe(3);
+    expect(el.querySelectorAll('.cert-item').length).toBe(CERTIFICATIONS.length);
+    expect(el.textContent).not.toContain('Malaysia');
   });
 });

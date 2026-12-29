@@ -6,7 +6,7 @@
       <div class="profile-role">{{ meta.role }} · {{ meta.yearsExperience }}+ Years</div>
     </div>
     <div class="profile-badge" aria-hidden="true">
-      <app-icon name="shield" [size]="20" />
+      <app-icon name="user" [size]="20" />
     </div>
   </div>
 
@@ -18,6 +18,21 @@
       </div>
     }
   </dl>
+
+  <div class="profile-certs">
+    <div class="matrix-label mono">CERTIFICATIONS</div>
+    <ul class="cert-list">
+      @for (cert of certs; track cert.name) {
+        <li class="cert-item">
+          <app-icon [name]="cert.iconKey" [size]="14" />
+          <a [href]="cert.credentialUrl" target="_blank" rel="noopener noreferrer">{{
+            cert.name
+          }}</a>
+          <span class="cert-date mono">{{ cert.date }}</span>
+        </li>
+      }
+    </ul>
+  </div>
 
   <div class="profile-footer">
     <a routerLink="/resume" class="profile-link">View Resume →</a>

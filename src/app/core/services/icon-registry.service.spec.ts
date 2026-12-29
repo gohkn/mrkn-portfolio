@@ -28,6 +28,7 @@ describe('IconRegistryService', () => {
       'database',
       'settings',
       'shield',
+      'user',
       'mail',
       'sun',
       'moon',
