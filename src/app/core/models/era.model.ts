@@ -1,9 +1,13 @@
 /**
- * Era / capability shared type definitions.
+ * Portfolio domain models and shared UI type definitions.
  * `IconKey` is a closed string union so templates can't introduce invalid icons.
  */
 
 export type EraIconColor = 'cyan' | 'green' | 'orange' | 'purple' | 'pink';
+
+export type ThemeMode = 'light' | 'dark';
+
+export type ProjectCategory = 'all' | 'banking' | 'transit' | 'tooling' | 'side-builds';
 
 export type IconKey =
   | 'code'
@@ -13,7 +17,22 @@ export type IconKey =
   | 'monitor'
   | 'database'
   | 'settings'
-  | 'shield';
+  | 'shield'
+  | 'mail'
+  | 'sun'
+  | 'moon'
+  | 'arrow-up'
+  | 'github'
+  | 'linkedin'
+  | 'file'
+  | 'copy'
+  | 'check'
+  | 'briefcase'
+  | 'printer'
+  | 'external'
+  | 'sparkles'
+  | 'home'
+  | 'book';
 
 export interface Era {
   readonly date: string;
@@ -43,11 +62,28 @@ export interface Certification {
   readonly credentialUrl: string;
 }
 
+export interface ProjectItem {
+  readonly id: string;
+  readonly category: Exclude<ProjectCategory, 'all'>;
+  readonly categoryLabel: string;
+  readonly period: string;
+  readonly iconColor: EraIconColor;
+  readonly iconKey: IconKey;
+  readonly title: string;
+  readonly summary: string;
+  readonly architecture: string;
+  readonly deliveryNotes: readonly string[];
+  readonly tags: readonly string[];
+  readonly repoUrl?: string;
+}
+
 export interface ContactLink {
   readonly position: string;
   readonly label: string;
   readonly href: string;
+  readonly route?: string;
   readonly external?: boolean;
+  readonly copyValue?: string;
 }
 
 export interface StatItem {

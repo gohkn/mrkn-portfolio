@@ -1,16 +1,31 @@
-<section class="hero">
-  <h1>
-    I build <span class="accent">banking-grade</span> software — from ambiguous requirements to
-    running production.
-  </h1>
+<section class="hero page-enter">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="hero-meta mono">{{ meta.location }} · {{ meta.availability }}</div>
+      <h1>
+        Architecting <span class="accent">banking-grade</span> software — from requirements to
+        running production.
+      </h1>
 
-  <p class="hero-sub">
-    Senior full-stack engineer with a decade across investment banking, public-sector transit, and
-    enterprise tooling. Angular and .NET on the daily, Kubernetes and Control-M underneath, Claude
-    Code, Gemini, and GitHub Copilot in the workflow.
-  </p>
+      <p class="hero-sub">
+        Senior full-stack engineer with a decade across investment banking, public-sector transit,
+        and enterprise platforms. Angular and .NET Core at the application tier, SQL Server,
+        Kubernetes, and Control-M underneath.
+      </p>
 
-  <app-character />
+      <div class="cta-row">
+        <a routerLink="/projects" mat-flat-button color="primary" class="cta-btn">
+          Explore Selected Work →
+        </a>
+        <a routerLink="/story" mat-stroked-button class="cta-btn">Experience Timeline</a>
+        <a routerLink="/resume" mat-stroked-button class="cta-btn">Resume / CV</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <app-profile-card />
+    </div>
+  </div>
 
   <div class="section-label" aria-hidden="true">▸ AT A GLANCE</div>
 
@@ -28,8 +43,21 @@
     }
   </div>
 
-  <div class="cta-row">
-    <a routerLink="/story" mat-flat-button color="primary" class="cta-btn"> Read My Story → </a>
-    <a routerLink="/capabilities" mat-stroked-button class="cta-btn"> See Capabilities </a>
+  <div class="section-label" aria-hidden="true">▸ EXPLORE FURTHER</div>
+
+  <div class="pathways-grid">
+    @for (item of pathways; track item.route) {
+      <a [routerLink]="item.route" class="pathway-card">
+        <div class="pathway-top">
+          <span class="pathway-label mono">{{ item.label }}</span>
+          <span class="pathway-icon" [class]="item.iconColor">
+            <app-icon [name]="item.iconKey" [size]="18" />
+          </span>
+        </div>
+        <h2 class="pathway-title">{{ item.title }}</h2>
+        <p class="pathway-summary">{{ item.summary }}</p>
+        <span class="pathway-link">Open section →</span>
+      </a>
+    }
   </div>
 </section>

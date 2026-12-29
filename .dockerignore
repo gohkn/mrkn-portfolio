@@ -4,7 +4,7 @@ npm-debug.log*
 
 # Build output
 dist
-.angular/cache
+.angular
 coverage
 /tmp
 /out-tsc
@@ -14,6 +14,13 @@ coverage
 .gitignore
 .gitattributes
 .github
+
+# Agent & BMAD planning artifacts
+.agents
+_bmad
+_bmad-output
+AGENTS.md
+DESIGN.md
 
 # Editors / OS
 .vscode

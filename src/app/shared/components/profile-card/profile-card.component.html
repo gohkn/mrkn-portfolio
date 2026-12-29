@@ -1,0 +1,26 @@
+<aside class="profile-card" aria-label="Engineering Profile Snapshot">
+  <div class="profile-header">
+    <div>
+      <div class="profile-kicker mono">ENGINEERING PROFILE</div>
+      <h2 class="profile-name">{{ meta.displayName }}</h2>
+      <div class="profile-role">{{ meta.role }} · {{ meta.yearsExperience }}+ Years</div>
+    </div>
+    <div class="profile-badge" aria-hidden="true">
+      <app-icon name="shield" [size]="20" />
+    </div>
+  </div>
+
+  <dl class="profile-matrix">
+    @for (row of rows; track row.label) {
+      <div class="matrix-row">
+        <dt class="matrix-label mono">{{ row.label }}</dt>
+        <dd class="matrix-value">{{ row.value }}</dd>
+      </div>
+    }
+  </dl>
+
+  <div class="profile-footer">
+    <a routerLink="/resume" class="profile-link">View Resume →</a>
+    <a routerLink="/contact" class="profile-link">Direct Inquiry →</a>
+  </div>
+</aside>

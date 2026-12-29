@@ -1,9 +1,35 @@
-<section>
-  <h2 class="page-title">Capabilities</h2>
-  <p class="page-intro">The work I do most days, grouped by where it sits in the stack.</p>
+<section class="page-enter">
+  <h1 class="page-title">Capabilities</h1>
+  <p class="page-intro">
+    Core engineering competencies across application tiers, infrastructure, and governance.
+    <a routerLink="/projects" class="intro-link">Review selected work →</a>
+  </p>
+
+  <div class="filter-bar" role="group" aria-label="Filter capability domains">
+    <button
+      type="button"
+      class="filter-chip"
+      [class.active]="selectedDomain() === 'all'"
+      [attr.aria-pressed]="selectedDomain() === 'all'"
+      (click)="selectDomain('all')"
+    >
+      All ({{ capabilities.length }})
+    </button>
+    @for (cap of capabilities; track cap.label) {
+      <button
+        type="button"
+        class="filter-chip"
+        [class.active]="selectedDomain() === cap.label"
+        [attr.aria-pressed]="selectedDomain() === cap.label"
+        (click)="selectDomain(cap.label)"
+      >
+        {{ cap.label }}
+      </button>
+    }
+  </div>
 
   <div class="era-section">
-    @for (cap of capabilities; track cap.label) {
+    @for (cap of filteredCapabilities(); track cap.label) {
       <app-era-card
         [date]="cap.label"
         [iconColor]="cap.iconColor"
@@ -11,24 +37,28 @@
         [title]="cap.title"
         [description]="cap.description"
         [tags]="cap.tags"
-      ></app-era-card>
+      />
     }
   </div>
 
-  <h2 class="page-title">Certifications</h2>
-  <p class="page-intro">Credentials earned outside the day job.</p>
+  <h2 class="page-title cert-title">Certifications</h2>
+  <p class="page-intro">
+    Industry-recognized credentials across cloud engineering, CI/CD, and Agile delivery.
+  </p>
 
   <div class="cert-grid">
     @for (cert of certifications; track cert.name) {
       <a class="cert-card" [href]="cert.credentialUrl" target="_blank" rel="noopener noreferrer">
-        <div class="cert-icon-box" [class]="cert.iconColor">
-          <app-icon [name]="cert.iconKey" [size]="24"></app-icon>
+        <div class="cert-top">
+          <div class="cert-icon-box" [class]="cert.iconColor">
+            <app-icon [name]="cert.iconKey" [size]="20" />
+          </div>
+          <span class="cert-link">View credential →</span>
         </div>
         <div class="cert-body">
           <div class="cert-name">{{ cert.name }}</div>
-          <div class="cert-meta">{{ cert.issuer }} · {{ cert.date }}</div>
+          <div class="cert-meta mono">{{ cert.issuer }} · {{ cert.date }}</div>
         </div>
-        <span class="cert-link">View credential →</span>
       </a>
     }
   </div>

@@ -1,21 +1,84 @@
 :host {
   display: block;
-  padding-top: 20px;
+  padding-top: 8px;
 }
 
 .page-intro .link {
-  color: var(--ink);
+  color: var(--accent-deep);
   text-decoration: none;
-  border-bottom: 1.5px solid var(--ink);
+  border-bottom: 1px solid var(--accent-deep);
   font-weight: 600;
+
+  &:hover {
+    opacity: 0.85;
+  }
 }
 
 .arrow-up {
-  color: var(--accent);
+  color: var(--accent-deep);
   font-weight: 700;
   display: inline-block;
 }
 
 .era-section {
-  margin-bottom: 80px;
+  margin-bottom: 56px;
+}
+
+.timeline-row {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.timeline-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 32px;
+}
+
+.timeline-node {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid;
+  background: var(--card);
+  flex-shrink: 0;
+
+  &.cyan {
+    border-color: var(--accent);
+  }
+  &.green {
+    border-color: var(--pastel-green-ink);
+  }
+  &.orange {
+    border-color: var(--pastel-orange-ink);
+  }
+  &.purple {
+    border-color: var(--pastel-purple-ink);
+  }
+  &.pink {
+    border-color: var(--pastel-pink-ink);
+  }
+}
+
+.timeline-line {
+  width: 1px;
+  flex: 1;
+  margin-top: 8px;
+  background: var(--card-border);
+}
+
+.timeline-row:last-child .timeline-line {
+  background: transparent;
+}
+
+@media (max-width: 720px) {
+  .timeline-row {
+    grid-template-columns: 1fr;
+  }
+  .timeline-rail {
+    display: none;
+  }
 }

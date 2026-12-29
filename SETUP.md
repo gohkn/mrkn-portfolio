@@ -1,4 +1,4 @@
-# Setup & Deploy Guide — Mr KN Portfolio (Angular 21)
+# Setup & Deploy Guide — Khai Ning (Mr KN) Portfolio (Angular 22)
 
 Step-by-step from zero to live site, plus Docker and SonarQube.
 
@@ -8,13 +8,13 @@ Step-by-step from zero to live site, plus Docker and SonarQube.
 
 ### 1. Install prerequisites
 
-- **Node.js 20.19+** — https://nodejs.org (LTS)
+- **Node.js 22+** — https://nodejs.org (LTS)
 - **Git** — https://git-scm.com
 - **Docker Desktop** (optional, for container builds) — https://docker.com
 
 Verify:
 ```bash
-node --version    # v20.19.0 or higher
+node --version    # v22.0.0 or higher
 npm --version     # v10.0.0 or higher
 git --version
 docker --version  # optional
@@ -22,16 +22,16 @@ docker --version  # optional
 
 ### 2. Get the code
 
-Unzip the project, e.g. to `~/projects/mr-kn-portfolio`.
+Clone the repository (`https://github.com/gohkn/mrkn-portfolio.git`).
 
 ### 3. Install dependencies
 
 ```bash
-cd mr-kn-portfolio
-npm install
+cd mrkn-portfolio
+npm ci --ignore-scripts
 ```
 
-Takes 1–3 minutes. Downloads Angular 21, Material, dev tools.
+Downloads Angular 22, Material 22, and dev tools without executing install scripts.
 
 ### 4. Run the dev server
 
@@ -178,12 +178,11 @@ sonar-scanner \
 | What to change | File |
 |---|---|
 | Career timeline | `src/app/core/data/eras.data.ts` |
+| Selected work (projects) | `src/app/core/data/projects.data.ts` |
 | Capabilities | `src/app/core/data/capabilities.data.ts` |
-| Stats, contact links | `src/app/core/data/site-config.data.ts` |
-| Logo text "MR / KN" | `src/app/shared/components/header/header.component.html` |
-| Character illustration | replace `public/character.png` and `public/character.webp` |
-| Resume PDF | put PDF in `public/`, update href in header + contact |
-| Site title / description | `src/index.html` |
+| Stats, contact links (`kn.code.dev@gmail.com`) | `src/app/core/data/site-config.data.ts` |
+| Engineering Profile Card rows | `src/app/shared/components/profile-card/profile-card.component.ts` |
+| Site title / description / CSP | `src/index.html` and `nginx/security-headers.conf` |
 
 After edits:
 ```bash
@@ -239,7 +238,7 @@ onSubmit(): void {
 }
 ```
 
-If you do this, also update the CSP in `src/index.html` and `nginx/default.conf` to allow the Formspree origin:
+If you do this, also update the CSP in `src/index.html` and `nginx/security-headers.conf` to allow the Formspree origin:
 ```
 connect-src 'self' https://formspree.io;
 ```
@@ -249,7 +248,7 @@ connect-src 'self' https://formspree.io;
 ## Troubleshooting
 
 **Blank page on GitHub Pages**
-- Check `base-href` in `package.json` matches your repo name.
+- Check `base-href` in `package.json` matches your repo name (`mrkn-portfolio`).
 
 **Refresh on `/story` gives 404**
 - The deploy workflow already copies `index.html` to `404.html`. If you removed that step, add it back.
@@ -268,6 +267,6 @@ connect-src 'self' https://formspree.io;
 ## Next Steps
 
 - **Custom domain**: add `CNAME` file to `public/` with your domain, configure DNS at your registrar.
-- **HSTS**: uncomment the HSTS header in `nginx/default.conf` once you're serving HTTPS at the edge.
+- **HSTS**: uncomment the HSTS header in `nginx/security-headers.conf` once you're serving HTTPS at the edge.
 - **Analytics**: add Plausible or GoatCounter to `index.html` (update CSP `script-src` and `connect-src`).
-- **Dark mode**: add a toggle that swaps the `:root` CSS variables.
+

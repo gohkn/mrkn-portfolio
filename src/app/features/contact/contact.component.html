@@ -1,73 +1,109 @@
-<section>
-  <h2 class="page-title">Contact</h2>
+<section class="page-enter">
+  <h1 class="page-title">Contact</h1>
   <p class="page-intro">
-    Open to senior full-stack roles in banking, fintech, or platform engineering. Drop a line below,
-    or grab my socials directly.
+    Available for senior full-stack engineering, platform architecture, and fintech roles. Send a
+    direct inquiry below or reach out via email, LinkedIn, or GitHub.
   </p>
 
   <div class="contact-grid">
     <div class="direct-links">
+      <div class="section-label">▸ DIRECT CHANNELS</div>
       @for (link of contactLinks; track link.position) {
-        @if (link.external) {
-          <a [href]="link.href" class="direct-link" target="_blank" rel="noopener noreferrer">
-            <span class="link-num" aria-hidden="true">{{ link.position }} →</span>
-            <span>{{ link.label }}</span>
-          </a>
-        } @else {
-          <a [href]="link.href" class="direct-link">
-            <span class="link-num" aria-hidden="true">{{ link.position }} →</span>
-            <span>{{ link.label }}</span>
-          </a>
-        }
+        <div class="direct-link-row">
+          @if (link.route) {
+            <a [routerLink]="link.route" class="direct-link">
+              <span class="link-num" aria-hidden="true">{{ link.position }} →</span>
+              <span>{{ link.label }}</span>
+            </a>
+          } @else if (link.external) {
+            <a [href]="link.href" class="direct-link" target="_blank" rel="noopener noreferrer">
+              <span class="link-num" aria-hidden="true">{{ link.position }} →</span>
+              <span>{{ link.label }}</span>
+            </a>
+          } @else {
+            <a [href]="link.href" class="direct-link">
+              <span class="link-num" aria-hidden="true">{{ link.position }} →</span>
+              <span>{{ link.label }}</span>
+            </a>
+          }
+
+          @if (link.copyValue) {
+            <button
+              type="button"
+              class="copy-btn"
+              (click)="copyEmail()"
+              [attr.aria-label]="'Copy ' + link.copyValue"
+            >
+              <app-icon [name]="copiedEmail() ? 'check' : 'copy'" [size]="14" />
+              <span>{{ copiedEmail() ? 'Copied' : 'Copy' }}</span>
+            </button>
+          }
+        </div>
       }
     </div>
 
     <div>
-      <div class="section-label" aria-hidden="true">▸ LEAVE A MESSAGE</div>
+      <div class="section-label" aria-hidden="true">▸ DIRECT INQUIRY</div>
       <form class="contact-card" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <div class="topic-row" role="group" aria-label="Inquiry topic">
+          @for (topic of topics; track topic) {
+            <button
+              type="button"
+              class="topic-chip"
+              [class.active]="activeTopic() === topic"
+              [attr.aria-pressed]="activeTopic() === topic"
+              (click)="selectTopic(topic)"
+            >
+              {{ topic }}
+            </button>
+          }
+        </div>
+
         <mat-form-field appearance="fill">
-          <mat-label>Your name</mat-label>
-          <input matInput formControlName="name" autocomplete="name" />
+          <mat-label>Full name</mat-label>
+          <input matInput formControlName="name" autocomplete="name" maxlength="100" />
           @if (form.controls.name.touched && form.controls.name.invalid) {
-            <mat-error>Please enter your name.</mat-error>
+            <mat-error>Please enter your name (2–100 characters).</mat-error>
           }
         </mat-form-field>
 
         <mat-form-field appearance="fill">
-          <mat-label>Email (optional)</mat-label>
-          <input matInput type="email" formControlName="email" autocomplete="email" />
+          <mat-label>Work email (optional)</mat-label>
+          <input
+            matInput
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            maxlength="254"
+          />
           @if (form.controls.email.touched && form.controls.email.invalid) {
-            <mat-error>Please enter a valid email.</mat-error>
+            <mat-error>Please enter a valid email address.</mat-error>
           }
         </mat-form-field>
 
         <mat-form-field appearance="fill">
-          <mat-label>Say hi, share a role, or just ping me.</mat-label>
-          <textarea matInput rows="4" formControlName="message"></textarea>
+          <mat-label>Inquiry details</mat-label>
+          <textarea
+            matInput
+            rows="4"
+            formControlName="message"
+            maxlength="2000"
+            placeholder="Share role specifications, architecture scope, or consulting inquiries."
+          ></textarea>
           @if (form.controls.message.touched && form.controls.message.invalid) {
-            <mat-error>Message should be at least 10 characters.</mat-error>
+            <mat-error>Please include at least 10 characters.</mat-error>
           }
         </mat-form-field>
 
         <div class="contact-actions">
-          <div class="color-picker" role="radiogroup" aria-label="Accent">
-            @for (s of swatches; track s) {
-              <button
-                type="button"
-                class="color-swatch"
-                [class]="'swatch-' + s"
-                [class.active]="activeSwatch() === s"
-                (click)="selectSwatch(s)"
-                [attr.aria-label]="s"
-                [attr.aria-checked]="activeSwatch() === s"
-                role="radio"
-              ></button>
-            }
+          <div class="contact-private mono">TO: {{ meta.emailAddress }} · {{ meta.location }}</div>
+          <div class="submit-group">
+            <a [href]="buildMailtoHref()" mat-stroked-button class="send-btn">Open Email App</a>
+            <button type="submit" mat-flat-button color="primary" class="send-btn">
+              Prepare Note
+            </button>
           </div>
-          <button type="submit" mat-flat-button color="primary" class="send-btn">Send</button>
         </div>
-
-        <div class="contact-private" aria-hidden="true">PRIVATE TO MR KN.</div>
       </form>
     </div>
   </div>

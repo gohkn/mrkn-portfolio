@@ -28,6 +28,21 @@ describe('IconRegistryService', () => {
       'database',
       'settings',
       'shield',
+      'mail',
+      'sun',
+      'moon',
+      'arrow-up',
+      'github',
+      'linkedin',
+      'file',
+      'copy',
+      'check',
+      'briefcase',
+      'printer',
+      'external',
+      'sparkles',
+      'home',
+      'book',
     ];
     for (const key of keys) {
       const paths = service.getPaths(key);

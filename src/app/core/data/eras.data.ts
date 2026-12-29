@@ -5,9 +5,9 @@ export const ERAS: readonly Era[] = [
     date: '2014 – 2018',
     iconColor: 'cyan',
     iconKey: 'code',
-    title: 'Software Engineer · Foundations',
+    title: 'Software Engineer · Enterprise Foundations',
     description:
-      'Where I learned to ship features end-to-end. .NET Framework on the back, jQuery and AngularJS on the front, SQL Server underneath. The decade-old codebases that taught me how production really behaves — and why discipline matters more than cleverness.',
+      'Delivered end-to-end enterprise web applications using .NET Framework, SQL Server, AngularJS, and jQuery on Windows Server and IIS. Established core production engineering habits around maintainability, incident triage, and data integrity.',
     tags: ['C# / .NET Framework', 'SQL Server', 'jQuery', 'AngularJS', 'IIS', 'Windows Server'],
     footerItems: ['Enterprise Web Apps', 'Internal Tools', 'Reporting Systems', 'L2 Support'],
   },
@@ -15,9 +15,9 @@ export const ERAS: readonly Era[] = [
     date: '2018 – 2022',
     iconColor: 'green',
     iconKey: 'monitor',
-    title: 'Full-Stack Developer · Transit & Operations',
+    title: 'Full-Stack Developer · Public Transit & Operations',
     description:
-      'Public-sector transit work. React.js with Node.js services backing it, alongside continued .NET work. CI/CD became a daily concern — TFS turned into Azure DevOps, manual deploys turned into YAML pipelines. Built operational dashboards and internal tools used across the network.',
+      'Engineered operational dashboards and internal web platforms for public-sector transit networks using React.js, Node.js, and .NET Core. Modernized legacy TFS release workflows into automated Azure DevOps YAML CI/CD pipelines.',
     tags: [
       'React.js',
       'Node.js',
@@ -40,7 +40,7 @@ export const ERAS: readonly Era[] = [
     iconKey: 'cloud',
     title: 'Senior Engineer · Investment Banking',
     description:
-      'Current chapter. Building and maintaining trading-floor-grade applications: Angular on the frontend, .NET Core services, SQL Server. Control-M for the overnight batch layer that downstream reporting depends on. Workloads moving onto Kubernetes; pipelines split across Azure DevOps and GitLab CI. The work where uptime, audit trails, and code review discipline really count.',
+      'Architect and maintain trading-floor-grade applications with Angular, .NET Core services, and SQL Server, plus Control-M overnight batch orchestration for downstream regulatory reporting. Leading workload migration onto Kubernetes with Azure DevOps, GitLab CI, and SonarQube quality gates.',
     tags: [
       'Angular',
       '.NET Core',
@@ -58,17 +58,17 @@ export const ERAS: readonly Era[] = [
       'Batch Orchestration',
       'Cloud Migration',
       'L3 Engineering',
-      'Regulatory Awareness',
+      'Regulatory Compliance',
     ],
   },
   {
-    date: 'Side Projects',
+    date: 'Independent Builds',
     iconColor: 'purple',
     iconKey: 'chart',
-    title: 'Personal Builds',
+    title: 'Engineering Tooling & Quantitative Builds',
     description:
-      "Where I learn the things that don't fit at work. A Python stock screener for Bursa Malaysia with multi-factor value scoring, auto-portfolio builder, and CSV export. A reusable Angular testing skill packaged for SonarQube-compatible coverage in TFS pipelines. Built for me, useful enough to share.",
+      'Focused technical builds outside core delivery: a Python multi-factor equity screener for Bursa Malaysia with automated portfolio construction and CSV export, plus a reusable Angular testing framework configured for SonarQube coverage gates in TFS pipelines.',
     tags: ['Python', 'Pandas', 'Yahoo Finance API', 'Karma / Jasmine', 'SonarQube', 'PowerShell'],
-    footerItems: ['Bursa Stock Screener', 'Angular Test Skill', 'Investing Tools'],
+    footerItems: ['Bursa Stock Screener', 'Angular Test Skill', 'Pipeline Tooling'],
   },
 ] as const;

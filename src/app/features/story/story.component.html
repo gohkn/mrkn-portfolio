@@ -1,24 +1,53 @@
-<section>
-  <h2 class="page-title">My Story</h2>
+<section class="page-enter">
+  <h1 class="page-title">Experience</h1>
   <p class="page-intro">
-    A decade of work across investment banking, public-sector transit, and enterprise tooling. From
-    legacy .NET monoliths to containerised microservices on the trading floor — I design systems
-    that keep running long after launch day. You can also
-    <a href="#" class="link">download my resume <span class="arrow-up">↗</span></a
-    >.
+    A decade delivering production software across investment banking, public-sector transit, and
+    enterprise tooling — from .NET monoliths to containerized trading-floor applications.
+    <a routerLink="/resume" class="link">View printable resume <span class="arrow-up">→</span></a>
   </p>
 
-  <div class="era-section">
+  <div class="filter-bar" role="group" aria-label="Filter career eras">
+    <button
+      type="button"
+      class="filter-chip"
+      [class.active]="selectedEra() === 'all'"
+      [attr.aria-pressed]="selectedEra() === 'all'"
+      (click)="selectEra('all')"
+    >
+      All Eras ({{ eras.length }})
+    </button>
     @for (era of eras; track era.date) {
-      <app-era-card
-        [date]="era.date"
-        [iconColor]="era.iconColor"
-        [iconKey]="era.iconKey"
-        [title]="era.title"
-        [description]="era.description"
-        [tags]="era.tags"
-        [footerItems]="era.footerItems"
-      />
+      <button
+        type="button"
+        class="filter-chip"
+        [class.active]="selectedEra() === era.date"
+        [attr.aria-pressed]="selectedEra() === era.date"
+        (click)="selectEra(era.date)"
+      >
+        {{ era.date }}
+      </button>
+    }
+  </div>
+
+  <div class="era-section">
+    @for (era of filteredEras(); track era.date) {
+      <div class="timeline-row">
+        <div class="timeline-rail" aria-hidden="true">
+          <span class="timeline-node" [class]="era.iconColor"></span>
+          <span class="timeline-line"></span>
+        </div>
+        <div class="timeline-card">
+          <app-era-card
+            [date]="era.date"
+            [iconColor]="era.iconColor"
+            [iconKey]="era.iconKey"
+            [title]="era.title"
+            [description]="era.description"
+            [tags]="era.tags"
+            [footerItems]="era.footerItems"
+          />
+        </div>
+      </div>
     }
   </div>
 </section>

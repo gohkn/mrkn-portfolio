@@ -1,0 +1,52 @@
+import { provideZonelessChangeDetection } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+
+import { PROJECTS } from '@core/data/projects.data';
+import { ProjectsComponent } from './projects.component';
+
+describe('ProjectsComponent', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ProjectsComponent],
+      providers: [provideZonelessChangeDetection(), provideRouter([])],
+    }).compileComponents();
+  });
+
+  it('should create', () => {
+    const fixture = TestBed.createComponent(ProjectsComponent);
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('should render all projects by default', () => {
+    const fixture = TestBed.createComponent(ProjectsComponent);
+    fixture.detectChanges();
+    const cards = (fixture.nativeElement as HTMLElement).querySelectorAll('.project-card');
+    expect(cards.length).toBe(PROJECTS.length);
+  });
+
+  it('should filter projects when category changes', () => {
+    const fixture = TestBed.createComponent(ProjectsComponent);
+    fixture.detectChanges();
+
+    fixture.componentInstance.selectCategory('banking');
+    fixture.detectChanges();
+
+    const cards = (fixture.nativeElement as HTMLElement).querySelectorAll('.project-card');
+    expect(cards.length).toBe(1);
+    expect(cards[0]?.textContent).toContain('Trading-Floor');
+  });
+
+  it('should toggle architecture details on button click', () => {
+    const fixture = TestBed.createComponent(ProjectsComponent);
+    fixture.detectChanges();
+
+    const secondId = PROJECTS[1]?.id ?? '';
+    fixture.componentInstance.toggleDetails(secondId);
+    fixture.detectChanges();
+
+    const details = (fixture.nativeElement as HTMLElement).querySelectorAll('.project-details');
+    expect(details.length).toBe(1);
+    expect(details[0]?.textContent).toContain('Azure DevOps');
+  });
+});

@@ -17,11 +17,11 @@ describe('BottomNavComponent', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render five navigation items', () => {
+  it('should render six navigation items including Work and Contact', () => {
     const fixture = TestBed.createComponent(BottomNavComponent);
     fixture.detectChanges();
     const items = (fixture.nativeElement as HTMLElement).querySelectorAll('.nav-item');
-    expect(items.length).toBe(5);
+    expect(items.length).toBe(6);
   });
 
   it('should prevent default on scroll-to-top click', () => {

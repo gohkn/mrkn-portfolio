@@ -6,27 +6,49 @@ import { ContactLink, StatItem } from '../models/era.model';
  */
 
 export const SITE_STATS: readonly StatItem[] = [
-  { value: '10', suffix: '+', label: 'Years Shipping Code' },
-  { value: '3', label: 'Industries: Banking · Transit · Enterprise' },
-  { value: '∞', label: 'Pipelines at 2 AM' },
+  { value: '10', suffix: '+', label: 'Years in Production Engineering' },
+  { value: '3', label: 'Domains: Banking · Transit · Enterprise' },
+  { value: '5', label: 'Cloud, CI/CD & Scrum Certifications' },
 ] as const;
 
 export const CONTACT_LINKS: readonly ContactLink[] = [
-  { position: '01', label: 'hello@example.com', href: 'mailto:hello@example.com' },
+  {
+    position: '01',
+    label: 'kn.code.dev@gmail.com',
+    href: 'mailto:kn.code.dev@gmail.com',
+    copyValue: 'kn.code.dev@gmail.com',
+  },
   {
     position: '02',
     label: 'LinkedIn',
     href: 'https://linkedin.com/in/gohkhaining',
     external: true,
   },
-  { position: '03', label: 'GitHub', href: 'https://github.com/mrkn', external: true },
-  { position: '04', label: 'Download CV', href: '#' },
+  {
+    position: '03',
+    label: 'GitHub',
+    href: 'https://github.com/gohkn',
+    external: true,
+  },
+  {
+    position: '04',
+    label: 'Resume / CV',
+    href: '/resume',
+    route: '/resume',
+  },
 ] as const;
 
 export const SITE_META = {
-  name: 'Mr KN',
+  name: 'Khai Ning',
+  handle: 'Mr KN',
+  displayName: 'Khai Ning (Mr KN)',
   role: 'Senior Full-Stack Engineer',
-  tagline: 'Banking-grade software · Angular · .NET · Cloud',
+  tagline: 'Enterprise Web Architecture · Angular · .NET Core · Cloud & Kubernetes',
   location: 'Putra Heights, Selangor, MY',
+  availability: 'Available for senior full-stack, fintech & platform engineering roles',
+  emailAddress: 'kn.code.dev@gmail.com',
+  linkedinUrl: 'https://linkedin.com/in/gohkhaining',
+  githubUrl: 'https://github.com/gohkn',
+  repoUrl: 'https://github.com/gohkn/mrkn-portfolio',
   yearsExperience: 10,
 } as const;

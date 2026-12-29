@@ -1,0 +1,86 @@
+<section class="page-enter">
+  <div class="resume-toolbar no-print">
+    <div>
+      <div class="section-label">▸ CURRICULUM VITAE</div>
+      <h1 class="page-title resume-heading">Resume</h1>
+    </div>
+    <div class="toolbar-actions">
+      <button
+        type="button"
+        mat-flat-button
+        color="primary"
+        class="action-btn"
+        (click)="printResume()"
+      >
+        <span class="btn-inner">
+          <app-icon name="printer" [size]="18" />
+          <span>Print / Save PDF</span>
+        </span>
+      </button>
+      <button type="button" mat-stroked-button class="action-btn" (click)="copySummary()">
+        <span class="btn-inner">
+          <app-icon [name]="copied() ? 'check' : 'copy'" [size]="18" />
+          <span>{{ copied() ? 'Copied' : 'Copy Summary' }}</span>
+        </span>
+      </button>
+      <a routerLink="/contact" mat-stroked-button class="action-btn">Contact →</a>
+    </div>
+  </div>
+
+  <article class="resume-sheet">
+    <header class="sheet-header">
+      <div>
+        <h2 class="sheet-name">{{ meta.displayName }}</h2>
+        <p class="sheet-role">{{ meta.role }} · {{ meta.yearsExperience }}+ Years Experience</p>
+        <p class="sheet-location mono">{{ meta.location }} · {{ meta.availability }}</p>
+      </div>
+      <div class="sheet-links mono">
+        <a [href]="'mailto:' + meta.emailAddress">{{ meta.emailAddress }}</a>
+        <a [href]="meta.linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a [href]="meta.githubUrl" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </header>
+
+    <section class="sheet-section">
+      <h3 class="sheet-label mono">EXPERIENCE & ENGINEERING BUILDS</h3>
+      <div class="timeline-list">
+        @for (era of eras; track era.date) {
+          <div class="timeline-item">
+            <div class="timeline-top">
+              <strong class="timeline-title">{{ era.title }}</strong>
+              <span class="timeline-date mono">{{ era.date }}</span>
+            </div>
+            <p class="timeline-desc">{{ era.description }}</p>
+            <div class="timeline-tags mono">{{ era.tags.join(' · ') }}</div>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="sheet-section">
+      <h3 class="sheet-label mono">TECHNICAL CAPABILITIES</h3>
+      <div class="cap-matrix">
+        @for (cap of capabilities; track cap.label) {
+          <div class="cap-item">
+            <div class="cap-head mono">{{ cap.label }} — {{ cap.title }}</div>
+            <div class="cap-tags">{{ cap.tags.join(', ') }}</div>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="sheet-section">
+      <h3 class="sheet-label mono">CERTIFICATIONS</h3>
+      <div class="cert-list">
+        @for (cert of certifications; track cert.name) {
+          <div class="cert-row">
+            <span>
+              {{ cert.name }} — <strong>{{ cert.issuer }}</strong>
+            </span>
+            <span class="mono cert-date">{{ cert.date }}</span>
+          </div>
+        }
+      </div>
+    </section>
+  </article>
+</section>

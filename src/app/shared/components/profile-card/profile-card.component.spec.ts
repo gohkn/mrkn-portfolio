@@ -1,0 +1,27 @@
+import { provideZonelessChangeDetection } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+
+import { ProfileCardComponent } from './profile-card.component';
+
+describe('ProfileCardComponent', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ProfileCardComponent],
+      providers: [provideZonelessChangeDetection(), provideRouter([])],
+    }).compileComponents();
+  });
+
+  it('should create', () => {
+    const fixture = TestBed.createComponent(ProfileCardComponent);
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('should display Khai Ning (Mr KN) and core stack rows', () => {
+    const fixture = TestBed.createComponent(ProfileCardComponent);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.textContent).toContain('Khai Ning (Mr KN)');
+    expect(el.querySelectorAll('.matrix-row').length).toBe(4);
+  });
+});

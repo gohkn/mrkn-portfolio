@@ -26,4 +26,24 @@ describe('AppComponent', () => {
     expect(compiled.querySelector('app-header')).toBeTruthy();
     expect(compiled.querySelector('app-bottom-nav')).toBeTruthy();
   });
+
+  it('should render footer with Khai Ning identity and email link', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const footer = (fixture.nativeElement as HTMLElement).querySelector('.site-footer');
+    expect(footer?.textContent).toContain('Khai Ning (Mr KN)');
+    expect(footer?.textContent).toContain('kn.code.dev@gmail.com');
+  });
+
+  it('should focus main content when skip link is activated', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const main = (fixture.nativeElement as HTMLElement).querySelector(
+      '#main-content'
+    ) as HTMLElement;
+    const focusSpy = spyOn(main, 'focus');
+    const event = new MouseEvent('click');
+    fixture.componentInstance.focusMain(event);
+    expect(focusSpy).toHaveBeenCalled();
+  });
 });

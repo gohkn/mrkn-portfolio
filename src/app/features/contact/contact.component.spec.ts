@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { provideRouter } from '@angular/router';
 
 import { ContactComponent } from './contact.component';
 
@@ -8,7 +9,7 @@ describe('ContactComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ContactComponent],
-      providers: [provideZonelessChangeDetection(), provideAnimationsAsync()],
+      providers: [provideZonelessChangeDetection(), provideRouter([]), provideAnimationsAsync()],
     }).compileComponents();
   });
 
@@ -20,28 +21,56 @@ describe('ContactComponent', () => {
   it('should start with invalid form (empty required fields)', () => {
     const fixture = TestBed.createComponent(ContactComponent);
     fixture.detectChanges();
-    // Access protected member through any-free pattern using component instance
     const component = fixture.componentInstance as unknown as {
       form: { invalid: boolean };
     };
     expect(component.form.invalid).toBe(true);
   });
 
-  it('should default active swatch to white', () => {
+  it('should target kn.code.dev@gmail.com and include active topic in mailto href', () => {
     const fixture = TestBed.createComponent(ContactComponent);
-    const component = fixture.componentInstance as unknown as {
-      activeSwatch: () => string;
-    };
-    expect(component.activeSwatch()).toBe('white');
+    fixture.componentInstance.selectTopic('Architecture Review');
+    const href = fixture.componentInstance.buildMailtoHref();
+    expect(href).toContain('mailto:kn.code.dev@gmail.com');
+    expect(href).toContain(encodeURIComponent('[Architecture Review]'));
   });
 
-  it('should update active swatch when selected', () => {
+  it('should strip CR/LF characters from subject fields in mailto href', () => {
     const fixture = TestBed.createComponent(ContactComponent);
     const component = fixture.componentInstance as unknown as {
-      selectSwatch: (c: string) => void;
-      activeSwatch: () => string;
+      form: { patchValue: (v: { name: string }) => void };
+      buildMailtoHref: () => string;
     };
-    component.selectSwatch('cyan');
-    expect(component.activeSwatch()).toBe('cyan');
+    component.form.patchValue({ name: 'Alice\r\nBcc:evil@example.com' });
+    const href = component.buildMailtoHref();
+    const subjectPart = href.split('&body=')[0] ?? '';
+    expect(subjectPart).not.toContain('%0D');
+    expect(subjectPart).not.toContain('%0A');
+  });
+
+  it('should mark fields touched on invalid submit and build full body on valid submit', () => {
+    const fixture = TestBed.createComponent(ContactComponent);
+    const component = fixture.componentInstance as unknown as {
+      form: {
+        touched: boolean;
+        patchValue: (v: { name: string; email: string; message: string }) => void;
+      };
+      onSubmit: () => void;
+      buildMailtoHref: () => string;
+    };
+
+    component.onSubmit();
+    expect(component.form.touched).toBe(true);
+
+    component.form.patchValue({
+      name: 'Hiring Lead',
+      email: 'lead@example.com',
+      message: 'Interested in discussing a senior platform role.',
+    });
+    component.onSubmit();
+
+    const href = component.buildMailtoHref();
+    expect(href).toContain(encodeURIComponent('Hiring Lead'));
+    expect(href).toContain(encodeURIComponent('Reply-to: lead@example.com'));
   });
 });

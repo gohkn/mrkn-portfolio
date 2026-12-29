@@ -1,0 +1,61 @@
+# Breakdown for epic-portfolio-ux-upgrade
+
+[[entry]]
+id = 1
+type = "story"
+title = "Restore Angular build and add light/dark theme system"
+description = "Fix the truncated angular.json lint/build config, harden CI quality gates, author DESIGN.md, and ship a CSP-safe ThemeService with Material 3 light/dark tokens."
+verify = "Run `npm run lint && npm run build` and toggle the header theme button to verify light and dark themes switch without console or CSP errors."
+covers = ["REQ-01", "REQ-02"]
+okrs = ["OKR-1"]
+invariants = ["INV-1"]
+context = ["DESIGN.md", "angular.json", "src/styles.scss"]
+after = []
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Add Selected Work, printable Resume, and navigation UX polish"
+description = "Upgrade header and bottom navigation (replacing the '?' Contact icon and adding Work), frame the character illustration cleanly, and ship filterable Projects and printable Resume pages."
+verify = "Navigate across Home, Story, Work, Stack, Resume, and Contact and verify filters, print trigger, and semantic h1 landmarks."
+covers = ["REQ-03", "REQ-04"]
+okrs = ["OKR-2"]
+invariants = ["INV-1", "INV-2"]
+context = ["DESIGN.md", "src/app/app.routes.ts", "src/app/core/data/projects.data.ts"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Wire interactive Contact card and complete BMAD v7.3.0 setup"
+description = "Make Contact swatch tinting, topic pills, clipboard email copy, and mailto link generation functional, and finalize BMAD v7.3.0 skills, _bmad/config.toml, and verified AGENTS.md."
+verify = "Select swatches and topics on /contact, run `uv run _bmad/method/scripts/tickets.py trace`, and run the full quality suite."
+covers = ["REQ-05", "REQ-06"]
+okrs = ["OKR-1", "OKR-2"]
+invariants = ["INV-1", "INV-2"]
+context = ["AGENTS.md", "_bmad/config.toml", "src/app/features/contact/contact.component.ts"]
+after = [2]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Executive Engineering redesign, branding update, and security hardening"
+description = "Refine the portfolio into the Executive Engineering layout with ProfileCardComponent, Khai Ning (Mr KN) / kn.code.dev@gmail.com branding, high-contrast tokens, labeled mobile bottom nav, Angular 22 + @angular/build upgrade eliminating all npm vulnerabilities, Nginx security-headers.conf + real 404 probe rejection, and hardened CI workflows."
+verify = "Run `npm run lint && npm run format:check && npm run test:ci && npm run build && npm run build:gh && npm run audit`, inspect `tickets.py trace`, and verify all 6 routes in Chromium."
+covers = ["REQ-07", "REQ-08"]
+okrs = ["OKR-1", "OKR-2"]
+invariants = ["INV-1", "INV-2"]
+context = ["DESIGN.md", "AGENTS.md", "nginx/security-headers.conf", ".github/workflows/ci.yml", "package.json"]
+after = [3]
+hitl = false
+risk = "low"
+refine = true

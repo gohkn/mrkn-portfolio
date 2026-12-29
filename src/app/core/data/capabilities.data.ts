@@ -5,18 +5,18 @@ export const CAPABILITIES: readonly Capability[] = [
     label: 'FRONTEND',
     iconColor: 'cyan',
     iconKey: 'monitor',
-    title: 'User Interfaces',
+    title: 'Web Interfaces & Design Systems',
     description:
-      'Angular as the daily driver in my current role — components built to be tested, themed, and accessible. React.js from previous transit work, still familiar for lighter SPAs. TypeScript everywhere, with Karma + Jasmine for coverage that satisfies SonarQube gates.',
+      'Angular as primary enterprise framework — zoneless, signal-driven components built for testability, WCAG accessibility, and strict CSP compliance. Production React.js experience from transit operations, backed by TypeScript and Karma/Jasmine coverage meeting SonarQube quality gates.',
     tags: ['Angular', 'TypeScript', 'React.js', 'HTML / SCSS', 'Karma / Jasmine', 'RxJS'],
   },
   {
     label: 'BACKEND & APIs',
     iconColor: 'green',
     iconKey: 'database',
-    title: 'Services & Data',
+    title: 'Distributed Services & Data',
     description:
-      '.NET Core for new services, .NET Framework for the legacy that still pays the bills. SQL Server with stored procedures, query tuning, and proper data modelling. REST APIs documented in OpenAPI. Node.js when the stack calls for it.',
+      '.NET Core for modern service architectures and .NET Framework for long-lived enterprise production workloads. SQL Server stored procedures, execution plan tuning, and relational modeling alongside OpenAPI-documented REST contracts and Node.js services.',
     tags: [
       '.NET Core',
       '.NET Framework',
@@ -31,18 +31,18 @@ export const CAPABILITIES: readonly Capability[] = [
     label: 'CLOUD & INFRA',
     iconColor: 'orange',
     iconKey: 'cloud',
-    title: 'Where it Runs',
+    title: 'Cloud & Runtime Infrastructure',
     description:
-      'Kubernetes for containers, Docker for everything containerised, Windows Server and IIS for the on-prem half. Workloads on Azure (primary) and GCP. Comfortable across cloud-native and traditional bare-metal banking infrastructure.',
+      'Container orchestration with Kubernetes and Docker, paired with Windows Server and IIS for hybrid on-premises environments. Experience operating workloads across Microsoft Azure and Google Cloud Platform in regulated enterprise topologies.',
     tags: ['Kubernetes', 'Docker', 'Microsoft Azure', 'Google Cloud', 'Windows Server', 'IIS'],
   },
   {
     label: 'DELIVERY & OPS',
     iconColor: 'purple',
     iconKey: 'settings',
-    title: 'Pipelines & Production',
+    title: 'CI/CD Pipelines & Operations',
     description:
-      "Azure DevOps and GitLab CI for delivery, SonarQube for coverage gates, Control-M for the overnight batch layer at the bank. PowerShell and shell for the glue, and the habit of writing the runbook before it's needed.",
+      'Automated build and release governance in Azure DevOps and GitLab CI, static analysis via SonarQube, and overnight batch orchestration with Control-M. PowerShell and Bash automation supported by documented operational runbooks.',
     tags: [
       'Azure DevOps / TFS',
       'GitLab CI',
@@ -56,9 +56,9 @@ export const CAPABILITIES: readonly Capability[] = [
     label: 'PRACTICE',
     iconColor: 'pink',
     iconKey: 'shield',
-    title: 'Architecture & Security',
+    title: 'Architecture & Security Governance',
     description:
-      'Microservices when they fit, event-driven where async helps, OAuth/JWT for the parts that need a real identity story. OWASP-aware code review baked into the workflow. Comfortable with the audit trails, change controls, and segregation of duties that banking demands.',
+      'Pragmatic microservices and event-driven integration secured with OAuth 2.0, OIDC, and JWT. OWASP Top 10 security reviews, strict audit logging, change controls, and segregation of duties tailored to regulated financial systems.',
     tags: [
       'Microservices',
       'Event-Driven',

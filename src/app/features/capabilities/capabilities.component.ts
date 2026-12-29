@@ -1,13 +1,14 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
-import { EraCardComponent } from '@shared/components/era-card/era-card.component';
-import { IconComponent } from '@shared/components/era-card/icon.component';
 import { CAPABILITIES } from '@core/data/capabilities.data';
 import { CERTIFICATIONS } from '@core/data/certifications.data';
+import { EraCardComponent } from '@shared/components/era-card/era-card.component';
+import { IconComponent } from '@shared/components/era-card/icon.component';
 
 @Component({
   selector: 'app-capabilities',
-  imports: [EraCardComponent, IconComponent],
+  imports: [RouterLink, EraCardComponent, IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './capabilities.component.html',
   styleUrl: './capabilities.component.scss',
@@ -15,4 +16,17 @@ import { CERTIFICATIONS } from '@core/data/certifications.data';
 export class CapabilitiesComponent {
   protected readonly capabilities = CAPABILITIES;
   protected readonly certifications = CERTIFICATIONS;
+  protected readonly selectedDomain = signal<string>('all');
+
+  protected readonly filteredCapabilities = computed(() => {
+    const domain = this.selectedDomain();
+    if (domain === 'all') {
+      return CAPABILITIES;
+    }
+    return CAPABILITIES.filter((cap) => cap.label === domain);
+  });
+
+  selectDomain(domain: string): void {
+    this.selectedDomain.set(domain);
+  }
 }

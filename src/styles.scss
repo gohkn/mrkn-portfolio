@@ -1,19 +1,23 @@
 // =========================================================
-// Mr KN Portfolio — Global Styles (Angular 21 / Material 3)
+// Khai Ning (Mr KN) Portfolio — Executive Engineering Styles
+// Design tokens aligned with DESIGN.md
 // =========================================================
 @use '@angular/material' as mat;
 
-// ---- Material 3 theme ----
+// ---- Material 3 theme (follows color-scheme light/dark) ----
 html {
+  color-scheme: light;
+
   @include mat.theme(
     (
       color: (
+        theme-type: color-scheme,
         primary: mat.$cyan-palette,
-        tertiary: mat.$orange-palette,
+        tertiary: mat.$blue-palette,
       ),
       typography: (
-        plain-family: 'Sora, system-ui, sans-serif',
-        brand-family: 'Sora, system-ui, sans-serif',
+        plain-family: "'Inter', system-ui, -apple-system, sans-serif",
+        brand-family: "'Inter', system-ui, -apple-system, sans-serif",
       ),
       density: 0,
     )
@@ -22,26 +26,82 @@ html {
 
 // ---- Design tokens ----
 :root {
-  --bg: #f7f6f2;
-  --dot: #d8d6cf;
+  --bg: #f8fafc;
+  --bg-subtle: #f1f5f9;
   --card: #ffffff;
-  --ink: #1a1a1a;
-  --ink-soft: #5a5a5a;
-  --ink-mute: #999;
-  --accent: #4cc9e0;
-  --accent-deep: #2ba8c0;
-  --tag-border: #e0ddd4;
+  --card-muted: #f1f5f9;
+  --card-border: #e2e8f0;
+  --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.03);
+  --card-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 14px 32px rgba(15, 23, 42, 0.05);
+  --glass-bg: rgba(248, 250, 252, 0.9);
+  --ink: #0f172a;
+  --ink-soft: #475569;
+  --ink-mute: #64748b;
+  --accent: #0891b2;
+  --accent-deep: #0e7490;
+  --brand-mark-bg: #0e7490;
+  --brand-mark-ink: #ffffff;
+  --tag-border: #cbd5e1;
 
-  --pastel-cyan: #e8f6fa;
-  --pastel-cyan-border: #b8e0ea;
-  --pastel-green: #ecf5ea;
-  --pastel-green-border: #c5dfc0;
-  --pastel-orange: #fbeee0;
-  --pastel-orange-border: #efc99a;
-  --pastel-purple: #ece8f5;
-  --pastel-purple-border: #c5b8df;
-  --pastel-pink: #fae8ec;
-  --pastel-pink-border: #efb8c4;
+  --pastel-cyan: #ecfeff;
+  --pastel-cyan-border: #a5f3fc;
+  --pastel-cyan-ink: #0e7490;
+  --pastel-green: #f0fdf4;
+  --pastel-green-border: #bbf7d0;
+  --pastel-green-ink: #15803d;
+  --pastel-orange: #fff7ed;
+  --pastel-orange-border: #fed7aa;
+  --pastel-orange-ink: #c2410c;
+  --pastel-purple: #f5f3ff;
+  --pastel-purple-border: #ddd6fe;
+  --pastel-purple-ink: #6d28d9;
+  --pastel-pink: #fff1f2;
+  --pastel-pink-border: #fecdd3;
+  --pastel-pink-ink: #be123c;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0b0f17;
+  --bg-subtle: #111827;
+  --card: #111827;
+  --card-muted: #1e293b;
+  --card-border: #1f2937;
+  --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --card-shadow-hover: 0 8px 28px rgba(0, 0, 0, 0.48);
+  --glass-bg: rgba(11, 15, 23, 0.9);
+  --ink: #f8fafc;
+  --ink-soft: #94a3b8;
+  --ink-mute: #94a3b8;
+  --accent: #38bdf8;
+  --accent-deep: #7dd3fc;
+  --brand-mark-bg: #0e7490;
+  --brand-mark-ink: #ffffff;
+  --tag-border: #334155;
+
+  --pastel-cyan: #0c2a36;
+  --pastel-cyan-border: #164e63;
+  --pastel-cyan-ink: #67e8f9;
+  --pastel-green: #0f291e;
+  --pastel-green-border: #166534;
+  --pastel-green-ink: #86efac;
+  --pastel-orange: #2d1b10;
+  --pastel-orange-border: #7c2d12;
+  --pastel-orange-ink: #fdba74;
+  --pastel-purple: #201836;
+  --pastel-purple-border: #4c1d95;
+  --pastel-purple-ink: #c4b5fd;
+  --pastel-pink: #2d121d;
+  --pastel-pink-border: #881337;
+  --pastel-pink-ink: #fda4af;
+}
+
+// Align Material 3 primary filled CTAs with Executive teal identity in both modes
+:root,
+html[data-theme='dark'] {
+  --mat-button-filled-container-color: var(--brand-mark-bg);
+  --mat-button-filled-label-text-color: var(--brand-mark-ink);
 }
 
 // ---- Reset ----
@@ -62,52 +122,146 @@ html {
 
 body {
   background-color: var(--bg);
-  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
-  background-size: 22px 22px;
   color: var(--ink);
-  font-family: 'Sora', system-ui, sans-serif;
+  font-family:
+    'Inter',
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-size: 16px;
   line-height: 1.6;
   min-height: 100vh;
-  padding-bottom: 120px;
+  padding-bottom: 48px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+// ---- Accessibility ----
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.15s ease;
+
+  &:focus {
+    top: 16px;
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 2px;
 }
 
 // ---- Utilities ----
 .mono {
   font-family: 'JetBrains Mono', monospace;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
 }
 
 .container {
-  max-width: 1100px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
+}
+
+.container:focus {
+  outline: none;
 }
 
 .page-title {
-  font-size: clamp(48px, 9vw, 88px);
+  font-size: clamp(34px, 5vw, 52px);
   font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  margin-bottom: 30px;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  margin-bottom: 16px;
 }
 
 .page-intro {
-  font-size: clamp(18px, 2.2vw, 22px);
-  line-height: 1.5;
-  max-width: 720px;
-  margin-bottom: 50px;
+  font-size: clamp(16px, 1.8vw, 18px);
+  line-height: 1.6;
+  max-width: 68ch;
+  margin-bottom: 32px;
+  color: var(--ink-soft);
 }
 
 .section-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
-  letter-spacing: 0.25em;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 14px;
+}
+
+.page-enter {
+  animation: pageFadeIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ---- Filter chip bar ----
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.filter-chip {
+  appearance: none;
+  border: 1px solid var(--tag-border);
+  background: var(--card);
   color: var(--ink-soft);
-  margin-bottom: 20px;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s,
+    color 0.15s;
+
+  &:hover {
+    border-color: var(--accent-deep);
+    color: var(--ink);
+  }
+
+  &.active {
+    background: var(--pastel-cyan);
+    border-color: var(--pastel-cyan-border);
+    color: var(--pastel-cyan-ink);
+    font-weight: 600;
+  }
 }
 
 // ---- Material form-field overrides ----
@@ -117,8 +271,8 @@ body {
 
 .mat-mdc-text-field-wrapper,
 .mdc-text-field--filled:not(.mdc-text-field--disabled) {
-  background-color: #ededea !important;
-  border-radius: 16px !important;
+  background-color: var(--card-muted) !important;
+  border-radius: 10px !important;
 }
 
 .mat-mdc-form-field-focus-overlay {
@@ -129,8 +283,41 @@ body {
   display: none !important;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 860px) {
   body {
-    padding-bottom: 100px;
+    padding-bottom: 96px;
+  }
+  .container {
+    padding: 0 18px;
+  }
+  .mat-mdc-snack-bar-container {
+    margin-bottom: 84px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .page-enter {
+    animation: none;
+  }
+  body {
+    transition: none;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding-bottom: 0 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .container {
+    max-width: 100%;
+    padding: 0;
   }
 }

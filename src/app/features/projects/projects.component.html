@@ -1,0 +1,87 @@
+<section class="page-enter">
+  <h1 class="page-title">Selected Work</h1>
+  <p class="page-intro">
+    Production systems, operational platforms, and developer tools built across investment banking,
+    public transit, and personal engineering experiments.
+  </p>
+
+  <div class="filter-bar" role="group" aria-label="Filter projects by domain">
+    @for (cat of categories; track cat.id) {
+      <button
+        type="button"
+        class="filter-chip"
+        [class.active]="selectedCategory() === cat.id"
+        [attr.aria-pressed]="selectedCategory() === cat.id"
+        (click)="selectCategory(cat.id)"
+      >
+        {{ cat.label }} ({{ countFor(cat.id) }})
+      </button>
+    }
+  </div>
+
+  <div class="projects-list">
+    @for (project of filteredProjects(); track project.id) {
+      <article class="project-card">
+        <div class="project-header">
+          <div>
+            <div class="project-meta mono">{{ project.categoryLabel }} · {{ project.period }}</div>
+            <h2 class="project-title">{{ project.title }}</h2>
+          </div>
+          <div class="project-icon-box" [class]="project.iconColor">
+            <app-icon [name]="project.iconKey" [size]="28" />
+          </div>
+        </div>
+
+        <p class="project-summary">{{ project.summary }}</p>
+
+        <div class="pill-tags">
+          @for (tag of project.tags; track tag) {
+            <span class="pill-tag">{{ tag }}</span>
+          }
+        </div>
+
+        <div class="project-actions">
+          <button
+            type="button"
+            class="details-toggle"
+            [attr.aria-expanded]="expandedId() === project.id"
+            (click)="toggleDetails(project.id)"
+          >
+            {{
+              expandedId() === project.id
+                ? 'Hide architecture notes −'
+                : 'Architecture & delivery +'
+            }}
+          </button>
+
+          @if (project.repoUrl) {
+            <a class="repo-link" [href]="project.repoUrl" target="_blank" rel="noopener noreferrer">
+              <span>View on GitHub</span>
+              <app-icon name="external" [size]="15" />
+            </a>
+          }
+        </div>
+
+        @if (expandedId() === project.id) {
+          <div class="project-details">
+            <div class="details-label mono">ARCHITECTURE & APPROACH</div>
+            <p class="details-text">{{ project.architecture }}</p>
+            <ul class="delivery-list">
+              @for (note of project.deliveryNotes; track note) {
+                <li>{{ note }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </article>
+    }
+  </div>
+
+  <div class="projects-cta">
+    <p class="cta-note">Looking for stack-level depth or certifications?</p>
+    <div class="cta-links">
+      <a routerLink="/capabilities" class="text-link">Explore Capabilities →</a>
+      <a routerLink="/contact" class="text-link">Start a Conversation →</a>
+    </div>
+  </div>
+</section>

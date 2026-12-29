@@ -1,0 +1,75 @@
+---
+type: epic
+title: "Portfolio Build Restoration, UI/UX Upgrade & BMAD Onboarding"
+okrs:
+  - OKR-1
+  - OKR-2
+invariants:
+  - INV-1
+  - INV-2
+sources:
+  - README.md
+  - SETUP.md
+companions:
+  - DESIGN.md
+status: in-progress
+refined: true
+risk: low
+---
+
+# Portfolio Build Restoration, UI/UX Upgrade & BMAD Onboarding
+
+## Description
+
+Restore the broken Angular CLI workspace configuration, upgrade the portfolio to a professional Executive Engineering UI/UX with `Khai Ning (Mr KN)` (`kn.code.dev@gmail.com`) branding, eliminate security vulnerabilities across npm dependencies, Nginx/Docker runtime, CI/CD workflows, and client input handling, and establish a full BMAD v7.3.0 engineering setup in the repository.
+
+## Outcome
+
+Visitors experience an accessible, light/dark-themed Executive Engineering portfolio with structured desktop navigation, labeled mobile bottom dock, Engineering Profile matrix, filterable project showcase, printable CV, and sanitized direct contact workflows, while maintainers operate with zero npm vulnerabilities, hardened CI/Docker/Nginx configs, and traceable BMAD v7.3.0 specs.
+
+## OKRs
+
+| ID | Measure | Baseline | Passable | Good | Excellent | How Measured | Owning Stories |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| OKR-1 | Build, lint, test, and security posture | `ng lint`/`ng build` failing; 35+ dev/prod npm CVEs; unpinned CI actions | Lint, format, build, tests pass; prod CVEs = 0 | Zero prod and dev npm CVEs; hardened Nginx/Docker/CI; `ChromeHeadlessCI` passes | Full Angular 22 + `@angular/build` CI parity, 0 npm CVEs, verified live dark/light UI | `npm run lint && npm run format:check && npm run test:ci && npm run build && npm run audit` | 1, 3, 4 |
+| OKR-2 | Navigation & Executive UI/UX completeness | 4 routes, `#` dead links, `?` contact icon, chibi artwork, pastel contact swatches | All 6 routes semantic (`<h1>`), dead links fixed | Executive slate-teal hierarchy + `ProfileCardComponent` + filterable `/projects` + printable `/resume` | Verified desktop/mobile light & dark live browser rendering across all 6 routes | Live route smoke checks and Karma component specs | 2, 3, 4 |
+
+## Invariants
+
+- **INV-1 — Strict CSP & XSS safety:** The application shall never introduce `any`, `bypassSecurityTrustHtml`, `[innerHTML]`, or inline `<script>` elements, keeping `src/index.html` and `nginx/security-headers.conf` CSP synchronized.
+- **INV-2 — Grounded portfolio content:** All portfolio timeline, capability, certification, and project copy shall originate from `src/app/core/data/*.data.ts` with `Khai Ning (Mr KN)` (`kn.code.dev@gmail.com`) and `github.com/gohkn` without fabricated claims.
+
+## Requirements
+
+- **REQ-01 — Workspace build restoration:** WHEN `npm run lint` or `npm run build` executes, `angular.json` shall resolve valid `@angular-eslint/builder:lint` targets and disable build-time font inlining so offline/proxied builds succeed.
+- **REQ-02 (OKR-1) — CSP-safe Light/Dark theme:** WHEN a user toggles the theme control or loads the app with a stored/system preference, `ThemeService` shall update `data-theme` and Material 3 `color-scheme` tokens without inline scripts.
+- **REQ-03 — Semantic navigation & routes:** WHEN a visitor navigates the portfolio, `AppComponent`, `HeaderComponent`, and `BottomNavComponent` shall expose accessible `<h1>` landmarks, a mail icon for Contact, desktop top links, a labeled mobile bottom bar, `/projects`, and `/resume`.
+- **REQ-04 (OKR-2) — Domain filtering & printable CV:** WHEN a visitor selects a filter chip on `/projects`, `/story`, or `/capabilities`, or clicks Print on `/resume`, the UI shall filter cards reactively via Angular signals or invoke print-formatted output.
+- **REQ-05 — Direct Contact card UX:** WHEN a visitor selects an inquiry topic, copies `kn.code.dev@gmail.com`, or prepares a note on `/contact`, the clean note card shall validate lengths, strip CR/LF characters from `mailto:` headers, copy to clipboard, and build an encoded `mailto:` link.
+- **REQ-06 (OKR-1) — BMAD v7.3.0 onboarding:** WHEN BMAD scripts run in this repository, `.agents/skills/`, `_bmad/config.toml`, `DESIGN.md`, `AGENTS.md`, and `_bmad-output/` shall validate cleanly via `setup.py --status` and `tickets.py trace`.
+- **REQ-07 (OKR-2) — Executive Engineering redesign & branding:** WHEN the site loads across desktop and mobile, hero visuals shall use `ProfileCardComponent` (removing obsolete chibi illustrations), crisp slate-teal surfaces (`#F8FAFC`/`#0B0F17`), and consistent `Khai Ning (Mr KN)` / `kn.code.dev@gmail.com` branding with high dark/light contrast.
+- **REQ-08 (OKR-1) — Full-stack security hardening:** WHEN dependencies, Nginx config, Dockerfile, and GitHub Actions run, `npm audit` shall report 0 vulnerabilities (via Angular 22 + `@angular/build` + `angular-cli-ghpages` 3.1.2), Nginx shall enforce `security-headers.conf` across nested blocks and real 404 probe rejection, CI workflows shall pin third-party SHAs (`trivy-action`), enforce `--ignore-scripts`, and apply least-privilege job permissions.
+
+## Story Coverage Matrix
+
+| Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants | OKRs Moved |
+| --- | --- | --- | --- | --- |
+| **1** | Build restoration, CI parity, `DESIGN.md`, and light/dark `ThemeService` | REQ-01, REQ-02 | INV-1 | OKR-1 |
+| **2** | Navigation polish, `/projects` showcase, printable `/resume`, and semantic headings | REQ-03, REQ-04 | INV-1, INV-2 | OKR-2 |
+| **3** | Interactive Contact workflow, `AGENTS.md`, and BMAD ticket tree | REQ-05, REQ-06 | INV-1, INV-2 | OKR-1, OKR-2 |
+| **4** | Executive Engineering redesign, `ProfileCardComponent`, `kn.code.dev@gmail.com`, and full security hardening | REQ-07, REQ-08 | INV-1, INV-2 | OKR-1, OKR-2 |
+
+## Done when
+
+- `npm run lint`, `npm run format:check`, `npm run test:ci`, `npm run build`, `npm run build:gh`, and `npm run audit` pass cleanly with 0 vulnerabilities (`OKR-1`, `INV-1`).
+- Every route (`/`, `/story`, `/projects`, `/capabilities`, `/resume`, `/contact`) renders cleanly in light and dark themes on desktop and mobile (`OKR-2`, `INV-2`).
+- `uv run _bmad/method/scripts/tickets.py trace` reports `clean: true` (`OKR-1`).
+
+## Boundaries
+
+- Non-goal: Adding a backend server or external email SaaS secret; Contact stays static-friendly with clipboard copy and CR/LF-safe `mailto:` fallback.
+
+## References
+
+- [design — DESIGN.md, section Colors and Components]
+- [context — AGENTS.md, section Running and verifying]

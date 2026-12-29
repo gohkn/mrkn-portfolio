@@ -25,17 +25,23 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci --no-audit --no-fund
+        run: npm ci --no-audit --no-fund --ignore-scripts
+
+      - name: Lint
+        run: npm run lint
 
       - name: Format check
         run: npm run format:check --if-present
 
       - name: Unit tests with coverage
         run: npm run test:ci
+
+      - name: Production build check
+        run: npm run build
 
       - name: Upload coverage artifact
         uses: actions/upload-artifact@v4
@@ -44,8 +50,10 @@ jobs:
           path: coverage/
           retention-days: 7
 
-      - name: npm audit (fail on high+, production deps only)
-        run: npm audit --omit=dev --audit-level=high
+      - name: npm audit (production low+ and all high+)
+        run: |
+          npm audit --omit=dev --audit-level=low
+          npm audit --audit-level=high
 
   docker-build:
     name: Docker Build & Scan
@@ -73,7 +81,7 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Trivy vulnerability scan
-        uses: aquasecurity/trivy-action@master
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: mr-kn-portfolio:ci
           format: table
@@ -99,11 +107,11 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci --no-audit --no-fund
+        run: npm ci --no-audit --no-fund --ignore-scripts
 
       - name: Tests with coverage
         run: npm run test:ci

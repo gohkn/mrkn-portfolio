@@ -1,60 +1,122 @@
 :host {
   display: block;
-  padding-top: 20px;
+  padding-top: 8px;
 }
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  gap: 50px;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 36px;
   align-items: start;
-  margin-bottom: 80px;
+  margin-bottom: 64px;
 }
 
 .direct-links {
   background: var(--card);
-  border-radius: 28px;
-  padding: 28px;
-  box-shadow: 0 2px 24px rgba(0, 0, 0, 0.03);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: var(--card-shadow);
 }
 
-.direct-link {
+.direct-link-row {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 16px 0;
-  color: var(--ink);
-  text-decoration: none;
-  border-bottom: 1px solid var(--tag-border);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transition:
-    padding-left 0.2s,
-    color 0.2s;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--card-border);
 
   &:last-child {
     border-bottom: none;
   }
+}
+
+.direct-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+  transition:
+    padding-left 0.15s,
+    color 0.15s;
+
   &:hover {
-    padding-left: 12px;
+    padding-left: 8px;
     color: var(--accent-deep);
   }
 
   .link-num {
-    opacity: 0.4;
+    opacity: 0.55;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+
+.copy-btn {
+  appearance: none;
+  border: 1px solid var(--tag-border);
+  background: var(--card-muted);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--accent-deep);
   }
 }
 
 .contact-card {
-  background: rgba(255, 255, 255, 0.7);
-  border-radius: 28px;
-  padding: 28px;
-  backdrop-filter: blur(8px);
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: var(--card-shadow);
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.topic-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.topic-chip {
+  appearance: none;
+  border: 1px solid var(--tag-border);
+  background: var(--card-muted);
+  color: var(--ink-soft);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s,
+    color 0.15s;
+
+  &.active {
+    background: var(--pastel-cyan);
+    border-color: var(--pastel-cyan-border);
+    color: var(--pastel-cyan-ink);
+  }
 }
 
 .contact-actions {
@@ -62,70 +124,31 @@
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 16px;
+  gap: 14px;
+  margin-top: 8px;
 }
 
-.color-picker {
+.submit-group {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
-  align-items: center;
-}
-
-.color-swatch {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  cursor: pointer;
-  border: 2px solid transparent;
-  transition: transform 0.15s;
-  padding: 0;
-
-  &:hover {
-    transform: scale(1.1);
-  }
-  &.active {
-    border-color: var(--ink);
-  }
-
-  &.swatch-white {
-    background: #fff;
-    border: 1.5px solid var(--ink);
-  }
-  &.swatch-purple {
-    background: #b8a8d8;
-  }
-  &.swatch-orange {
-    background: #f0a060;
-  }
-  &.swatch-cyan {
-    background: var(--accent);
-  }
-  &.swatch-green {
-    background: #7cc88c;
-  }
-  &.swatch-grey {
-    background: #c0bcb0;
-  }
 }
 
 .send-btn {
-  border-radius: 100px !important;
-  padding: 8px 36px !important;
-  height: 48px !important;
+  border-radius: 8px !important;
+  padding: 6px 18px !important;
+  height: 42px !important;
   font-weight: 600 !important;
 }
 
 .contact-private {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  letter-spacing: 0.2em;
+  font-size: 11px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-soft);
-  margin-top: 14px;
+  color: var(--ink-mute);
 }
 
-@media (max-width: 800px) {
+@media (max-width: 860px) {
   .contact-grid {
     grid-template-columns: 1fr;
     gap: 24px;
