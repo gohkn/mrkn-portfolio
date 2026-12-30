@@ -179,3 +179,19 @@ after = [11]
 hitl = false
 risk = "low"
 refine = true
+
+[[entry]]
+id = 13
+type = "story"
+title = "Custom 16-bit pixel-art digital character in ProfileCardComponent"
+description = "Generate a custom 16-bit retro handheld RPG pixel-art character portrait modeled on Khai Ning (Mr KN), optimize it as public/kn-character.png, and wire it into ProfileCardComponent with pixelated rendering and unit/E2E test coverage."
+verify = "Run `npm run lint && npm run format:check && npm run test:ci && npm run e2e && npm run audit` and verify CI + Pages deploy."
+covers = ["REQ-20"]
+okrs = ["OKR-2"]
+invariants = ["INV-1", "INV-2"]
+context = ["public/kn-character.png", "src/app/shared/components/profile-card/profile-card.component.html", "src/app/shared/components/profile-card/profile-card.component.scss", "src/app/shared/components/profile-card/profile-card.component.spec.ts"]
+after = [12]
+hitl = false
+risk = "low"
+refine = true
+

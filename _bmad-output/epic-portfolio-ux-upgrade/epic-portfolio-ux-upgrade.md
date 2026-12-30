@@ -60,6 +60,7 @@ Visitors experience an accessible, light/dark-themed Executive Engineering portf
 - **REQ-17 (OKR-2) — UI/UX & Accessibility Polish:** WHEN visitors navigate with keyboard in `CommandPaletteComponent` (`ArrowUp`/`ArrowDown`/`Enter`), combine incompatible filters on `/projects` (`@empty` reset), view the header on tablets (`861px–1060px`), or enable `prefers-reduced-motion`, the UI shall remain responsive, layered (`z-index: 200`), and accessible.
 - **REQ-18 (OKR-1, OKR-2) — Cypress E2E Pipeline:** WHEN `npm run e2e` or the CI `e2e` job runs against the production bundle, Cypress shall verify Home, Command Palette, Projects filtering & sandbox, Theme persistence, Contact/PDF/vCard assets, and zero horizontal overflow at `1280x800` and `390x844`.
 - **REQ-19 (OKR-1, OKR-2) — Above-the-fold Hero Fit, Command Palette Toast & Engineering Posture Card:** WHEN visitors land on `/` at laptop/mobile viewports, copy email via `⌘K`, or visit `/capabilities`, hero CTAs shall fit in a single row above the fold, `copy-email` shall trigger a `MatSnackBar` toast, and `/capabilities` shall display the verified `SITE ENGINEERING & SECURITY POSTURE` strip.
+- **REQ-20 (OKR-2) — Custom 2D Pixel-Art Digital Character:** WHEN visitors view `ProfileCardComponent` on `/`, the LCD telemetry bezel shall render a custom 16-bit pixel-art portrait (`public/kn-character.png`) modeled on Khai Ning (Mr KN) with crisp pixelated rendering and accessible `alt` text.
 
 ## Story Coverage Matrix
 
@@ -77,6 +78,7 @@ Visitors experience an accessible, light/dark-themed Executive Engineering portf
 | **10** | Command Palette keyboard nav & `z-index`, `/projects` `@empty` reset, tablet header, LCD texture & reduced-motion | REQ-17 | INV-1, INV-2 | OKR-2 |
 | **11** | Cypress E2E suite (`portfolio.cy.ts`), `npm run e2e`, and CI `e2e` job with failure screenshot artifacts | REQ-18 | INV-1, INV-2 | OKR-1, OKR-2 |
 | **12** | Single-row hero above-the-fold fit, `⌘K` copy snackbar toast, and `/capabilities` Engineering Posture strip | REQ-19 | INV-1, INV-2 | OKR-1, OKR-2 |
+| **13** | Custom 16-bit pixel-art digital character (`public/kn-character.png`) in `ProfileCardComponent` | REQ-20 | INV-1, INV-2 | OKR-2 |
 
 ## Done when
 

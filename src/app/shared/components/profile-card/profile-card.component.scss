@@ -59,11 +59,15 @@
 }
 
 .pixel-sprite {
+  width: 54px;
+  height: 54px;
   flex-shrink: 0;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid var(--pastel-cyan-border);
   background: var(--pastel-cyan);
-  padding: 4px;
+  padding: 2px;
+  object-fit: cover;
+  image-rendering: pixelated;
 }
 
 .profile-kicker {

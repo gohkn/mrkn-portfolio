@@ -25,7 +25,10 @@ describe('ProfileCardComponent', () => {
     expect(el.textContent).toContain('Khai Ning (Mr KN)');
     expect(el.querySelector('.lcd-bar')?.textContent).toContain('KN-LINK // READY');
     expect(el.querySelector('.status-led')).toBeTruthy();
-    expect(el.querySelector('.pixel-sprite')).toBeTruthy();
+    const sprite = el.querySelector('img.pixel-sprite') as HTMLImageElement | null;
+    expect(sprite).toBeTruthy();
+    expect(sprite?.getAttribute('src')).toBe('kn-character.png');
+    expect(sprite?.getAttribute('alt')).toContain('Khai Ning');
     expect(el.querySelector('.profile-badge')?.textContent?.trim()).toBe('KN');
     expect(el.querySelectorAll('.matrix-row').length).toBe(3);
     expect(el.querySelectorAll('.cert-item').length).toBe(CERTIFICATIONS.length);
