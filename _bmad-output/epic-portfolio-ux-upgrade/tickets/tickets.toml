@@ -149,3 +149,18 @@ after = [9]
 hitl = false
 risk = "low"
 refine = true
+
+[[entry]]
+id = 11
+type = "story"
+title = "Cypress E2E testing suite and CI pipeline integration"
+description = "Install Cypress 16.7.0, configure cypress.config.ts and cypress/tsconfig.json, add comprehensive E2E tests in cypress/e2e/portfolio.cy.ts (Home, Command Palette, Projects filtering & sandbox, Theme persistence, Contact/PDF/vCard assets, desktop & mobile overflow), and add an e2e job to .github/workflows/ci.yml."
+verify = "Run `npm run lint && npm run format:check && npm run test:ci && npm run e2e && npm run audit` and verify CI e2e job passes."
+covers = ["REQ-18"]
+okrs = ["OKR-1", "OKR-2"]
+invariants = ["INV-1", "INV-2"]
+context = ["cypress.config.ts", "cypress/e2e/portfolio.cy.ts", "package.json", ".github/workflows/ci.yml"]
+after = [10]
+hitl = false
+risk = "low"
+refine = true

@@ -1,0 +1,78 @@
+import { checkNoOverflow } from '../support/e2e';
+
+describe('mrkn-portfolio E2E', () => {
+  it('renders Home Digivice card, mode switcher, Latest Note, and persists theme', () => {
+    cy.visit('/');
+    cy.get('.lcd-bar').should('contain.text', 'KN-LINK // READY');
+    cy.get('.pixel-sprite').should('exist');
+    cy.get('.profile-badge').should('contain.text', 'KN');
+    cy.get('.cert-item').should('have.length', 5);
+
+    cy.get('.about-grid .about-card').should('have.length', 3);
+    cy.contains('button', '02 · HOW I WORK').click();
+    cy.get('.principles-grid .about-card').should('have.length', 4);
+
+    cy.get('.theme-btn').click();
+    cy.get('html').should('have.attr', 'data-theme', 'dark');
+    cy.reload();
+    cy.get('html').should('have.attr', 'data-theme', 'dark');
+    cy.get('.theme-btn').click();
+    cy.get('html').should('have.attr', 'data-theme', 'light');
+
+    cy.get('.latest-note-bar').click();
+    cy.url().should('include', '/notes/zoneless-angular-strict-csp');
+    cy.contains('KEY TAKEAWAYS').should('be.visible');
+  });
+
+  it('supports Command Palette keyboard navigation to Projects, filtering, and Scoring Sandbox', () => {
+    cy.visit('/');
+    cy.get('.cmd-btn').click();
+    cy.get('.palette-dialog').should('be.visible');
+    cy.get('.palette-input').type('Selected Work');
+    cy.get('.palette-item').should('have.length', 1);
+    cy.get('.palette-input').type('{enter}');
+
+    cy.url().should('include', '/projects');
+    cy.contains('KEY TRADE-OFF').should('be.visible');
+
+    cy.contains('button.pill-tag', 'Pandas').click();
+    cy.get('.tag-filter-banner').should('contain.text', 'Pandas');
+    cy.get('.project-card').should('have.length', 1);
+
+    cy.contains('button', 'Case study & architecture +').click();
+    cy.contains('INTERACTIVE SCORING SANDBOX').should('be.visible');
+    cy.contains('.weight-ctrl', 'ROE (30%)').contains('button', '+').click();
+    cy.contains('.weight-ctrl', 'ROE (40%)').should('be.visible');
+    cy.get('.artifact-code').should('contain.text', 'ticker,pe_ratio');
+
+    cy.contains('button.filter-chip', 'Banking').click();
+    cy.get('.empty-state').should('be.visible');
+    cy.contains('button', 'Reset filters').click();
+    cy.get('.project-card').should('have.length', 5);
+  });
+
+  it('verifies Contact channels, downloadable assets, and zero overflow across desktop & mobile', () => {
+    cy.request('/khai-ning-resume.pdf').its('status').should('eq', 200);
+    cy.request('/khai-ning.vcf').its('status').should('eq', 200);
+
+    const routes = ['/', '/story', '/projects', '/capabilities', '/notes', '/resume', '/contact'];
+    for (const [width, height] of [
+      [1280, 800],
+      [390, 844],
+    ] as const) {
+      cy.viewport(width, height);
+      cy.visit('/');
+      checkNoOverflow();
+      for (const route of routes.slice(1)) {
+        cy.get(`a[href="${route}"]`).first().click({ force: true });
+        cy.url().should('include', route);
+        checkNoOverflow();
+      }
+    }
+
+    cy.visit('/');
+    cy.get('a[href="/contact"]').first().click({ force: true });
+    cy.get('a[href="khai-ning.vcf"]').should('exist');
+    cy.contains('button', 'Copy Hiring Pitch').should('be.visible');
+  });
+});
