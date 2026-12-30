@@ -32,12 +32,16 @@ describe('HomeComponent', () => {
     expect(cards.length).toBe(3);
   });
 
-  it('should render About Me highlights, How I Work principles, and Contact Me CTA', () => {
+  it('should render About Me highlights by default, switch to How I Work, and show Latest Note', () => {
     const fixture = TestBed.createComponent(HomeComponent);
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelectorAll('.about-grid .about-card').length).toBe(3);
-    expect(el.querySelectorAll('.principles-grid .about-card').length).toBe(4);
+    expect(el.querySelector('.latest-note-bar')).toBeTruthy();
     expect(el.textContent).toContain('Contact Me');
+
+    fixture.componentInstance.setMode('principles');
+    fixture.detectChanges();
+    expect(el.querySelectorAll('.principles-grid .about-card').length).toBe(4);
   });
 });

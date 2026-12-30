@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 
+import { TECHNICAL_NOTES } from '@core/data/notes.data';
 import { PROJECTS } from '@core/data/projects.data';
 import {
   ABOUT_HIGHLIGHTS,
@@ -60,7 +61,13 @@ const HOME_PATHWAYS: readonly HomePathway[] = [
 export class HomeComponent {
   protected readonly aboutHighlights = ABOUT_HIGHLIGHTS;
   protected readonly principles = ENGINEERING_PRINCIPLES;
+  protected readonly latestNote = TECHNICAL_NOTES[0];
   protected readonly stats = SITE_STATS;
   protected readonly meta = SITE_META;
   protected readonly pathways = HOME_PATHWAYS;
+  protected readonly activeMode = signal<'about' | 'principles'>('about');
+
+  setMode(mode: 'about' | 'principles'): void {
+    this.activeMode.set(mode);
+  }
 }

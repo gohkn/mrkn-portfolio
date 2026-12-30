@@ -104,3 +104,18 @@ after = [6]
 hitl = false
 risk = "low"
 refine = true
+
+[[entry]]
+id = 8
+type = "story"
+title = "Digivice 2D telemetry card, pixel sprite, Home mode switcher, and tactile UI"
+description = "Bring a subtle, executive-safe 2D Digivice telemetry feel to ProfileCardComponent (LCD bezel, status LED, crisp-pixel SVG sprite), combine Home About Me & How I Work into a 2-mode switcher with a Latest Note bar, and add tactile stepped button & packet-node styles."
+verify = "Run `npm run lint && npm run format:check && npm run test:ci && npm run build:gh && npm run build:docker && npm run audit`, run `tickets.py trace`, and verify in browser."
+covers = ["REQ-15"]
+okrs = ["OKR-2"]
+invariants = ["INV-1", "INV-2"]
+context = ["DESIGN.md", "src/app/shared/components/profile-card/profile-card.component.html", "src/app/features/home/home.component.html", "src/styles.scss"]
+after = [7]
+hitl = false
+risk = "low"
+refine = true

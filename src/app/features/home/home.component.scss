@@ -226,3 +226,42 @@ h1 {
     grid-template-columns: 1fr;
   }
 }
+
+.mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.latest-note-bar {
+  margin-top: 24px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-bottom-width: 2px;
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink);
+
+  &:hover {
+    border-color: var(--accent-deep);
+  }
+}
+
+.latest-tag {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--accent-deep);
+}
+
+.latest-title {
+  font-size: 14px;
+  font-weight: 600;
+  flex: 1;
+}

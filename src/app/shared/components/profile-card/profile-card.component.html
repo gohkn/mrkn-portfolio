@@ -1,9 +1,36 @@
 <aside class="profile-card" aria-label="Engineering Profile Snapshot">
-  <div class="profile-header">
-    <div>
-      <div class="profile-kicker mono">ENGINEERING PROFILE</div>
-      <h2 class="profile-name">{{ meta.displayName }}</h2>
-      <div class="profile-role">{{ meta.role }} · {{ meta.yearsExperience }}+ Years</div>
+  <div class="lcd-bar mono">
+    <span class="lcd-status">
+      <span class="status-led" aria-hidden="true"></span>
+      <span>KN-LINK // READY</span>
+    </span>
+    <span class="lcd-ver">2D-UI</span>
+  </div>
+
+  <div class="profile-header lcd-screen">
+    <div class="profile-id">
+      <svg
+        class="pixel-sprite"
+        viewBox="0 0 16 16"
+        width="40"
+        height="40"
+        shape-rendering="crispEdges"
+        aria-hidden="true"
+      >
+        <rect x="5" y="2" width="6" height="2" fill="var(--accent-deep)" />
+        <rect x="4" y="4" width="8" height="2" fill="var(--ink)" />
+        <rect x="4" y="6" width="8" height="2" fill="var(--accent-deep)" />
+        <rect x="5" y="6" width="2" height="1" fill="var(--card)" />
+        <rect x="9" y="6" width="2" height="1" fill="var(--card)" />
+        <rect x="5" y="8" width="6" height="2" fill="var(--ink)" />
+        <rect x="3" y="10" width="10" height="4" fill="var(--accent-deep)" />
+        <rect x="6" y="11" width="4" height="2" fill="var(--card)" />
+      </svg>
+      <div>
+        <div class="profile-kicker mono">ENGINEERING PROFILE</div>
+        <h2 class="profile-name">{{ meta.displayName }}</h2>
+        <div class="profile-role">{{ meta.role }} · {{ meta.yearsExperience }}+ Years</div>
+      </div>
     </div>
     <div class="profile-badge mono" aria-hidden="true">KN</div>
   </div>

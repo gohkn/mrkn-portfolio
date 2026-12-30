@@ -329,3 +329,28 @@ textarea:focus-visible {
     color: var(--pastel-#{$c}-ink);
   }
 }
+
+.filter-chip,
+.topic-chip,
+.pill-tag {
+  transition:
+    transform 0.1s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+.filter-chip.active::before,
+.topic-chip.active::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-right: 7px;
+  vertical-align: middle;
+}

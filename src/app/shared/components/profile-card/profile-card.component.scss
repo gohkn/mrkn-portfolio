@@ -5,18 +5,63 @@
 .profile-card {
   background: var(--card);
   border: 1px solid var(--card-border);
+  border-bottom-width: 3px;
   border-radius: 14px;
-  padding: 24px;
+  padding: 20px 24px 24px;
   box-shadow: var(--card-shadow);
+}
+
+.lcd-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--ink-mute);
+  margin-bottom: 10px;
+}
+
+.lcd-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-deep);
+  box-shadow: 0 0 0 2px var(--pastel-cyan);
+}
+
+.lcd-screen {
+  background: var(--card-muted);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 4px;
 }
 
 .profile-header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--card-border);
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-id {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pixel-sprite {
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 1px solid var(--pastel-cyan-border);
+  background: var(--pastel-cyan);
+  padding: 4px;
 }
 
 .profile-kicker {
@@ -40,12 +85,14 @@
 }
 
 .profile-badge {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
   border: 1px solid var(--pastel-cyan-border);
   background: var(--pastel-cyan);
   color: var(--pastel-cyan-ink);
+  font-size: 12px;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;

@@ -148,3 +148,9 @@ components:
 - **Do** keep exactly one `<h1>` per route, keyboard skip link, visible `:focus-visible` outlines, and `prefers-reduced-motion` support.
 - **Do** manage light/dark tokens via `ThemeService` (`data-theme` + Material 3 `color-scheme`) without inline `<script>` tags (preserving strict CSP `script-src 'self'`).
 - **Don't** re-introduce dot-grid textures, dashed sticker borders, pastel form tinting swatches, or fabricated metrics.
+
+## Digivice 2D Telemetry Accents
+
+- **Telemetry Bezel (`ProfileCardComponent`):** Uses a subtle `KN-LINK // READY` status bar, a teal status LED, an inset `.lcd-screen` header, and a crisp-pixel 16x16 SVG sprite (`shape-rendering="crispEdges"`).
+- **Mode Switcher (`HomeComponent`):** Condenses `01 · ABOUT ME` and `02 · HOW I WORK` into a 2-tab hardware-inspired switcher to keep mobile scroll compact.
+- **Tactile Controls:** Filter chips, topic chips, and `SYSTEM FLOW` packet nodes use stepped bottom borders, `:active` `1px` press feedback, and a `6px` active status dot.

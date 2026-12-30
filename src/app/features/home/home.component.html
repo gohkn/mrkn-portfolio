@@ -28,29 +28,50 @@
     </div>
   </div>
 
-  <div class="section-label" aria-hidden="true">▸ ABOUT ME</div>
-
-  <div class="about-grid">
-    @for (item of aboutHighlights; track item.label) {
-      <article class="about-card">
-        <div class="pathway-label mono">{{ item.label }}</div>
-        <h2 class="pathway-title">{{ item.title }}</h2>
-        <p class="pathway-summary">{{ item.description }}</p>
-      </article>
-    }
+  <div class="mode-bar" role="tablist" aria-label="Profile highlights mode">
+    <button
+      type="button"
+      role="tab"
+      class="filter-chip"
+      [class.active]="activeMode() === 'about'"
+      [attr.aria-selected]="activeMode() === 'about'"
+      (click)="setMode('about')"
+    >
+      01 · ABOUT ME
+    </button>
+    <button
+      type="button"
+      role="tab"
+      class="filter-chip"
+      [class.active]="activeMode() === 'principles'"
+      [attr.aria-selected]="activeMode() === 'principles'"
+      (click)="setMode('principles')"
+    >
+      02 · HOW I WORK
+    </button>
   </div>
 
-  <div class="section-label" aria-hidden="true">▸ HOW I WORK</div>
-
-  <div class="principles-grid">
-    @for (item of principles; track item.label) {
-      <article class="about-card">
-        <div class="pathway-label mono">{{ item.label }}</div>
-        <h2 class="pathway-title">{{ item.title }}</h2>
-        <p class="pathway-summary">{{ item.description }}</p>
-      </article>
-    }
-  </div>
+  @if (activeMode() === 'about') {
+    <div class="about-grid">
+      @for (item of aboutHighlights; track item.label) {
+        <article class="about-card">
+          <div class="pathway-label mono">{{ item.label }}</div>
+          <h2 class="pathway-title">{{ item.title }}</h2>
+          <p class="pathway-summary">{{ item.description }}</p>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="principles-grid">
+      @for (item of principles; track item.label) {
+        <article class="about-card">
+          <div class="pathway-label mono">{{ item.label }}</div>
+          <h2 class="pathway-title">{{ item.title }}</h2>
+          <p class="pathway-summary">{{ item.description }}</p>
+        </article>
+      }
+    </div>
+  }
 
   <div class="section-label" aria-hidden="true">▸ AT A GLANCE</div>
 
@@ -85,4 +106,12 @@
       </a>
     }
   </div>
+
+  @if (latestNote; as note) {
+    <a [routerLink]="['/notes', note.id]" class="latest-note-bar">
+      <span class="mono latest-tag">LATEST NOTE · {{ note.readTime }}</span>
+      <span class="latest-title">{{ note.title }}</span>
+      <span class="pathway-link">Read note →</span>
+    </a>
+  }
 </section>
