@@ -321,3 +321,11 @@ textarea:focus-visible {
     padding: 0;
   }
 }
+
+@each $c in 'cyan', 'green', 'orange', 'purple', 'pink' {
+  .project-icon-box.#{$c} {
+    background: var(--pastel-#{$c});
+    border-color: var(--pastel-#{$c}-border);
+    color: var(--pastel-#{$c}-ink);
+  }
+}

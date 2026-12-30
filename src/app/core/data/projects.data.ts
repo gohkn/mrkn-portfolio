@@ -99,6 +99,10 @@ export const PROJECTS: readonly ProjectItem[] = [
       'Documented CLI workflow built for repeatable weekly screening',
     ],
     tags: ['Python', 'Pandas', 'Yahoo Finance API', 'Value Scoring', 'CSV Export'],
+    artifactPreview: {
+      label: 'SAMPLE CSV OUTPUT SCHEMA',
+      code: 'ticker,pe_ratio,pb_ratio,roe_pct,value_score,target_weight\nEQUITY_A,9.4,0.85,14.2,86.5,0.20\nEQUITY_B,11.1,1.02,16.8,82.0,0.20',
+    },
   },
   {
     id: 'angular-sonarqube-skill',
@@ -128,6 +132,10 @@ export const PROJECTS: readonly ProjectItem[] = [
       'Prevents recurring coverage-path mismatches across enterprise CI builds',
     ],
     tags: ['Angular', 'Karma / Jasmine', 'SonarQube', 'PowerShell', 'TFS / CI'],
+    artifactPreview: {
+      label: 'SONAR-PROJECT.PROPERTIES EXCERPT',
+      code: 'sonar.javascript.lcov.reportPaths=coverage/mr-kn-portfolio/lcov.info\nsonar.testExecutionReportPaths=coverage/sonar-report.xml\nsonar.exclusions=**/*.spec.ts,**/dist/**',
+    },
   },
   {
     id: 'mrkn-portfolio-bmad',

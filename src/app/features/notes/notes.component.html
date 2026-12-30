@@ -18,14 +18,17 @@
           }
         </div>
 
-        <button
-          type="button"
-          class="note-toggle"
-          [attr.aria-expanded]="expandedId() === note.id"
-          (click)="toggleNote(note.id)"
-        >
-          {{ expandedId() === note.id ? 'Hide takeaways −' : 'Read key takeaways +' }}
-        </button>
+        <div class="note-actions">
+          <button
+            type="button"
+            class="note-toggle"
+            [attr.aria-expanded]="expandedId() === note.id"
+            (click)="toggleNote(note.id)"
+          >
+            {{ expandedId() === note.id ? 'Hide takeaways −' : 'Read key takeaways +' }}
+          </button>
+          <a [routerLink]="['/notes', note.id]" class="text-link">Permalink →</a>
+        </div>
 
         @if (expandedId() === note.id) {
           <div class="note-details">

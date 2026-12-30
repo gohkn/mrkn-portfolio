@@ -70,6 +70,11 @@ export interface ProjectCaseStudy {
   readonly outcome: string;
 }
 
+export interface ProjectArtifactPreview {
+  readonly label: string;
+  readonly code: string;
+}
+
 export interface ProjectItem {
   readonly id: string;
   readonly category: Exclude<ProjectCategory, 'all'>;
@@ -85,6 +90,7 @@ export interface ProjectItem {
   readonly caseStudy: ProjectCaseStudy;
   readonly deliveryNotes: readonly string[];
   readonly tags: readonly string[];
+  readonly artifactPreview?: ProjectArtifactPreview;
   readonly repoUrl?: string;
 }
 

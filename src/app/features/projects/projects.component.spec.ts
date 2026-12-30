@@ -52,4 +52,19 @@ describe('ProjectsComponent', () => {
     expect(details[0]?.textContent).toContain('PROBLEM');
     expect(details[0]?.textContent).toContain('Azure DevOps');
   });
+
+  it('should filter by clickable tech tag and render artifact preview when present', () => {
+    const fixture = TestBed.createComponent(ProjectsComponent);
+    fixture.detectChanges();
+
+    fixture.componentInstance.selectTag('Pandas');
+    fixture.detectChanges();
+    const cards = (fixture.nativeElement as HTMLElement).querySelectorAll('.project-card');
+    expect(cards.length).toBe(1);
+
+    const screenerId = PROJECTS[2]?.id ?? '';
+    fixture.componentInstance.toggleDetails(screenerId);
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).querySelector('.artifact-code')).toBeTruthy();
+  });
 });

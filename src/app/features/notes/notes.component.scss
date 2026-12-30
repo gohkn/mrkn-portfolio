@@ -58,6 +58,14 @@
   background: var(--card-muted);
 }
 
+.note-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .note-toggle {
   appearance: none;
   background: var(--card-muted);

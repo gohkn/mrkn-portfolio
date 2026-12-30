@@ -73,4 +73,12 @@ describe('ContactComponent', () => {
     expect(href).toContain(encodeURIComponent('Hiring Lead'));
     expect(href).toContain(encodeURIComponent('Reply-to: lead@example.com'));
   });
+
+  it('should render vCard download link and copy hiring pitch', async () => {
+    const fixture = TestBed.createComponent(ContactComponent);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('a[href="khai-ning.vcf"]')).toBeTruthy();
+    await expectAsync(fixture.componentInstance.copyPitch()).toBeResolved();
+  });
 });

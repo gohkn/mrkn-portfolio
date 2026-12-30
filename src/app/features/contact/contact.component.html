@@ -40,6 +40,20 @@
           }
         </div>
       }
+
+      <div class="quick-share">
+        <div class="section-label">▸ RECRUITER QUICK-SHARE</div>
+        <div class="quick-share-actions">
+          <a href="khai-ning.vcf" download="Khai-Ning.vcf" mat-stroked-button class="share-btn">
+            <app-icon name="download" [size]="15" />
+            <span>Save vCard (.vcf)</span>
+          </a>
+          <button type="button" mat-stroked-button class="share-btn" (click)="copyPitch()">
+            <app-icon [name]="copiedPitch() ? 'check' : 'copy'" [size]="15" />
+            <span>{{ copiedPitch() ? 'Pitch Copied' : 'Copy Hiring Pitch' }}</span>
+          </button>
+        </div>
+      </div>
     </div>
 
     <div>

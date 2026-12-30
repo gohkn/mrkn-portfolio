@@ -22,6 +22,7 @@ import { HeaderComponent } from '@shared/components/header/header.component';
       <div class="footer-meta mono">{{ meta.displayName }} · {{ meta.role }}</div>
       <div class="footer-links mono">
         <a [href]="'mailto:' + meta.emailAddress">{{ meta.emailAddress }}</a>
+        <a routerLink="/notes">Notes</a>
         <a routerLink="/resume">Resume</a>
         <a [href]="meta.repoUrl" target="_blank" rel="noopener noreferrer">Source ↗</a>
       </div>

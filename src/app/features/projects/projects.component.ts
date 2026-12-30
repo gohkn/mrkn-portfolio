@@ -28,18 +28,29 @@ const CATEGORY_OPTIONS: readonly CategoryOption[] = [
 export class ProjectsComponent {
   protected readonly categories = CATEGORY_OPTIONS;
   protected readonly selectedCategory = signal<ProjectCategory>('all');
+  protected readonly selectedTag = signal<string | null>(null);
   protected readonly expandedId = signal<string | null>(PROJECTS[0]?.id ?? null);
 
   protected readonly filteredProjects = computed(() => {
     const category = this.selectedCategory();
-    if (category === 'all') {
-      return PROJECTS;
-    }
-    return PROJECTS.filter((project) => project.category === category);
+    const tag = this.selectedTag();
+    return PROJECTS.filter((project) => {
+      const matchesCat = category === 'all' || project.category === category;
+      const matchesTag = tag === null || project.tags.includes(tag);
+      return matchesCat && matchesTag;
+    });
   });
 
   selectCategory(category: ProjectCategory): void {
     this.selectedCategory.set(category);
+  }
+
+  selectTag(tag: string): void {
+    this.selectedTag.update((current) => (current === tag ? null : tag));
+  }
+
+  clearTag(): void {
+    this.selectedTag.set(null);
   }
 
   toggleDetails(projectId: string): void {

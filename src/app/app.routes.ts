@@ -36,6 +36,11 @@ export const routes: Routes = [
     title: 'Technical Notes — Khai Ning (Mr KN)',
   },
   {
+    path: 'notes/:id',
+    loadComponent: () => import('./features/notes/notes.component').then((m) => m.NotesComponent),
+    title: 'Technical Notes — Khai Ning (Mr KN)',
+  },
+  {
     path: 'contact',
     loadComponent: () =>
       import('./features/contact/contact.component').then((m) => m.ContactComponent),

@@ -53,6 +53,7 @@ export class ContactComponent {
   protected readonly meta = SITE_META;
   protected readonly activeTopic = signal<InquiryTopic>('Role Inquiry');
   protected readonly copiedEmail = signal(false);
+  protected readonly copiedPitch = signal(false);
 
   constructor() {
     this.destroyRef.onDestroy(() => {
@@ -128,6 +129,36 @@ export class ContactComponent {
       }, COPY_FEEDBACK_MS);
     } catch {
       this.snackBar.open(`Email: ${this.meta.emailAddress}`, 'OK', {
+        duration: SNACKBAR_DURATION_MS,
+      });
+    }
+  }
+
+  async copyPitch(): Promise<void> {
+    const pitch = [
+      `${this.meta.displayName} — ${this.meta.role} (${this.meta.yearsExperience}+ years)`,
+      this.meta.tagline,
+      `Portfolio: https://gohkn.github.io/mrkn-portfolio/ | Resume PDF: https://gohkn.github.io/mrkn-portfolio/khai-ning-resume.pdf`,
+      `Email: ${this.meta.emailAddress} | LinkedIn: ${this.meta.linkedinUrl} | GitHub: ${this.meta.githubUrl}`,
+    ].join('\n');
+
+    const clipboard = this.document.defaultView?.navigator.clipboard;
+    if (!clipboard) {
+      this.snackBar.open('Clipboard unavailable in this browser.', 'OK', {
+        duration: SNACKBAR_DURATION_MS,
+      });
+      return;
+    }
+
+    try {
+      await clipboard.writeText(pitch);
+      this.copiedPitch.set(true);
+      this.snackBar.open('Hiring-manager summary copied to clipboard.', 'OK', {
+        duration: SNACKBAR_DURATION_MS,
+      });
+      setTimeout(() => this.copiedPitch.set(false), COPY_FEEDBACK_MS);
+    } catch {
+      this.snackBar.open('Could not copy automatically.', 'OK', {
         duration: SNACKBAR_DURATION_MS,
       });
     }

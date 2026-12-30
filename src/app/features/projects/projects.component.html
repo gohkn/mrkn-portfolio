@@ -19,6 +19,13 @@
     }
   </div>
 
+  @if (selectedTag(); as tag) {
+    <div class="tag-filter-banner mono">
+      <span>STACK FILTER: {{ tag }}</span>
+      <button type="button" class="clear-tag-btn" (click)="clearTag()">Clear ×</button>
+    </div>
+  }
+
   <div class="projects-list">
     @for (project of filteredProjects(); track project.id) {
       <article class="project-card">
@@ -36,9 +43,17 @@
 
         <p class="project-summary">{{ project.summary }}</p>
 
-        <div class="pill-tags">
+        <div class="pill-tags" role="group" aria-label="Filter by technology">
           @for (tag of project.tags; track tag) {
-            <span class="pill-tag">{{ tag }}</span>
+            <button
+              type="button"
+              class="pill-tag"
+              [class.active]="selectedTag() === tag"
+              [attr.aria-pressed]="selectedTag() === tag"
+              (click)="selectTag(tag)"
+            >
+              {{ tag }}
+            </button>
           }
         </div>
 
@@ -92,6 +107,12 @@
                 <li>{{ note }}</li>
               }
             </ul>
+            @if (project.artifactPreview; as preview) {
+              <div class="artifact-wrap">
+                <div class="details-label mono">{{ preview.label }}</div>
+                <pre class="artifact-code mono"><code>{{ preview.code }}</code></pre>
+              </div>
+            }
           </div>
         }
       </article>
