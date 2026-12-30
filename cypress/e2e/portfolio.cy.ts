@@ -7,6 +7,7 @@ describe('mrkn-portfolio E2E', () => {
     cy.get('.pixel-sprite').should('exist');
     cy.get('.profile-badge').should('contain.text', 'KN');
     cy.get('.cert-item').should('have.length', 5);
+    cy.screenshot('01-home-light-desktop', { capture: 'viewport', overwrite: true });
 
     cy.get('.about-grid .about-card').should('have.length', 3);
     cy.contains('button', '02 · HOW I WORK').click();
@@ -16,6 +17,8 @@ describe('mrkn-portfolio E2E', () => {
     cy.get('html').should('have.attr', 'data-theme', 'dark');
     cy.reload();
     cy.get('html').should('have.attr', 'data-theme', 'dark');
+    cy.screenshot('02-home-dark-desktop', { capture: 'viewport', overwrite: true });
+
     cy.get('.theme-btn').click();
     cy.get('html').should('have.attr', 'data-theme', 'light');
 
@@ -44,6 +47,7 @@ describe('mrkn-portfolio E2E', () => {
     cy.contains('.weight-ctrl', 'ROE (30%)').contains('button', '+').click();
     cy.contains('.weight-ctrl', 'ROE (40%)').should('be.visible');
     cy.get('.artifact-code').should('contain.text', 'ticker,pe_ratio');
+    cy.screenshot('03-projects-sandbox', { capture: 'viewport', overwrite: true });
 
     cy.contains('button.filter-chip', 'Banking').click();
     cy.get('.empty-state').should('be.visible');
@@ -63,6 +67,9 @@ describe('mrkn-portfolio E2E', () => {
       cy.viewport(width, height);
       cy.visit('/');
       checkNoOverflow();
+      if (width === 390) {
+        cy.screenshot('04-mobile-home', { capture: 'viewport', overwrite: true });
+      }
       for (const route of routes.slice(1)) {
         cy.get(`a[href="${route}"]`).first().click({ force: true });
         cy.url().should('include', route);

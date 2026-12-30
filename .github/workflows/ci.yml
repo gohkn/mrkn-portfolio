@@ -163,13 +163,26 @@ jobs:
           done
           npm run e2e
 
-      - name: Upload Cypress screenshots on failure
-        if: failure()
+      - name: Write Cypress E2E summary
+        if: always()
+        run: |
+          {
+            echo "### Cypress E2E Report"
+            echo ""
+            echo "| Spec | Viewports | Screenshots |"
+            echo "| --- | --- | --- |"
+            echo "| \`cypress/e2e/portfolio.cy.ts\` | \`1280x800\`, \`390x844\` | \`01-home-light-desktop\`, \`02-home-dark-desktop\`, \`03-projects-sandbox\`, \`04-mobile-home\` |"
+            echo ""
+            echo "Download the \`cypress-screenshots\` artifact from this workflow run to inspect all captured PNGs."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Cypress screenshots
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: cypress-screenshots
           path: cypress/screenshots/
-          retention-days: 7
+          retention-days: 14
 
   sonarqube:
     name: SonarQube Analysis
