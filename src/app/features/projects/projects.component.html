@@ -24,7 +24,9 @@
       <article class="project-card">
         <div class="project-header">
           <div>
-            <div class="project-meta mono">{{ project.categoryLabel }} · {{ project.period }}</div>
+            <div class="project-meta mono">
+              {{ project.categoryLabel }} · {{ project.period }} · {{ project.roleScope }}
+            </div>
             <h2 class="project-title">{{ project.title }}</h2>
           </div>
           <div class="project-icon-box" [class]="project.iconColor">
@@ -60,6 +62,15 @@
 
         @if (expandedId() === project.id) {
           <div class="project-details">
+            <div class="details-label mono">SYSTEM FLOW</div>
+            <div class="arch-flow" role="list" aria-label="System architecture flow">
+              @for (node of project.architectureFlow; track node; let last = $last) {
+                <span class="flow-node mono" role="listitem">{{ node }}</span>
+                @if (!last) {
+                  <span class="flow-arrow" aria-hidden="true">→</span>
+                }
+              }
+            </div>
             <div class="case-study-grid">
               <div class="case-block">
                 <div class="details-label mono">PROBLEM</div>

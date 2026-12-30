@@ -75,11 +75,13 @@ export interface ProjectItem {
   readonly category: Exclude<ProjectCategory, 'all'>;
   readonly categoryLabel: string;
   readonly period: string;
+  readonly roleScope: string;
   readonly iconColor: EraIconColor;
   readonly iconKey: IconKey;
   readonly title: string;
   readonly summary: string;
   readonly architecture: string;
+  readonly architectureFlow: readonly string[];
   readonly caseStudy: ProjectCaseStudy;
   readonly deliveryNotes: readonly string[];
   readonly tags: readonly string[];
@@ -105,4 +107,14 @@ export interface AboutHighlight {
   readonly label: string;
   readonly title: string;
   readonly description: string;
+}
+
+export interface TechnicalNote {
+  readonly id: string;
+  readonly topic: string;
+  readonly readTime: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly takeaways: readonly string[];
+  readonly tags: readonly string[];
 }

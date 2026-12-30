@@ -26,6 +26,30 @@ export const ABOUT_HIGHLIGHTS: readonly AboutHighlight[] = [
   },
 ] as const;
 
+export const ENGINEERING_PRINCIPLES: readonly AboutHighlight[] = [
+  {
+    label: '01 · RELIABILITY',
+    title: 'Runbook-First Production',
+    description:
+      'Design for L3 operability with clear alerts, audit trails, and repeatable recovery.',
+  },
+  {
+    label: '02 · QUALITY',
+    title: 'Strict Type & CSP Gates',
+    description: 'Enforce zero-any TypeScript, SonarQube coverage, and strict CSP by default.',
+  },
+  {
+    label: '03 · DELIVERY',
+    title: 'Automated Pipelines',
+    description: 'Replace manual handoffs with declarative YAML CI/CD and containerized builds.',
+  },
+  {
+    label: '04 · OWNERSHIP',
+    title: 'Requirements to Production',
+    description: 'Partner closely with stakeholders from system design through live deployment.',
+  },
+] as const;
+
 export const SITE_STATS: readonly StatItem[] = [
   { value: '10', suffix: '+', label: 'Years in Production Engineering' },
   { value: '3', label: 'Domains: Banking · Transit · Enterprise' },

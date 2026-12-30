@@ -23,6 +23,7 @@ describe('ProfileCardComponent', () => {
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
     expect(el.textContent).toContain('Khai Ning (Mr KN)');
+    expect(el.querySelector('.profile-badge')?.textContent?.trim()).toBe('KN');
     expect(el.querySelectorAll('.matrix-row').length).toBe(3);
     expect(el.querySelectorAll('.cert-item').length).toBe(CERTIFICATIONS.length);
     expect(el.textContent).not.toContain('Malaysia');

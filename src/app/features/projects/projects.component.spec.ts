@@ -47,6 +47,7 @@ describe('ProjectsComponent', () => {
 
     const details = (fixture.nativeElement as HTMLElement).querySelectorAll('.project-details');
     expect(details.length).toBe(1);
+    expect(details[0]?.querySelectorAll('.flow-node').length).toBeGreaterThanOrEqual(4);
     expect(details[0]?.querySelectorAll('.case-block').length).toBe(3);
     expect(details[0]?.textContent).toContain('PROBLEM');
     expect(details[0]?.textContent).toContain('Azure DevOps');

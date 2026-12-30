@@ -35,7 +35,7 @@ describe('HeaderComponent', () => {
     const fixture = TestBed.createComponent(HeaderComponent);
     fixture.detectChanges();
     const links = (fixture.nativeElement as HTMLElement).querySelectorAll('.desktop-link');
-    expect(links.length).toBe(6);
+    expect(links.length).toBe(7);
   });
 
   it('should toggle theme when theme button is clicked', () => {

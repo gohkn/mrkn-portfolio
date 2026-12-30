@@ -74,3 +74,18 @@ after = [4]
 hitl = false
 risk = "low"
 refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "Role scope, architecture flows, KN monogram, Engineering Principles, and Technical Notes"
+description = "Add roleScope and CSP-safe architectureFlow diagrams to Projects, KN monogram badge to ProfileCardComponent, ENGINEERING_PRINCIPLES (HOW I WORK) to Home, and a new /notes route with grounded Technical Notes."
+verify = "Run `npm run lint && npm run format:check && npm run test:ci && npm run build:gh && npm run build:docker && npm run audit`, run `tickets.py trace`, and verify in browser."
+covers = ["REQ-11", "REQ-12"]
+okrs = ["OKR-1", "OKR-2"]
+invariants = ["INV-1", "INV-2"]
+context = ["src/app/core/data/projects.data.ts", "src/app/core/data/notes.data.ts", "src/app/features/notes/notes.component.ts", "src/app/features/home/home.component.html"]
+after = [5]
+hitl = false
+risk = "low"
+refine = true

@@ -40,6 +40,18 @@
     }
   </div>
 
+  <div class="section-label" aria-hidden="true">▸ HOW I WORK</div>
+
+  <div class="principles-grid">
+    @for (item of principles; track item.label) {
+      <article class="about-card">
+        <div class="pathway-label mono">{{ item.label }}</div>
+        <h2 class="pathway-title">{{ item.title }}</h2>
+        <p class="pathway-summary">{{ item.description }}</p>
+      </article>
+    }
+  </div>
+
   <div class="section-label" aria-hidden="true">▸ AT A GLANCE</div>
 
   <div class="stats-row">

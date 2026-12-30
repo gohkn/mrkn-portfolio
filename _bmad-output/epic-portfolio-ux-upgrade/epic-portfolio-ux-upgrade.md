@@ -31,8 +31,8 @@ Visitors experience an accessible, light/dark-themed Executive Engineering portf
 
 | ID | Measure | Baseline | Passable | Good | Excellent | How Measured | Owning Stories |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| OKR-1 | Build, lint, test, and security posture | `ng lint`/`ng build` failing; 35+ dev/prod npm CVEs; unpinned CI actions | Lint, format, build, tests pass; prod CVEs = 0 | Zero prod and dev npm CVEs; hardened Nginx/Docker/CI; `ChromeHeadlessCI` passes | Full Angular 22 + `@angular/build` CI parity, 0 npm CVEs, verified live dark/light UI | `npm run lint && npm run format:check && npm run test:ci && npm run build && npm run audit` | 1, 3, 4, 5 |
-| OKR-2 | Navigation & Executive UI/UX completeness | 4 routes, `#` dead links, `?` contact icon, chibi artwork, pastel contact swatches | All 6 routes semantic (`<h1>`), dead links fixed | Executive slate-teal hierarchy + `ProfileCardComponent` + filterable `/projects` + printable `/resume` | Verified desktop/mobile light & dark live browser rendering across all 6 routes | Live route smoke checks and Karma component specs | 2, 3, 4, 5 |
+| OKR-1 | Build, lint, test, and security posture | `ng lint`/`ng build` failing; 35+ dev/prod npm CVEs; unpinned CI actions | Lint, format, build, tests pass; prod CVEs = 0 | Zero prod and dev npm CVEs; hardened Nginx/Docker/CI; `ChromeHeadlessCI` passes | Full Angular 22 + `@angular/build` CI parity, 0 npm CVEs, verified live dark/light UI | `npm run lint && npm run format:check && npm run test:ci && npm run build && npm run audit` | 1, 3, 4, 5, 6 |
+| OKR-2 | Navigation & Executive UI/UX completeness | 4 routes, `#` dead links, `?` contact icon, chibi artwork, pastel contact swatches | All 6 routes semantic (`<h1>`), dead links fixed | Executive slate-teal hierarchy + `ProfileCardComponent` + filterable `/projects` + printable `/resume` | Verified desktop/mobile light & dark live browser rendering across all routes | Live route smoke checks and Karma component specs | 2, 3, 4, 5, 6 |
 
 ## Invariants
 
@@ -49,8 +49,10 @@ Visitors experience an accessible, light/dark-themed Executive Engineering portf
 - **REQ-06 (OKR-1) — BMAD v7.3.0 onboarding:** WHEN BMAD scripts run in this repository, `.agents/skills/`, `_bmad/config.toml`, `DESIGN.md`, `AGENTS.md`, and `_bmad-output/` shall validate cleanly via `setup.py --status` and `tickets.py trace`.
 - **REQ-07 (OKR-2) — Executive Engineering redesign & branding:** WHEN the site loads across desktop and mobile, hero visuals shall use `ProfileCardComponent` (removing obsolete chibi illustrations), crisp slate-teal surfaces (`#F8FAFC`/`#0B0F17`), and consistent `Khai Ning (Mr KN)` / `kn.code.dev@gmail.com` branding with high dark/light contrast.
 - **REQ-08 (OKR-1) — Full-stack security hardening:** WHEN dependencies, Nginx config, Dockerfile, and GitHub Actions run, `npm audit` shall report 0 vulnerabilities (via Angular 22 + `@angular/build` + `angular-cli-ghpages` 3.1.2), Nginx shall enforce `security-headers.conf` across nested blocks and real 404 probe rejection, CI workflows shall pin third-party SHAs (`trivy-action`), enforce `--ignore-scripts`, and apply least-privilege job permissions.
-- **REQ-09 (OKR-2) — Professional introduction, credentials side card & case studies:** WHEN a visitor lands on `/` or `/projects`, the site shall present a location-free professional introduction (`ABOUT_HIGHLIGHTS`, `Contact Me` hero CTA, `ProfileCardComponent` with person icon and 5 Credly certification links) and structured Problem/Approach/Outcome case studies on `/projects`.
+- **REQ-09 (OKR-2) — Professional introduction, credentials side card & case studies:** WHEN a visitor lands on `/` or `/projects`, the site shall present a location-free professional introduction (`ABOUT_HIGHLIGHTS`, `Contact Me` hero CTA, `ProfileCardComponent` with 5 Credly certification links) and structured Problem/Approach/Outcome case studies on `/projects`.
 - **REQ-10 (OKR-1, OKR-2) — Downloadable PDF resume & SEO sharing metadata:** WHEN a visitor downloads the resume from `/resume` or shares the site URL, `public/khai-ning-resume.pdf`, Open Graph / Twitter metadata (`public/og-card.png`), `public/sitemap.xml`, and `public/robots.txt` shall be served without violating CSP or inline-script invariants.
+- **REQ-11 (OKR-2) — Role scope, architecture flows, KN monogram & Engineering Principles:** WHEN a visitor inspects `/projects` or `/`, each project shall display `roleScope` and a CSP-safe `architectureFlow` system diagram, `ProfileCardComponent` shall display the `KN` monogram badge, and Home shall render `ENGINEERING_PRINCIPLES` (`▸ HOW I WORK`).
+- **REQ-12 (OKR-1, OKR-2) — Technical Notes (`/notes`):** WHEN a visitor navigates to `/notes`, `NotesComponent` shall render grounded engineering notes (`TECHNICAL_NOTES`) with expandable key takeaways and full route/sitemap/test coverage.
 
 ## Story Coverage Matrix
 
@@ -61,6 +63,7 @@ Visitors experience an accessible, light/dark-themed Executive Engineering portf
 | **3** | Interactive Contact workflow, `AGENTS.md`, and BMAD ticket tree | REQ-05, REQ-06 | INV-1, INV-2 | OKR-1, OKR-2 |
 | **4** | Executive Engineering redesign, `ProfileCardComponent`, `kn.code.dev@gmail.com`, and full security hardening | REQ-07, REQ-08 | INV-1, INV-2 | OKR-1, OKR-2 |
 | **5** | Location-free About Me intro, Credly side card, case studies, downloadable PDF resume, and SEO/OG sharing | REQ-09, REQ-10 | INV-1, INV-2 | OKR-1, OKR-2 |
+| **6** | Role scope, system flow diagrams, `KN` monogram, Engineering Principles, and `/notes` | REQ-11, REQ-12 | INV-1, INV-2 | OKR-1, OKR-2 |
 
 ## Done when
 

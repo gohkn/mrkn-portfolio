@@ -1,0 +1,51 @@
+<section class="page-enter">
+  <h1 class="page-title">Technical Notes</h1>
+  <p class="page-intro">
+    Short engineering write-ups from production delivery across Angular architecture, CI quality
+    gates, and hardened container hosting.
+  </p>
+
+  <div class="notes-list">
+    @for (note of notes; track note.id) {
+      <article class="note-card">
+        <div class="note-meta mono">{{ note.topic }} · {{ note.readTime }}</div>
+        <h2 class="note-title">{{ note.title }}</h2>
+        <p class="note-summary">{{ note.summary }}</p>
+
+        <div class="pill-tags">
+          @for (tag of note.tags; track tag) {
+            <span class="pill-tag">{{ tag }}</span>
+          }
+        </div>
+
+        <button
+          type="button"
+          class="note-toggle"
+          [attr.aria-expanded]="expandedId() === note.id"
+          (click)="toggleNote(note.id)"
+        >
+          {{ expandedId() === note.id ? 'Hide takeaways −' : 'Read key takeaways +' }}
+        </button>
+
+        @if (expandedId() === note.id) {
+          <div class="note-details">
+            <div class="details-label mono">KEY TAKEAWAYS</div>
+            <ul class="takeaways-list">
+              @for (item of note.takeaways; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </article>
+    }
+  </div>
+
+  <div class="notes-cta">
+    <p class="cta-note">Want to see these patterns applied in practice?</p>
+    <div class="cta-links">
+      <a routerLink="/projects" class="text-link">Explore Selected Work →</a>
+      <a routerLink="/contact" class="text-link">Start a Conversation →</a>
+    </div>
+  </div>
+</section>

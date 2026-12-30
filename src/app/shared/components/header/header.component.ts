@@ -17,6 +17,7 @@ const NAV_ROUTES: readonly NavRoute[] = [
   { label: 'Experience', path: '/story' },
   { label: 'Projects', path: '/projects' },
   { label: 'Capabilities', path: '/capabilities' },
+  { label: 'Notes', path: '/notes' },
   { label: 'Resume', path: '/resume' },
   { label: 'Contact', path: '/contact' },
 ] as const;

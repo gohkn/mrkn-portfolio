@@ -158,6 +158,29 @@
   border-top: 1px solid var(--card-border);
 }
 
+.arch-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.flow-node {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--pastel-cyan-border);
+  background: var(--pastel-cyan);
+  color: var(--pastel-cyan-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.flow-arrow {
+  color: var(--accent-deep);
+  font-weight: 700;
+}
+
 .case-study-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
