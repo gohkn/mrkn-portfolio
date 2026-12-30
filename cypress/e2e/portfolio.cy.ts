@@ -17,6 +17,8 @@ describe('mrkn-portfolio E2E', () => {
     cy.get('html').should('have.attr', 'data-theme', 'dark');
     cy.reload();
     cy.get('html').should('have.attr', 'data-theme', 'dark');
+    cy.get('.profile-name').should('be.visible');
+    cy.get('.cert-item').should('have.length', 5);
     cy.screenshot('02-home-dark-desktop', { capture: 'viewport', overwrite: true });
 
     cy.get('.theme-btn').click();
