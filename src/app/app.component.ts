@@ -1,20 +1,24 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 
 import { SITE_META } from '@core/data/site-config.data';
 import { BottomNavComponent } from '@shared/components/bottom-nav/bottom-nav.component';
+import { CommandPaletteComponent } from '@shared/components/command-palette/command-palette.component';
 import { HeaderComponent } from '@shared/components/header/header.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, HeaderComponent, BottomNavComponent],
+  imports: [RouterOutlet, RouterLink, HeaderComponent, BottomNavComponent, CommandPaletteComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '(document:keydown)': 'onKeydown($event)',
+  },
   template: `
     <a href="#main-content" class="skip-link no-print" (click)="focusMain($event)">
       Skip to content
     </a>
-    <app-header class="no-print" />
+    <app-header class="no-print" (openPalette)="paletteOpen.set(true)" />
     <main id="main-content" tabindex="-1" class="container">
       <router-outlet />
     </main>
@@ -28,6 +32,7 @@ import { HeaderComponent } from '@shared/components/header/header.component';
       </div>
     </footer>
     <app-bottom-nav class="no-print" />
+    <app-command-palette [isOpen]="paletteOpen()" (closed)="paletteOpen.set(false)" />
   `,
   styles: [
     `
@@ -65,6 +70,16 @@ import { HeaderComponent } from '@shared/components/header/header.component';
 export class AppComponent {
   private readonly document = inject(DOCUMENT);
   protected readonly meta = SITE_META;
+  protected readonly paletteOpen = signal(false);
+
+  onKeydown(event: KeyboardEvent): void {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      this.paletteOpen.update((open) => !open);
+    } else if (event.key === 'Escape' && this.paletteOpen()) {
+      this.paletteOpen.set(false);
+    }
+  }
 
   focusMain(event: Event): void {
     event.preventDefault();

@@ -100,6 +100,10 @@
                 <p class="details-text">{{ project.caseStudy.outcome }}</p>
               </div>
             </div>
+            <div class="tradeoff-box">
+              <div class="details-label mono">KEY TRADE-OFF</div>
+              <p class="details-text">{{ project.caseStudy.tradeOff }}</p>
+            </div>
             <div class="details-label mono">ARCHITECTURE & DELIVERY</div>
             <p class="details-text">{{ project.architecture }}</p>
             <ul class="delivery-list">
@@ -107,6 +111,49 @@
                 <li>{{ note }}</li>
               }
             </ul>
+            @if (project.id === 'bursa-stock-screener') {
+              <div class="sandbox-card">
+                <div class="details-label mono">INTERACTIVE SCORING SANDBOX (SIGNALS)</div>
+                <div class="sandbox-controls">
+                  <div class="weight-ctrl mono">
+                    <span>P/E ({{ peWeight() }}%)</span>
+                    <button type="button" class="mini-btn" (click)="adjustWeight('pe', -10)">
+                      −
+                    </button>
+                    <button type="button" class="mini-btn" (click)="adjustWeight('pe', 10)">
+                      +
+                    </button>
+                  </div>
+                  <div class="weight-ctrl mono">
+                    <span>P/B ({{ pbWeight() }}%)</span>
+                    <button type="button" class="mini-btn" (click)="adjustWeight('pb', -10)">
+                      −
+                    </button>
+                    <button type="button" class="mini-btn" (click)="adjustWeight('pb', 10)">
+                      +
+                    </button>
+                  </div>
+                  <div class="weight-ctrl mono">
+                    <span>ROE ({{ roeWeight() }}%)</span>
+                    <button type="button" class="mini-btn" (click)="adjustWeight('roe', -10)">
+                      −
+                    </button>
+                    <button type="button" class="mini-btn" (click)="adjustWeight('roe', 10)">
+                      +
+                    </button>
+                  </div>
+                </div>
+                <div class="sandbox-table mono">
+                  @for (row of scoredEquities(); track row.ticker; let i = $index) {
+                    <div class="sandbox-row">
+                      <span>#{{ i + 1 }} {{ row.ticker }}</span>
+                      <span>P/E {{ row.pe }} · P/B {{ row.pb }} · ROE {{ row.roe }}%</span>
+                      <strong>{{ row.score }}</strong>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
             @if (project.artifactPreview; as preview) {
               <div class="artifact-wrap">
                 <div class="details-label mono">{{ preview.label }}</div>

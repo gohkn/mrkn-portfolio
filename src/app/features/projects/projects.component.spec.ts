@@ -65,6 +65,13 @@ describe('ProjectsComponent', () => {
     const screenerId = PROJECTS[2]?.id ?? '';
     fixture.componentInstance.toggleDetails(screenerId);
     fixture.detectChanges();
-    expect((fixture.nativeElement as HTMLElement).querySelector('.artifact-code')).toBeTruthy();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.textContent).toContain('KEY TRADE-OFF');
+    expect(el.querySelector('.sandbox-card')).toBeTruthy();
+    expect(el.querySelector('.artifact-code')).toBeTruthy();
+
+    fixture.componentInstance.adjustWeight('roe', 20);
+    fixture.detectChanges();
+    expect(el.textContent).toContain('ROE (50%)');
   });
 });

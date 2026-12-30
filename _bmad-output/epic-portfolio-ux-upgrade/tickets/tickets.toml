@@ -119,3 +119,18 @@ after = [7]
 hitl = false
 risk = "low"
 refine = true
+
+[[entry]]
+id = 9
+type = "story"
+title = "Command Palette (Ctrl+K / Cmd+K), Key Trade-Offs, and Interactive Scoring Sandbox"
+description = "Add CommandPaletteComponent with Ctrl/Cmd+K shortcut and header button, KEY TRADE-OFF rationale in project case studies, and an interactive Signals-powered multi-factor scoring sandbox on bursa-stock-screener."
+verify = "Run `npm run lint && npm run format:check && npm run test:ci && npm run build:gh && npm run build:docker && npm run audit`, run `tickets.py trace`, and verify in browser."
+covers = ["REQ-16"]
+okrs = ["OKR-1", "OKR-2"]
+invariants = ["INV-1", "INV-2"]
+context = ["src/app/shared/components/command-palette/command-palette.component.ts", "src/app/features/projects/projects.component.ts", "src/app/core/data/projects.data.ts"]
+after = [8]
+hitl = false
+risk = "low"
+refine = true

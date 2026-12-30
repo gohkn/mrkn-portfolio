@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, output } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { MatRippleModule } from '@angular/material/core';
 
@@ -33,4 +33,5 @@ export class HeaderComponent {
   protected readonly theme = inject(ThemeService);
   protected readonly meta = SITE_META;
   protected readonly navRoutes = NAV_ROUTES;
+  readonly openPalette = output<void>();
 }

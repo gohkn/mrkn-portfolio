@@ -31,8 +31,8 @@ Visitors experience an accessible, light/dark-themed Executive Engineering portf
 
 | ID | Measure | Baseline | Passable | Good | Excellent | How Measured | Owning Stories |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| OKR-1 | Build, lint, test, and security posture | `ng lint`/`ng build` failing; 35+ dev/prod npm CVEs; unpinned CI actions | Lint, format, build, tests pass; prod CVEs = 0 | Zero prod and dev npm CVEs; hardened Nginx/Docker/CI; `ChromeHeadlessCI` passes | Full Angular 22 + `@angular/build` CI parity, 0 npm CVEs, verified live dark/light UI | `npm run lint && npm run format:check && npm run test:ci && npm run build && npm run audit` | 1, 3, 4, 5, 6, 7, 8 |
-| OKR-2 | Navigation & Executive UI/UX completeness | 4 routes, `#` dead links, `?` contact icon, chibi artwork, pastel contact swatches | All 6 routes semantic (`<h1>`), dead links fixed | Executive slate-teal hierarchy + `ProfileCardComponent` + filterable `/projects` + printable `/resume` | Verified desktop/mobile light & dark live browser rendering across all routes | Live route smoke checks and Karma component specs | 2, 3, 4, 5, 6, 7, 8 |
+| OKR-1 | Build, lint, test, and security posture | `ng lint`/`ng build` failing; 35+ dev/prod npm CVEs; unpinned CI actions | Lint, format, build, tests pass; prod CVEs = 0 | Zero prod and dev npm CVEs; hardened Nginx/Docker/CI; `ChromeHeadlessCI` passes | Full Angular 22 + `@angular/build` CI parity, 0 npm CVEs, verified live dark/light UI | `npm run lint && npm run format:check && npm run test:ci && npm run build && npm run audit` | 1, 3, 4, 5, 6, 7, 8, 9 |
+| OKR-2 | Navigation & Executive UI/UX completeness | 4 routes, `#` dead links, `?` contact icon, chibi artwork, pastel contact swatches | All 6 routes semantic (`<h1>`), dead links fixed | Executive slate-teal hierarchy + `ProfileCardComponent` + filterable `/projects` + printable `/resume` | Verified desktop/mobile light & dark live browser rendering across all routes | Live route smoke checks and Karma component specs | 2, 3, 4, 5, 6, 7, 8, 9 |
 
 ## Invariants
 
@@ -56,6 +56,7 @@ Visitors experience an accessible, light/dark-themed Executive Engineering portf
 - **REQ-13 (OKR-2) — Interactive tag filtering, artifact previews, note permalinks & recruiter quick-share:** WHEN a visitor clicks a tech tag on `/projects`, opens a `/notes/:id` permalink (or footer `Notes` link on mobile), or uses `Save vCard (.vcf)` / `Copy Hiring Pitch` on `/contact`, the UI shall filter reactively, expand the linked note, or provide ready-to-share contact artifacts.
 - **REQ-14 (OKR-1) — CI/CD workflow hardening & runtime gates:** WHEN GitHub Actions run, `ci.yml` shall enforce branch concurrency cancellation, `build:gh` validation, BMAD `tickets.py trace` verification, and an Nginx Docker runtime CSP/404 smoke test, while `deploy.yml` verifies `lint` and `test:ci` before publishing.
 - **REQ-15 (OKR-2) — Digivice 2D Telemetry & Tactile UI:** WHEN a visitor views `/` or interacts with filters/chips, `ProfileCardComponent` shall present an understated 2D handheld telemetry bezel (`KN-LINK // READY`, status LED, crisp-pixel SVG sprite), Home shall condense About/Principles into a 2-tab mode switcher (`01 · ABOUT ME` / `02 · HOW I WORK`) with a Latest Note bar, and chips/flow nodes shall use tactile stepped borders.
+- **REQ-16 (OKR-1, OKR-2) — Command Palette (`⌘K`/`Ctrl+K`), Key Trade-Offs & Interactive Scoring Sandbox:** WHEN a visitor presses `Ctrl+K`/`⌘K` or clicks `⌘K` in the header, `CommandPaletteComponent` shall filter routes, notes, and quick actions; expanded `/projects` cards shall include `KEY TRADE-OFF` and a live Signals-powered multi-factor scoring sandbox on `bursa-stock-screener`.
 
 ## Story Coverage Matrix
 
@@ -69,6 +70,7 @@ Visitors experience an accessible, light/dark-themed Executive Engineering portf
 | **6** | Role scope, system flow diagrams, `KN` monogram, Engineering Principles, and `/notes` | REQ-11, REQ-12 | INV-1, INV-2 | OKR-1, OKR-2 |
 | **7** | Clickable tech-tag filter, artifact previews, `/notes/:id` permalinks, vCard/pitch quick-share, and CI/CD gates | REQ-13, REQ-14 | INV-1, INV-2 | OKR-1, OKR-2 |
 | **8** | Digivice 2D telemetry bezel, crisp pixel sprite, 2-mode Home switcher, Latest Note bar, and tactile UI | REQ-15 | INV-1, INV-2 | OKR-2 |
+| **9** | Command Palette (`⌘K`/`Ctrl+K`), `KEY TRADE-OFF` case-study rationale, and interactive Signals scoring sandbox | REQ-16 | INV-1, INV-2 | OKR-1, OKR-2 |
 
 ## Done when
 

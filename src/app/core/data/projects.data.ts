@@ -28,6 +28,8 @@ export const PROJECTS: readonly ProjectItem[] = [
         'Built modular Angular UIs and .NET Core APIs backed by SQL Server, migrating workloads to Kubernetes with Control-M batch scheduling and CI quality gates.',
       outcome:
         'Consistent L3 production stability with runbook-backed incident response, segregation of duties, and repeatable SonarQube-gated deployments.',
+      tradeOff:
+        'Kept Control-M for cross-system overnight batch dependencies while moving stateless web/API tiers onto Kubernetes, avoiding a risky big-bang scheduler rewrite.',
     },
     deliveryNotes: [
       'Audit-trailed change controls and segregation of duties across environments',
@@ -57,6 +59,8 @@ export const PROJECTS: readonly ProjectItem[] = [
         'Delivered TypeScript/React.js operational dashboards over Node.js and .NET Core APIs, and standardized releases on Azure DevOps YAML pipelines.',
       outcome:
         'Unified operational visibility across transit teams and eliminated manual deployment steps with repeatable CI/CD pipelines.',
+      tradeOff:
+        'Adopted declarative Azure DevOps YAML pipelines over legacy GUI release definitions so pipeline changes could be code-reviewed alongside application code.',
     },
     deliveryNotes: [
       'Transitioned manual deployment handoffs into repeatable YAML CI/CD pipelines',
@@ -92,6 +96,8 @@ export const PROJECTS: readonly ProjectItem[] = [
         'Built a Python + Pandas CLI pipeline that ingests financial data via Yahoo Finance API, normalizes valuation ratios, and applies multi-factor scoring.',
       outcome:
         'Repeatable weekly screening workflow producing deterministic portfolio allocation sheets exported directly to CSV.',
+      tradeOff:
+        'Chose a deterministic CLI + CSV workflow over a stateful database UI to keep weekly screening reproducible, diffable, and dependency-light.',
     },
     deliveryNotes: [
       'Multi-factor value scoring across valuation and balance-sheet fundamentals',
@@ -125,6 +131,8 @@ export const PROJECTS: readonly ProjectItem[] = [
         'Packaged a reusable Karma + Jasmine headless Chrome setup with lcov and generic XML reporters orchestrated through PowerShell and CI.',
       outcome:
         'Reliable lcov.info and sonar-report.xml generation across enterprise CI builds with zoneless test isolation and strict zero-any typing.',
+      tradeOff:
+        'Standardized on ChromeHeadlessCI + explicit lcov paths instead of per-repo custom scripts so enterprise teams pass SonarQube without drift.',
     },
     deliveryNotes: [
       'Produces SonarQube-compatible lcov.info and sonar-report.xml reliably',
@@ -164,6 +172,8 @@ export const PROJECTS: readonly ProjectItem[] = [
         'Upgraded to zoneless Angular 22 + @angular/build, replaced innerHTML icons with a typed SVG registry, hardened Nginx/Docker, and tracked delivery with BMAD v7.3.0.',
       outcome:
         'Zero npm vulnerabilities, Trivy-scanned unprivileged container hosting, strict script-src self CSP, and traceable requirements in _bmad-output/.',
+      tradeOff:
+        'Disabled build-time inlineCritical CSS and avoided inline <script> blocks so strict script-src self CSP holds without unsafe-inline workarounds.',
     },
     deliveryNotes: [
       'Zero bypassSecurityTrustHtml — closed typed SVG IconRegistryService',

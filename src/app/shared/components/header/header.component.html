@@ -52,6 +52,16 @@
 
       <button
         type="button"
+        class="cmd-btn mono"
+        (click)="openPalette.emit()"
+        aria-label="Open quick command palette"
+        title="Quick Jump (Ctrl+K / Cmd+K)"
+      >
+        ⌘K
+      </button>
+
+      <button
+        type="button"
         class="icon-btn theme-btn"
         matRipple
         [matRippleCentered]="true"

@@ -68,6 +68,7 @@ export interface ProjectCaseStudy {
   readonly problem: string;
   readonly approach: string;
   readonly outcome: string;
+  readonly tradeOff: string;
 }
 
 export interface ProjectArtifactPreview {

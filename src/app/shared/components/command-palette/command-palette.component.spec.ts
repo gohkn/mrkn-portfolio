@@ -1,0 +1,31 @@
+import { provideZonelessChangeDetection } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+
+import { CommandPaletteComponent } from './command-palette.component';
+
+describe('CommandPaletteComponent', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [CommandPaletteComponent],
+      providers: [provideZonelessChangeDetection(), provideRouter([])],
+    }).compileComponents();
+  });
+
+  it('should render dialog when open and filter commands by query', () => {
+    const fixture = TestBed.createComponent(CommandPaletteComponent);
+    fixture.componentRef.setInput('isOpen', true);
+    fixture.detectChanges();
+
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.palette-dialog')).toBeTruthy();
+
+    fixture.componentInstance.query.set('Kubernetes');
+    fixture.detectChanges();
+    expect(fixture.componentInstance.filteredItems().length).toBe(0);
+
+    fixture.componentInstance.query.set('Resume');
+    fixture.detectChanges();
+    expect(fixture.componentInstance.filteredItems().length).toBeGreaterThanOrEqual(2);
+  });
+});

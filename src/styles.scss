@@ -354,3 +354,62 @@ textarea:focus-visible {
   margin-right: 7px;
   vertical-align: middle;
 }
+
+.tradeoff-box,
+.sandbox-card {
+  min-width: 0;
+  max-width: 100%;
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: var(--card-muted);
+}
+
+.sandbox-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.weight-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.mini-btn {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--tag-border);
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--accent-deep);
+    color: var(--accent-deep);
+  }
+}
+
+.sandbox-table {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.sandbox-row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+}

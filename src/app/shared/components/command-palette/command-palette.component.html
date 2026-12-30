@@ -1,0 +1,40 @@
+@if (isOpen()) {
+  <div class="palette-backdrop" (click)="close()">
+    <div
+      class="palette-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Quick command palette"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="palette-header mono">
+        <span>KN-CMD // QUICK JUMP</span>
+        <button type="button" class="esc-btn mono" (click)="close()">ESC</button>
+      </div>
+
+      <input
+        type="search"
+        class="palette-input"
+        placeholder="Jump to page, technical note, or action..."
+        [value]="query()"
+        (input)="onSearch($event)"
+        autofocus
+        aria-label="Search commands"
+      />
+
+      <ul class="palette-list">
+        @for (item of filteredItems(); track item.id) {
+          <li>
+            <button type="button" class="palette-item" (click)="runItem(item)">
+              <span class="item-group mono">{{ item.group }}</span>
+              <span class="item-label">{{ item.label }}</span>
+              <span class="item-hint mono">{{ item.hint }}</span>
+            </button>
+          </li>
+        } @empty {
+          <li class="palette-empty mono">No matching commands found.</li>
+        }
+      </ul>
+    </div>
+  </div>
+}
