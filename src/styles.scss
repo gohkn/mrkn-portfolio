@@ -438,3 +438,42 @@ textarea:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+.posture-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 14px 0 48px;
+}
+
+.posture-item {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.posture-label {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--accent-deep);
+  margin-bottom: 4px;
+}
+
+.posture-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .posture-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .posture-grid {
+    grid-template-columns: 1fr;
+  }
+}

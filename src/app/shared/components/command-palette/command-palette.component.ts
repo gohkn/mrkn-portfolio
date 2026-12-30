@@ -12,6 +12,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 import { TECHNICAL_NOTES } from '@core/data/notes.data';
 import { SITE_META } from '@core/data/site-config.data';
@@ -112,6 +113,7 @@ export class CommandPaletteComponent {
   private readonly router = inject(Router);
   private readonly theme = inject(ThemeService);
   private readonly document = inject(DOCUMENT);
+  private readonly snackBar = inject(MatSnackBar);
   private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
 
   readonly isOpen = input.required<boolean>();
@@ -182,6 +184,9 @@ export class CommandPaletteComponent {
       this.theme.toggle();
     } else if (item.action === 'copy-email') {
       await this.document.defaultView?.navigator.clipboard?.writeText(SITE_META.emailAddress);
+      this.snackBar.open(`Copied ${SITE_META.emailAddress} to clipboard.`, 'OK', {
+        duration: 2500,
+      });
     }
     this.close();
   }

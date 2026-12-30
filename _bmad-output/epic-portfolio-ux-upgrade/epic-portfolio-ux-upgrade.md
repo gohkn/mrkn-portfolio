@@ -31,8 +31,8 @@ Visitors experience an accessible, light/dark-themed Executive Engineering portf
 
 | ID | Measure | Baseline | Passable | Good | Excellent | How Measured | Owning Stories |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| OKR-1 | Build, lint, test, and security posture | `ng lint`/`ng build` failing; 35+ dev/prod npm CVEs; unpinned CI actions | Lint, format, build, tests pass; prod CVEs = 0 | Zero prod and dev npm CVEs; hardened Nginx/Docker/CI; `ChromeHeadlessCI` passes | Full Angular 22 + `@angular/build` CI parity, 0 npm CVEs, verified live dark/light UI | `npm run lint && npm run format:check && npm run test:ci && npm run build && npm run audit` | 1, 3, 4, 5, 6, 7, 8, 9, 10, 11 |
-| OKR-2 | Navigation & Executive UI/UX completeness | 4 routes, `#` dead links, `?` contact icon, chibi artwork, pastel contact swatches | All 6 routes semantic (`<h1>`), dead links fixed | Executive slate-teal hierarchy + `ProfileCardComponent` + filterable `/projects` + printable `/resume` | Verified desktop/mobile light & dark live browser rendering across all routes | Live route smoke checks and Karma component specs | 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 |
+| OKR-1 | Build, lint, test, and security posture | `ng lint`/`ng build` failing; 35+ dev/prod npm CVEs; unpinned CI actions | Lint, format, build, tests pass; prod CVEs = 0 | Zero prod and dev npm CVEs; hardened Nginx/Docker/CI; `ChromeHeadlessCI` passes | Full Angular 22 + `@angular/build` CI parity, 0 npm CVEs, verified live dark/light UI | `npm run lint && npm run format:check && npm run test:ci && npm run build && npm run audit` | 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 |
+| OKR-2 | Navigation & Executive UI/UX completeness | 4 routes, `#` dead links, `?` contact icon, chibi artwork, pastel contact swatches | All 6 routes semantic (`<h1>`), dead links fixed | Executive slate-teal hierarchy + `ProfileCardComponent` + filterable `/projects` + printable `/resume` | Verified desktop/mobile light & dark live browser rendering across all routes | Live route smoke checks and Karma component specs | 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 |
 
 ## Invariants
 
@@ -59,6 +59,7 @@ Visitors experience an accessible, light/dark-themed Executive Engineering portf
 - **REQ-16 (OKR-1, OKR-2) — Command Palette (`⌘K`/`Ctrl+K`), Key Trade-Offs & Interactive Scoring Sandbox:** WHEN a visitor presses `Ctrl+K`/`⌘K` or clicks `⌘K` in the header, `CommandPaletteComponent` shall filter routes, notes, and quick actions; expanded `/projects` cards shall include `KEY TRADE-OFF` and a live Signals-powered multi-factor scoring sandbox on `bursa-stock-screener`.
 - **REQ-17 (OKR-2) — UI/UX & Accessibility Polish:** WHEN visitors navigate with keyboard in `CommandPaletteComponent` (`ArrowUp`/`ArrowDown`/`Enter`), combine incompatible filters on `/projects` (`@empty` reset), view the header on tablets (`861px–1060px`), or enable `prefers-reduced-motion`, the UI shall remain responsive, layered (`z-index: 200`), and accessible.
 - **REQ-18 (OKR-1, OKR-2) — Cypress E2E Pipeline:** WHEN `npm run e2e` or the CI `e2e` job runs against the production bundle, Cypress shall verify Home, Command Palette, Projects filtering & sandbox, Theme persistence, Contact/PDF/vCard assets, and zero horizontal overflow at `1280x800` and `390x844`.
+- **REQ-19 (OKR-1, OKR-2) — Above-the-fold Hero Fit, Command Palette Toast & Engineering Posture Card:** WHEN visitors land on `/` at laptop/mobile viewports, copy email via `⌘K`, or visit `/capabilities`, hero CTAs shall fit in a single row above the fold, `copy-email` shall trigger a `MatSnackBar` toast, and `/capabilities` shall display the verified `SITE ENGINEERING & SECURITY POSTURE` strip.
 
 ## Story Coverage Matrix
 
@@ -75,6 +76,7 @@ Visitors experience an accessible, light/dark-themed Executive Engineering portf
 | **9** | Command Palette (`⌘K`/`Ctrl+K`), `KEY TRADE-OFF` case-study rationale, and interactive Signals scoring sandbox | REQ-16 | INV-1, INV-2 | OKR-1, OKR-2 |
 | **10** | Command Palette keyboard nav & `z-index`, `/projects` `@empty` reset, tablet header, LCD texture & reduced-motion | REQ-17 | INV-1, INV-2 | OKR-2 |
 | **11** | Cypress E2E suite (`portfolio.cy.ts`), `npm run e2e`, and CI `e2e` job with failure screenshot artifacts | REQ-18 | INV-1, INV-2 | OKR-1, OKR-2 |
+| **12** | Single-row hero above-the-fold fit, `⌘K` copy snackbar toast, and `/capabilities` Engineering Posture strip | REQ-19 | INV-1, INV-2 | OKR-1, OKR-2 |
 
 ## Done when
 

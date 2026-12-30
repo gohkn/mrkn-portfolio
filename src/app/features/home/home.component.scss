@@ -3,15 +3,15 @@
 }
 
 .hero {
-  padding: 16px 0 56px;
+  padding: 6px 0 48px;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.9fr;
-  gap: 36px;
+  grid-template-columns: 1.2fr 0.92fr;
+  gap: 32px;
   align-items: center;
-  margin-bottom: 48px;
+  margin-bottom: 34px;
 }
 
 .hero-meta {
@@ -19,11 +19,11 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent-deep);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 h1 {
-  font-size: clamp(32px, 4vw, 48px);
+  font-size: clamp(28px, 3.6vw, 44px);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.03em;

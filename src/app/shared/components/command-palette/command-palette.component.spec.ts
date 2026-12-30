@@ -1,5 +1,6 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideRouter } from '@angular/router';
 
 import { CommandPaletteComponent } from './command-palette.component';
@@ -8,7 +9,7 @@ describe('CommandPaletteComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [CommandPaletteComponent],
-      providers: [provideZonelessChangeDetection(), provideRouter([])],
+      providers: [provideZonelessChangeDetection(), provideRouter([]), provideAnimationsAsync()],
     }).compileComponents();
   });
 

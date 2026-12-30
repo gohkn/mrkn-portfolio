@@ -164,3 +164,18 @@ after = [10]
 hitl = false
 risk = "low"
 refine = true
+
+[[entry]]
+id = 12
+type = "story"
+title = "Hero above-the-fold fit, Command Palette toast, and Engineering Posture strip"
+description = "Streamline hero CTAs to 3 single-row buttons and tighten hero/ProfileCard vertical spacing for 720p/mobile above-the-fold fit, add MatSnackBar toast to CommandPalette copy-email, and add SITE ENGINEERING & SECURITY POSTURE strip to /capabilities."
+verify = "Run `npm run lint && npm run format:check && npm run test:ci && npm run e2e && npm run audit` and verify CI + Pages deploy."
+covers = ["REQ-19"]
+okrs = ["OKR-1", "OKR-2"]
+invariants = ["INV-1", "INV-2"]
+context = ["src/app/features/home/home.component.html", "src/app/features/home/home.component.scss", "src/app/shared/components/command-palette/command-palette.component.ts", "src/app/features/capabilities/capabilities.component.html"]
+after = [11]
+hitl = false
+risk = "low"
+refine = true
