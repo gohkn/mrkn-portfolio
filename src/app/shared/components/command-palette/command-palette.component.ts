@@ -2,11 +2,14 @@ import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   computed,
+  effect,
   inject,
   input,
   output,
   signal,
+  viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
 
@@ -109,11 +112,13 @@ export class CommandPaletteComponent {
   private readonly router = inject(Router);
   private readonly theme = inject(ThemeService);
   private readonly document = inject(DOCUMENT);
+  private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
 
   readonly isOpen = input.required<boolean>();
   readonly closed = output<void>();
 
   readonly query = signal('');
+  readonly selectedIndex = signal(0);
   readonly filteredItems = computed(() => {
     const q = this.query().trim().toLowerCase();
     if (!q) {
@@ -127,13 +132,44 @@ export class CommandPaletteComponent {
     );
   });
 
+  constructor() {
+    effect(() => {
+      if (this.isOpen()) {
+        this.selectedIndex.set(0);
+        setTimeout(() => this.searchInput()?.nativeElement.focus(), 0);
+      }
+    });
+  }
+
   onSearch(event: Event): void {
     const target = event.target as HTMLInputElement | null;
     this.query.set(target?.value ?? '');
+    this.selectedIndex.set(0);
+  }
+
+  async onInputKeydown(event: KeyboardEvent): Promise<void> {
+    const items = this.filteredItems();
+    if (items.length === 0) {
+      return;
+    }
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      this.selectedIndex.update((i) => (i + 1) % items.length);
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      this.selectedIndex.update((i) => (i - 1 + items.length) % items.length);
+    } else if (event.key === 'Enter') {
+      event.preventDefault();
+      const target = items[this.selectedIndex()];
+      if (target) {
+        await this.runItem(target);
+      }
+    }
   }
 
   close(): void {
     this.query.set('');
+    this.selectedIndex.set(0);
     this.closed.emit();
   }
 

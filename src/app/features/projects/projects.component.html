@@ -163,6 +163,11 @@
           </div>
         }
       </article>
+    } @empty {
+      <div class="empty-state">
+        <p class="empty-text">No projects match the combined domain and stack filters.</p>
+        <button type="button" class="details-toggle" (click)="resetFilters()">Reset filters</button>
+      </div>
     }
   </div>
 

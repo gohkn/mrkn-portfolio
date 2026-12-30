@@ -91,6 +91,11 @@ export class ProjectsComponent {
     this.selectedTag.set(null);
   }
 
+  resetFilters(): void {
+    this.selectedCategory.set('all');
+    this.selectedTag.set(null);
+  }
+
   toggleDetails(projectId: string): void {
     this.expandedId.update((current) => (current === projectId ? null : projectId));
   }

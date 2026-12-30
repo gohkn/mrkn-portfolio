@@ -12,7 +12,7 @@ describe('CommandPaletteComponent', () => {
     }).compileComponents();
   });
 
-  it('should render dialog when open and filter commands by query', () => {
+  it('should render dialog when open and filter commands by query', async () => {
     const fixture = TestBed.createComponent(CommandPaletteComponent);
     fixture.componentRef.setInput('isOpen', true);
     fixture.detectChanges();
@@ -27,5 +27,13 @@ describe('CommandPaletteComponent', () => {
     fixture.componentInstance.query.set('Resume');
     fixture.detectChanges();
     expect(fixture.componentInstance.filteredItems().length).toBeGreaterThanOrEqual(2);
+
+    const arrowEvent = new KeyboardEvent('keydown', { key: 'ArrowDown' });
+    await fixture.componentInstance.onInputKeydown(arrowEvent);
+    expect(fixture.componentInstance.selectedIndex()).toBe(1);
+
+    const upEvent = new KeyboardEvent('keydown', { key: 'ArrowUp' });
+    await fixture.componentInstance.onInputKeydown(upEvent);
+    expect(fixture.componentInstance.selectedIndex()).toBe(0);
   });
 });

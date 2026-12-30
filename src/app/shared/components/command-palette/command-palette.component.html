@@ -13,19 +13,25 @@
       </div>
 
       <input
+        #searchInput
         type="search"
         class="palette-input"
         placeholder="Jump to page, technical note, or action..."
         [value]="query()"
         (input)="onSearch($event)"
-        autofocus
+        (keydown)="onInputKeydown($event)"
         aria-label="Search commands"
       />
 
       <ul class="palette-list">
-        @for (item of filteredItems(); track item.id) {
+        @for (item of filteredItems(); track item.id; let i = $index) {
           <li>
-            <button type="button" class="palette-item" (click)="runItem(item)">
+            <button
+              type="button"
+              class="palette-item"
+              [class.selected]="i === selectedIndex()"
+              (click)="runItem(item)"
+            >
               <span class="item-group mono">{{ item.group }}</span>
               <span class="item-label">{{ item.label }}</span>
               <span class="item-hint mono">{{ item.hint }}</span>

@@ -413,3 +413,28 @@ textarea:focus-visible {
   background: var(--card);
   border: 1px solid var(--card-border);
 }
+
+.empty-state {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 28px;
+  text-align: center;
+}
+
+.empty-text {
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

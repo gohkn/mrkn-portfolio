@@ -74,4 +74,18 @@ describe('ProjectsComponent', () => {
     fixture.detectChanges();
     expect(el.textContent).toContain('ROE (50%)');
   });
+
+  it('should render empty state on incompatible filters and reset cleanly', () => {
+    const fixture = TestBed.createComponent(ProjectsComponent);
+    fixture.componentInstance.selectCategory('banking');
+    fixture.componentInstance.selectTag('Pandas');
+    fixture.detectChanges();
+
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.empty-state')).toBeTruthy();
+
+    fixture.componentInstance.resetFilters();
+    fixture.detectChanges();
+    expect(el.querySelectorAll('.project-card').length).toBe(PROJECTS.length);
+  });
 });

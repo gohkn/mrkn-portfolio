@@ -134,3 +134,18 @@ after = [8]
 hitl = false
 risk = "low"
 refine = true
+
+[[entry]]
+id = 10
+type = "story"
+title = "UI/UX & accessibility polish: Command Palette keyboard nav, empty state, tablet header, LCD texture"
+description = "Add ArrowUp/ArrowDown/Enter keyboard selection and z-index: 200 to CommandPaletteComponent, add @empty filter reset on /projects, refine tablet header spacing (861px-1060px), add subtle 2D LCD dot-matrix texture on ProfileCardComponent, and add prefers-reduced-motion support."
+verify = "Run `npm run lint && npm run format:check && npm run test:ci && npm run build:gh && npm run build:docker && npm run audit`, run `tickets.py trace`, and deploy to GitHub Pages."
+covers = ["REQ-17"]
+okrs = ["OKR-2"]
+invariants = ["INV-1", "INV-2"]
+context = ["src/app/shared/components/command-palette/command-palette.component.ts", "src/app/features/projects/projects.component.html", "src/app/shared/components/header/header.component.scss", "src/styles.scss"]
+after = [9]
+hitl = false
+risk = "low"
+refine = true

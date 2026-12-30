@@ -36,7 +36,9 @@
 }
 
 .lcd-screen {
-  background: var(--card-muted);
+  background-color: var(--card-muted);
+  background-image: radial-gradient(var(--ink-mute) 0.6px, transparent 0.6px);
+  background-size: 6px 6px;
   border: 1px solid var(--card-border);
   border-radius: 10px;
   padding: 14px;
