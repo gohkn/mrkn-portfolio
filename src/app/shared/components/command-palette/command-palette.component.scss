@@ -104,6 +104,30 @@
   color: var(--ink-mute);
 }
 
+.header-actions {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.esc-btn.active {
+  border-color: var(--accent-deep);
+  color: var(--accent-deep);
+}
+
+.cli-console {
+  padding: 14px 16px;
+  background: var(--card-muted);
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--ink);
+  display: grid;
+  gap: 4px;
+}
+
+.cli-line {
+  word-break: break-word;
+}
+
 .palette-empty {
   padding: 20px;
   text-align: center;

@@ -209,6 +209,10 @@
 }
 
 @media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
   :host {
     padding-top: 0;
   }
@@ -219,6 +223,12 @@
     margin-bottom: 0;
     background: #ffffff;
     color: #0f172a;
+  }
+  .timeline-item,
+  .cap-item,
+  .cert-row {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
   .cap-item {
     background: #f8fafc;

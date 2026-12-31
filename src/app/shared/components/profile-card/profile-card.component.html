@@ -1,22 +1,37 @@
 <aside class="profile-card" aria-label="Engineering Profile Snapshot">
   <div class="lcd-bar mono">
-    <span class="lcd-status">
+    <button
+      type="button"
+      class="lcd-status"
+      (click)="cycleStatus()"
+      [attr.aria-label]="'Cycle Digivice status: ' + activeStatus()"
+      title="Click to cycle Digivice telemetry"
+    >
       <span class="status-led" aria-hidden="true"></span>
-      <span>KN-LINK // READY</span>
-    </span>
+      <span>{{ activeStatus() }}</span>
+    </button>
     <span class="lcd-ver">2D-UI</span>
   </div>
 
   <div class="profile-header lcd-screen">
     <div class="profile-id">
-      <img
-        class="pixel-sprite"
-        src="kn-character.png"
-        alt="Khai Ning (Mr KN) pixel-art digital character"
-        width="54"
-        height="54"
-        decoding="async"
-      />
+      <button
+        type="button"
+        class="sprite-btn"
+        (click)="cycleStatus()"
+        aria-label="Interact with Khai Ning pixel character"
+        title="Tap sprite"
+      >
+        <img
+          class="pixel-sprite"
+          [class.hopping]="spriteHopping()"
+          src="kn-character.png"
+          alt="Khai Ning (Mr KN) pixel-art digital character"
+          width="54"
+          height="54"
+          decoding="async"
+        />
+      </button>
       <div>
         <div class="profile-kicker mono">ENGINEERING PROFILE</div>
         <h2 class="profile-name">{{ meta.displayName }}</h2>

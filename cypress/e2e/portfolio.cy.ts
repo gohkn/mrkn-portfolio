@@ -4,6 +4,8 @@ describe('mrkn-portfolio E2E', () => {
   it('renders Home Digivice card, mode switcher, Latest Note, and persists theme', () => {
     cy.visit('/');
     cy.get('.lcd-bar').should('contain.text', 'KN-LINK // READY');
+    cy.get('.lcd-status').click();
+    cy.get('.lcd-bar').should('contain.text', 'KN-LINK // ANGULAR 22');
     cy.get('.pixel-sprite').should('exist');
     cy.get('.profile-badge').should('contain.text', 'KN');
     cy.get('.cert-item').should('have.length', 5);
@@ -80,7 +82,23 @@ describe('mrkn-portfolio E2E', () => {
     }
 
     cy.visit('/');
+    cy.get('img').each(($img) => {
+      expect($img.attr('alt')).to.be.a('string').and.not.be.empty;
+    });
+    cy.get('.cmd-btn').click();
+    cy.get('.palette-input').type('> whoami{enter}');
+    cy.get('.cli-console').should('contain.text', 'Khai Ning (Mr KN)');
+    cy.get('.esc-btn').last().click();
+
+    cy.get('a[href="/projects"]').first().click({ force: true });
+    cy.get('meta[property="og:title"]')
+      .should('have.attr', 'content')
+      .and('include', 'Selected Work');
+    cy.get('meta[name="description"]').should('have.attr', 'content').and('not.be.empty');
+    cy.get('h1').should('have.length', 1);
+
     cy.get('a[href="/contact"]').first().click({ force: true });
+    cy.get('h1').should('have.length', 1);
     cy.get('a[href="khai-ning.vcf"]').should('exist');
     cy.contains('button', 'Copy Hiring Pitch').should('be.visible');
   });

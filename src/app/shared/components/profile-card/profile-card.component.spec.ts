@@ -33,5 +33,10 @@ describe('ProfileCardComponent', () => {
     expect(el.querySelectorAll('.matrix-row').length).toBe(3);
     expect(el.querySelectorAll('.cert-item').length).toBe(CERTIFICATIONS.length);
     expect(el.textContent).not.toContain('Malaysia');
+
+    const statusBtn = el.querySelector('.lcd-status') as HTMLButtonElement | null;
+    statusBtn?.click();
+    fixture.detectChanges();
+    expect(statusBtn?.textContent).toContain('KN-LINK // ANGULAR 22');
   });
 });

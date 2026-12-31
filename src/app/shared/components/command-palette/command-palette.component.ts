@@ -14,6 +14,7 @@ import {
 import { Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
+import { CERTIFICATIONS } from '@core/data/certifications.data';
 import { TECHNICAL_NOTES } from '@core/data/notes.data';
 import { SITE_META } from '@core/data/site-config.data';
 import { ThemeService } from '@core/services/theme.service';
@@ -121,6 +122,9 @@ export class CommandPaletteComponent {
 
   readonly query = signal('');
   readonly selectedIndex = signal(0);
+  readonly cliOutput = signal<readonly string[] | null>(null);
+  readonly isCliMode = computed(() => this.query().trim().startsWith('>'));
+
   readonly filteredItems = computed(() => {
     const q = this.query().trim().toLowerCase();
     if (!q) {
@@ -143,6 +147,20 @@ export class CommandPaletteComponent {
     });
   }
 
+  toggleCliMode(): void {
+    if (this.isCliMode()) {
+      this.query.set('');
+      this.cliOutput.set(null);
+    } else {
+      this.query.set('> ');
+      this.cliOutput.set([
+        'KN-CLI v1.0 // Type a command and press Enter:',
+        'whoami · stack · certs · cv · contact · help · clear',
+      ]);
+    }
+    setTimeout(() => this.searchInput()?.nativeElement.focus(), 0);
+  }
+
   onSearch(event: Event): void {
     const target = event.target as HTMLInputElement | null;
     this.query.set(target?.value ?? '');
@@ -150,6 +168,14 @@ export class CommandPaletteComponent {
   }
 
   async onInputKeydown(event: KeyboardEvent): Promise<void> {
+    if (this.isCliMode()) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        await this.executeCliCommand(this.query().trim().slice(1).trim().toLowerCase());
+      }
+      return;
+    }
+
     const items = this.filteredItems();
     if (items.length === 0) {
       return;
@@ -172,6 +198,7 @@ export class CommandPaletteComponent {
   close(): void {
     this.query.set('');
     this.selectedIndex.set(0);
+    this.cliOutput.set(null);
     this.closed.emit();
   }
 
@@ -189,5 +216,45 @@ export class CommandPaletteComponent {
       });
     }
     this.close();
+  }
+
+  private async executeCliCommand(cmd: string): Promise<void> {
+    switch (cmd) {
+      case 'whoami':
+        this.cliOutput.set([
+          `${SITE_META.displayName} — ${SITE_META.role}`,
+          `${SITE_META.yearsExperience}+ years · Investment Banking, Public-Sector Transit & Enterprise`,
+        ]);
+        break;
+      case 'stack':
+        this.cliOutput.set([
+          'APP: Angular 22 (Zoneless + Signals) · TypeScript 6 · .NET Core · C#',
+          'OPS: SQL Server · Kubernetes · Docker · Control-M · Azure DevOps · GitLab CI',
+        ]);
+        break;
+      case 'certs':
+        this.cliOutput.set(CERTIFICATIONS.map((c) => `• ${c.name} (${c.date})`));
+        break;
+      case 'cv':
+        await this.router.navigateByUrl('/resume');
+        this.close();
+        break;
+      case 'contact':
+        await this.router.navigateByUrl('/contact');
+        this.close();
+        break;
+      case 'clear':
+        this.query.set('');
+        this.cliOutput.set(null);
+        break;
+      case 'help':
+      case '':
+        this.cliOutput.set(['Available commands: whoami, stack, certs, cv, contact, help, clear']);
+        break;
+      default:
+        this.cliOutput.set([
+          `Unknown command "${cmd}". Try: whoami, stack, certs, cv, contact, help`,
+        ]);
+    }
   }
 }

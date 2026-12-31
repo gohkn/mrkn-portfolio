@@ -61,6 +61,8 @@ Visitors experience an accessible, light/dark-themed Executive Engineering portf
 - **REQ-18 (OKR-1, OKR-2) — Cypress E2E Pipeline:** WHEN `npm run e2e` or the CI `e2e` job runs against the production bundle, Cypress shall verify Home, Command Palette, Projects filtering & sandbox, Theme persistence, Contact/PDF/vCard assets, and zero horizontal overflow at `1280x800` and `390x844`.
 - **REQ-19 (OKR-1, OKR-2) — Above-the-fold Hero Fit, Command Palette Toast & Engineering Posture Card:** WHEN visitors land on `/` at laptop/mobile viewports, copy email via `⌘K`, or visit `/capabilities`, hero CTAs shall fit in a single row above the fold, `copy-email` shall trigger a `MatSnackBar` toast, and `/capabilities` shall display the verified `SITE ENGINEERING & SECURITY POSTURE` strip.
 - **REQ-20 (OKR-2) — Custom 2D Pixel-Art Digital Character:** WHEN visitors view `ProfileCardComponent` on `/`, the LCD telemetry bezel shall render a custom 16-bit pixel-art portrait (`public/kn-character.png`) modeled on Khai Ning (Mr KN) with crisp pixelated rendering and accessible `alt` text.
+- **REQ-21 (OKR-2) — Interactive Digivice Sprite States & Mini-CLI:** WHEN visitors click the Digivice telemetry bezel or pixel sprite in `ProfileCardComponent`, it shall cycle status readouts with a reduced-motion-safe hop animation; WHEN visitors type `>` or click `>_ CLI` in `CommandPaletteComponent`, it shall execute built-in terminal commands (`whoami`, `stack`, `certs`, `cv`, `contact`, `help`, `clear`).
+- **REQ-22 (OKR-1, OKR-2) — Dynamic Per-Route SEO, Print Polish & A11y E2E Gate:** WHEN navigating across routes (including `/notes/:id`), `SeoService` shall update `<meta name="description">`, OpenGraph, Twitter, and canonical link tags; `/resume` shall format cleanly for A4 printing (`@page` + `break-inside: avoid`), and Cypress E2E shall assert `h1`, meta, and `img[alt]` integrity.
 
 ## Story Coverage Matrix
 
@@ -79,6 +81,7 @@ Visitors experience an accessible, light/dark-themed Executive Engineering portf
 | **11** | Cypress E2E suite (`portfolio.cy.ts`), `npm run e2e`, and CI `e2e` job with failure screenshot artifacts | REQ-18 | INV-1, INV-2 | OKR-1, OKR-2 |
 | **12** | Single-row hero above-the-fold fit, `⌘K` copy snackbar toast, and `/capabilities` Engineering Posture strip | REQ-19 | INV-1, INV-2 | OKR-1, OKR-2 |
 | **13** | Custom 16-bit pixel-art digital character (`public/kn-character.png`) in `ProfileCardComponent` | REQ-20 | INV-1, INV-2 | OKR-2 |
+| **14** | Interactive Digivice sprite states, Mini-CLI Easter egg, `SeoService` per-route metadata, A4 print & A11y gate | REQ-21, REQ-22 | INV-1, INV-2 | OKR-1, OKR-2 |
 
 ## Done when
 

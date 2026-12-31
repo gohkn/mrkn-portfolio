@@ -8,39 +8,57 @@
       (click)="$event.stopPropagation()"
     >
       <div class="palette-header mono">
-        <span>KN-CMD // QUICK JUMP</span>
-        <button type="button" class="esc-btn mono" (click)="close()">ESC</button>
+        <span>KN-CMD // {{ isCliMode() ? 'MINI-CLI' : 'QUICK JUMP' }}</span>
+        <div class="header-actions">
+          <button
+            type="button"
+            class="esc-btn mono"
+            [class.active]="isCliMode()"
+            (click)="toggleCliMode()"
+          >
+            &gt;_ CLI
+          </button>
+          <button type="button" class="esc-btn mono" (click)="close()">ESC</button>
+        </div>
       </div>
 
       <input
         #searchInput
         type="search"
         class="palette-input"
-        placeholder="Jump to page, technical note, or action..."
+        placeholder="Jump to page, or type '> help' for Mini-CLI..."
         [value]="query()"
         (input)="onSearch($event)"
         (keydown)="onInputKeydown($event)"
         aria-label="Search commands"
       />
 
-      <ul class="palette-list">
-        @for (item of filteredItems(); track item.id; let i = $index) {
-          <li>
-            <button
-              type="button"
-              class="palette-item"
-              [class.selected]="i === selectedIndex()"
-              (click)="runItem(item)"
-            >
-              <span class="item-group mono">{{ item.group }}</span>
-              <span class="item-label">{{ item.label }}</span>
-              <span class="item-hint mono">{{ item.hint }}</span>
-            </button>
-          </li>
-        } @empty {
-          <li class="palette-empty mono">No matching commands found.</li>
-        }
-      </ul>
+      @if (isCliMode()) {
+        <div class="cli-console mono" role="region" aria-live="polite" aria-label="Mini CLI output">
+          @for (line of cliOutput() ?? ['Press Enter to run command (try: help)']; track $index) {
+            <div class="cli-line">{{ line }}</div>
+          }
+        </div>
+      } @else {
+        <ul class="palette-list">
+          @for (item of filteredItems(); track item.id; let i = $index) {
+            <li>
+              <button
+                type="button"
+                class="palette-item"
+                [class.selected]="i === selectedIndex()"
+                (click)="runItem(item)"
+              >
+                <span class="item-group mono">{{ item.group }}</span>
+                <span class="item-label">{{ item.label }}</span>
+                <span class="item-hint mono">{{ item.hint }}</span>
+              </button>
+            </li>
+          } @empty {
+            <li class="palette-empty mono">No matching commands found.</li>
+          }
+        </ul>
+      }
     </div>
   </div>
 }

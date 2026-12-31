@@ -37,4 +37,22 @@ describe('CommandPaletteComponent', () => {
     await fixture.componentInstance.onInputKeydown(upEvent);
     expect(fixture.componentInstance.selectedIndex()).toBe(0);
   });
+
+  it('should execute Mini-CLI commands when query starts with >', async () => {
+    const fixture = TestBed.createComponent(CommandPaletteComponent);
+    fixture.componentRef.setInput('isOpen', true);
+    fixture.detectChanges();
+
+    fixture.componentInstance.query.set('> whoami');
+    await fixture.componentInstance.onInputKeydown(new KeyboardEvent('keydown', { key: 'Enter' }));
+    fixture.detectChanges();
+
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.cli-console')?.textContent).toContain('Khai Ning (Mr KN)');
+
+    fixture.componentInstance.query.set('> stack');
+    await fixture.componentInstance.onInputKeydown(new KeyboardEvent('keydown', { key: 'Enter' }));
+    fixture.detectChanges();
+    expect(el.querySelector('.cli-console')?.textContent).toContain('Angular 22');
+  });
 });

@@ -14,6 +14,7 @@ import {
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 
 import { routes } from './app.routes';
+import { SeoService } from '@core/services/seo.service';
 import { ThemeService } from '@core/services/theme.service';
 
 export const appConfig: ApplicationConfig = {
@@ -22,6 +23,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideAppInitializer(() => {
       inject(ThemeService).init();
+      inject(SeoService).init();
     }),
     provideRouter(
       routes,

@@ -22,9 +22,25 @@
 }
 
 .lcd-status {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 2px 4px;
+  margin: -2px -4px;
+  border-radius: 6px;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--accent-deep);
+    outline: none;
+  }
 }
 
 .status-led {
@@ -58,16 +74,52 @@
   gap: 12px;
 }
 
+.sprite-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-deep);
+    outline-offset: 2px;
+  }
+}
+
 .pixel-sprite {
+  display: block;
   width: 54px;
   height: 54px;
-  flex-shrink: 0;
   border-radius: 10px;
   border: 1px solid var(--pastel-cyan-border);
   background: var(--pastel-cyan);
   padding: 2px;
   object-fit: cover;
   image-rendering: pixelated;
+  transition: transform 0.16s ease;
+
+  &.hopping {
+    animation: sprite-hop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes sprite-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-5px) scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-sprite.hopping {
+    animation: none;
+  }
 }
 
 .profile-kicker {

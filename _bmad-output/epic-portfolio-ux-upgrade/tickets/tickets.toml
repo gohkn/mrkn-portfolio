@@ -195,3 +195,19 @@ hitl = false
 risk = "low"
 refine = true
 
+[[entry]]
+id = 14
+type = "story"
+title = "Interactive Digivice sprite states, Mini-CLI, per-route SeoService, and print/a11y polish"
+description = "Add clickable Digivice status cycling and reduced-motion-safe sprite hop to ProfileCardComponent, add > Mini-CLI Easter egg to CommandPaletteComponent, add SeoService for dynamic per-route meta/OG/canonical tags, refine /resume A4 @media print rules, and add E2E SEO/a11y checks."
+verify = "Run `npm run lint && npm run format:check && npm run test:ci && npm run build:gh && npm run build:docker && npm run e2e && npm run audit` and verify CI + Pages deploy."
+covers = ["REQ-21", "REQ-22"]
+okrs = ["OKR-1", "OKR-2"]
+invariants = ["INV-1", "INV-2"]
+context = ["src/app/shared/components/profile-card/profile-card.component.ts", "src/app/shared/components/command-palette/command-palette.component.ts", "src/app/core/services/seo.service.ts", "src/app/features/resume/resume.component.scss", "cypress/e2e/portfolio.cy.ts"]
+after = [13]
+hitl = false
+risk = "low"
+refine = true
+
+
