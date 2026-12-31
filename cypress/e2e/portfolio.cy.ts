@@ -4,9 +4,10 @@ describe('mrkn-portfolio E2E', () => {
   it('renders Home Digivice card, mode switcher, Latest Note, and persists theme', () => {
     cy.visit('/');
     cy.get('.lcd-bar').should('contain.text', 'KN-LINK // READY');
+    cy.get('img.pixel-sprite').should('have.attr', 'src', 'kn-character.png');
     cy.get('.lcd-status').click();
     cy.get('.lcd-bar').should('contain.text', 'KN-LINK // ANGULAR 22');
-    cy.get('.pixel-sprite').should('exist');
+    cy.get('img.pixel-sprite').should('have.attr', 'src', 'kn-character-angular.png');
     cy.get('.profile-badge').should('contain.text', 'KN');
     cy.get('.cert-item').should('have.length', 5);
     cy.screenshot('01-home-light-desktop', { capture: 'viewport', overwrite: true });

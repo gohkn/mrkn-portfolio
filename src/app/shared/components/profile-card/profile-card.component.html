@@ -4,11 +4,11 @@
       type="button"
       class="lcd-status"
       (click)="cycleStatus()"
-      [attr.aria-label]="'Cycle Digivice status: ' + activeStatus()"
+      [attr.aria-label]="'Cycle Digivice status: ' + activeMode().status"
       title="Click to cycle Digivice telemetry"
     >
       <span class="status-led" aria-hidden="true"></span>
-      <span>{{ activeStatus() }}</span>
+      <span>{{ activeMode().status }}</span>
     </button>
     <span class="lcd-ver">2D-UI</span>
   </div>
@@ -19,14 +19,14 @@
         type="button"
         class="sprite-btn"
         (click)="cycleStatus()"
-        aria-label="Interact with Khai Ning pixel character"
-        title="Tap sprite"
+        [attr.aria-label]="'Tap sprite to switch Digivice mode (' + activeMode().status + ')'"
+        title="Click to change Digivice mode"
       >
         <img
           class="pixel-sprite"
           [class.hopping]="spriteHopping()"
-          src="kn-character.png"
-          alt="Khai Ning (Mr KN) pixel-art digital character"
+          [src]="activeMode().image"
+          [alt]="activeMode().alt"
           width="54"
           height="54"
           decoding="async"

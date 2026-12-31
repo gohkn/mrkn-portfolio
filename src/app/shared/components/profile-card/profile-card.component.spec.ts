@@ -35,8 +35,20 @@ describe('ProfileCardComponent', () => {
     expect(el.textContent).not.toContain('Malaysia');
 
     const statusBtn = el.querySelector('.lcd-status') as HTMLButtonElement | null;
+    const spriteBtn = el.querySelector('.sprite-btn') as HTMLButtonElement | null;
     statusBtn?.click();
     fixture.detectChanges();
     expect(statusBtn?.textContent).toContain('KN-LINK // ANGULAR 22');
+    expect(sprite?.getAttribute('src')).toBe('kn-character-angular.png');
+
+    spriteBtn?.click();
+    fixture.detectChanges();
+    expect(statusBtn?.textContent).toContain('KN-LINK // .NET + K8S');
+    expect(sprite?.getAttribute('src')).toBe('kn-character-ops.png');
+
+    spriteBtn?.click();
+    fixture.detectChanges();
+    expect(statusBtn?.textContent).toContain('KN-LINK // OPEN TO WORK');
+    expect(sprite?.getAttribute('src')).toBe('kn-character-open.png');
   });
 });

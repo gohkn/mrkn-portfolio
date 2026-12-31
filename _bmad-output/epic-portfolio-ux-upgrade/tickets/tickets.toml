@@ -210,4 +210,20 @@ hitl = false
 risk = "low"
 refine = true
 
+[[entry]]
+id = 15
+type = "story"
+title = "Mode-specific 2D Digivice pixel-art sprites switching on click"
+description = "Generate 3 mode-specific 16-bit pixel-art sprites (kn-character-angular.png, kn-character-ops.png, kn-character-open.png) and bind them to Digivice mode cycling in ProfileCardComponent."
+verify = "Run `npm run lint && npm run format:check && npm run test:ci && npm run build:gh && npm run build:docker && npm run e2e && npm run audit` and verify CI + Pages deploy."
+covers = ["REQ-23"]
+okrs = ["OKR-2"]
+invariants = ["INV-1", "INV-2"]
+context = ["public/kn-character-angular.png", "public/kn-character-ops.png", "public/kn-character-open.png", "src/app/shared/components/profile-card/profile-card.component.ts"]
+after = [14]
+hitl = false
+risk = "low"
+refine = true
+
+
 

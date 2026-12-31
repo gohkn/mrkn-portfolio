@@ -10,11 +10,35 @@ interface ProfileMatrixRow {
   readonly value: string;
 }
 
-const DIGIVICE_STATUSES: readonly string[] = [
-  'KN-LINK // READY',
-  'KN-LINK // ANGULAR 22',
-  'KN-LINK // .NET + K8S',
-  'KN-LINK // OPEN TO WORK',
+interface DigiviceMode {
+  readonly status: string;
+  readonly image: string;
+  readonly alt: string;
+}
+
+const DEFAULT_DIGIVICE_MODE: DigiviceMode = {
+  status: 'KN-LINK // READY',
+  image: 'kn-character.png',
+  alt: 'Khai Ning (Mr KN) pixel-art digital character — Ready mode',
+};
+
+const DIGIVICE_MODES: readonly DigiviceMode[] = [
+  DEFAULT_DIGIVICE_MODE,
+  {
+    status: 'KN-LINK // ANGULAR 22',
+    image: 'kn-character-angular.png',
+    alt: 'Khai Ning (Mr KN) pixel-art character coding on a cyan laptop — Angular 22 mode',
+  },
+  {
+    status: 'KN-LINK // .NET + K8S',
+    image: 'kn-character-ops.png',
+    alt: 'Khai Ning (Mr KN) pixel-art character with cloud server and wrench — .NET and Kubernetes mode',
+  },
+  {
+    status: 'KN-LINK // OPEN TO WORK',
+    image: 'kn-character-open.png',
+    alt: 'Khai Ning (Mr KN) pixel-art character waving cheerfully — Open to Work mode',
+  },
 ] as const;
 
 const PROFILE_ROWS: readonly ProfileMatrixRow[] = [
@@ -45,12 +69,12 @@ export class ProfileCardComponent {
   protected readonly certs = CERTIFICATIONS;
   protected readonly statusIndex = signal(0);
   protected readonly spriteHopping = signal(false);
-  protected readonly activeStatus = computed(
-    () => DIGIVICE_STATUSES[this.statusIndex()] ?? 'KN-LINK // READY'
+  protected readonly activeMode = computed(
+    () => DIGIVICE_MODES[this.statusIndex()] ?? DEFAULT_DIGIVICE_MODE
   );
 
   protected cycleStatus(): void {
-    this.statusIndex.update((i) => (i + 1) % DIGIVICE_STATUSES.length);
+    this.statusIndex.update((i) => (i + 1) % DIGIVICE_MODES.length);
     this.spriteHopping.set(true);
     setTimeout(() => this.spriteHopping.set(false), 360);
   }
