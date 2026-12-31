@@ -21,6 +21,13 @@ export const PROJECTS: readonly ProjectItem[] = [
       'Control-M Batch',
       'Kubernetes',
     ],
+    flowDetails: {
+      'Angular UI': 'Strict TypeScript SPA with role-based views and audit-trailed actions.',
+      '.NET Core API': 'Stateless REST services with structured logging and resilience policies.',
+      'SQL Server': 'Transactional ledger persistence and set-based EOD reporting queries.',
+      'Control-M Batch': 'Dependency-ordered overnight job chains with deterministic rerun points.',
+      Kubernetes: 'Rolling zero-downtime pod deployments with health probes and resource limits.',
+    },
     caseStudy: {
       problem:
         'Trading-floor operations and overnight regulatory reporting require strict auditability, zero-downtime releases, and dependable batch dependency handling.',
@@ -52,6 +59,12 @@ export const PROJECTS: readonly ProjectItem[] = [
     architecture:
       'Modular TypeScript SPA interfaces backed by RESTful APIs and SQL Server, replacing manual TFS deployments with automated Azure DevOps YAML pipelines.',
     architectureFlow: ['React.js SPA', 'Node.js / .NET Core', 'SQL Server', 'Azure DevOps YAML'],
+    flowDetails: {
+      'React.js SPA': 'TypeScript operational consoles unifying multi-team transit workflows.',
+      'Node.js / .NET Core': 'RESTful backend services bridging legacy and modern transit APIs.',
+      'SQL Server': 'Centralized operational telemetry and historical reporting store.',
+      'Azure DevOps YAML': 'Code-reviewed build/release pipelines replacing manual TFS handoffs.',
+    },
     caseStudy: {
       problem:
         'Transit operations relied on fragmented internal tools and manual TFS release handoffs that slowed multi-team delivery.',
@@ -89,6 +102,14 @@ export const PROJECTS: readonly ProjectItem[] = [
       'Value Scoring',
       'CSV Export',
     ],
+    flowDetails: {
+      'Yahoo Finance API':
+        'Pulls fundamental valuation ratios and price history for regional equities.',
+      'Python Ingest': 'Validates missing fields and normalizes ticker metadata deterministically.',
+      'Pandas Normalization': 'Vectorized cleaning and outlier clamping across P/E, P/B, and ROE.',
+      'Value Scoring': 'Applies configurable multi-factor weights to rank top value candidates.',
+      'CSV Export': 'Outputs diffable, timestamped allocation sheets for weekly portfolio reviews.',
+    },
     caseStudy: {
       problem:
         'Manual fundamental screening across regional equities is repetitive and prone to inconsistent weighting across weekly reviews.',
@@ -124,6 +145,14 @@ export const PROJECTS: readonly ProjectItem[] = [
     architecture:
       'Combines headless Chrome Karma execution with lcov coverage and SonarQube generic execution XML reporters orchestrated via PowerShell and CI steps.',
     architectureFlow: ['Zoneless Specs', 'Karma Headless', 'lcov + XML Reports', 'SonarQube Gate'],
+    flowDetails: {
+      'Zoneless Specs':
+        'Isolated TestBed specs using provideZonelessChangeDetection() and signal inputs.',
+      'Karma Headless':
+        'Deterministic ChromeHeadlessCI runner with zero sandbox/timeout flakiness.',
+      'lcov + XML Reports': 'Emits aligned lcov.info and generic test execution XML in one pass.',
+      'SonarQube Gate': 'Enforces coverage and zero-code-smell gates before merge.',
+    },
     caseStudy: {
       problem:
         'Enterprise Angular pipelines frequently fail SonarQube gates due to coverage-path mismatches and non-isolated test configurations.',
@@ -165,6 +194,14 @@ export const PROJECTS: readonly ProjectItem[] = [
       'Unprivileged Nginx',
       'Trivy + CI',
     ],
+    flowDetails: {
+      'Angular 22 Signals': 'Zoneless OnPush components with fine-grained reactive signals.',
+      'Typed SVG Registry': 'Closed IconKey union and path arrays replacing innerHTML injection.',
+      'Strict CSP': 'Synchronized script-src self policy across index.html and Nginx.',
+      'Unprivileged Nginx':
+        'Non-root UID 101 Alpine runtime with read-only filesystem and dropped caps.',
+      'Trivy + CI': 'Automated CVE scanning, Cypress E2E, Lighthouse gates, and BMAD bmad:check.',
+    },
     caseStudy: {
       problem:
         'Portfolio sites often accumulate vulnerable dependencies, permissive CSP rules, and undocumented UI decisions.',

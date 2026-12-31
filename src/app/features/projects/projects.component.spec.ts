@@ -124,4 +124,33 @@ describe('ProjectsComponent', () => {
     fixture.detectChanges();
     expect(el.querySelectorAll('.project-details').length).toBe(0);
   });
+
+  it('should toggle architecture flow node detail and expand project from query param', async () => {
+    const targetId = PROJECTS[1]?.id ?? '';
+    TestBed.resetTestingModule();
+    await TestBed.configureTestingModule({
+      imports: [ProjectsComponent],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter([]),
+        {
+          provide: (await import('@angular/router')).ActivatedRoute,
+          useValue: { snapshot: { queryParamMap: { get: () => targetId } } },
+        },
+      ],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(ProjectsComponent);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelectorAll('.project-details').length).toBe(1);
+
+    fixture.componentInstance.selectFlowNode('React.js SPA');
+    fixture.detectChanges();
+    expect(el.querySelector('.flow-detail')?.textContent).toContain('React.js SPA');
+
+    fixture.componentInstance.selectFlowNode('React.js SPA');
+    fixture.detectChanges();
+    expect(el.querySelector('.flow-detail')).toBeNull();
+  });
 });

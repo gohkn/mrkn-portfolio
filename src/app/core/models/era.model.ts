@@ -88,6 +88,7 @@ export interface ProjectItem {
   readonly summary: string;
   readonly architecture: string;
   readonly architectureFlow: readonly string[];
+  readonly flowDetails?: Readonly<Record<string, string>>;
   readonly caseStudy: ProjectCaseStudy;
   readonly deliveryNotes: readonly string[];
   readonly tags: readonly string[];

@@ -28,7 +28,7 @@
 
   <div class="projects-list">
     @for (project of filteredProjects(); track project.id) {
-      <article class="project-card">
+      <article class="project-card" [id]="'project-' + project.id">
         <div class="project-header">
           <div>
             <div class="project-meta mono">
@@ -67,6 +67,10 @@
             {{ expandedId() === project.id ? 'Hide case study −' : 'Case study & architecture +' }}
           </button>
 
+          <button type="button" class="details-toggle" (click)="copyProjectLink(project.id)">
+            Copy link
+          </button>
+
           @if (project.repoUrl) {
             <a class="repo-link" [href]="project.repoUrl" target="_blank" rel="noopener noreferrer">
               <span>View on GitHub</span>
@@ -77,15 +81,27 @@
 
         @if (expandedId() === project.id) {
           <div class="project-details">
-            <div class="details-label mono">SYSTEM FLOW</div>
+            <div class="details-label mono">SYSTEM FLOW (CLICK A LAYER)</div>
             <div class="arch-flow" role="list" aria-label="System architecture flow">
               @for (node of project.architectureFlow; track node; let last = $last) {
-                <span class="flow-node mono" role="listitem">{{ node }}</span>
+                <button
+                  type="button"
+                  class="flow-node mono"
+                  role="listitem"
+                  [class.active]="selectedFlowNode() === node"
+                  [attr.aria-pressed]="selectedFlowNode() === node"
+                  (click)="selectFlowNode(node)"
+                >
+                  {{ node }}
+                </button>
                 @if (!last) {
                   <span class="flow-arrow" aria-hidden="true">→</span>
                 }
               }
             </div>
+            @if (activeFlowDetail(project); as detail) {
+              <div class="flow-detail mono">{{ selectedFlowNode() }}: {{ detail }}</div>
+            }
             <div class="case-study-grid">
               <div class="case-block">
                 <div class="details-label mono">PROBLEM</div>

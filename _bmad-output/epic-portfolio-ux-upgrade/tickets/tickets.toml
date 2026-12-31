@@ -255,6 +255,22 @@ hitl = false
 risk = "low"
 refine = true
 
+[[entry]]
+id = 18
+type = "story"
+title = "Project deep-linking, clickable architecture flow layers, offline Service Worker, and 404"
+description = "Add ?project= deep-linking and Copy link to ProjectsComponent, add clickable flowDetails to architecture nodes, add @angular/service-worker (ngsw-config.json), and add branded NotFoundComponent for ** routes."
+verify = "Run `npm run lint && npm run format:check && npm run test:ci && npm run build:gh && npm run build:docker && npm run e2e && npm run audit && npm run bmad:check`."
+covers = ["REQ-28", "REQ-29"]
+okrs = ["OKR-1", "OKR-2"]
+invariants = ["INV-1", "INV-2"]
+context = ["src/app/features/projects/projects.component.ts", "src/app/features/not-found/not-found.component.ts", "ngsw-config.json", "src/app/app.config.ts"]
+after = [17]
+hitl = false
+risk = "low"
+refine = true
+
+
 
 
 

@@ -68,6 +68,8 @@ Visitors experience an accessible, light/dark-themed Executive Engineering portf
 - **REQ-25 (OKR-1) — Branch Coverage, Node 24 Actions & Lighthouse CI Gate:** Unit test branch coverage shall be expanded across `ProjectsComponent`, `NotesComponent`, `CommandPaletteComponent`, and `SeoService`; GitHub Actions shall use Node 24-native action majors (`checkout@v7`, `setup-node@v7`, `upload-artifact@v7`, `cache@v6`, `deploy-pages@v5`), and `ci.yml` shall enforce Lighthouse thresholds.
 - **REQ-26 (OKR-2) — Digivice Telemetry Strip & Web App Manifest:** `ProfileCardComponent` shall display a mode-adaptive `.lcd-telemetry` readout inside the LCD bezel, and `public/manifest.webmanifest` shall enable installable PWA shortcut support using `kn-character.png`.
 - **REQ-27 (OKR-2) — Expanded Technical Notes & Tag Filtering:** `TECHNICAL_NOTES` shall include 5 production engineering notes (adding Cypress+Lighthouse CI and .NET Core+Control-M resilience), `/notes` shall support clickable tag filtering, and `public/sitemap.xml` shall include all note permalinks.
+- **REQ-28 (OKR-2) — Project Deep-Linking & Clickable Architecture Layers:** `/projects?project=<id>` shall auto-expand and scroll to that case study, each card shall provide a `Copy link` button, and clicking any `.flow-node` shall reveal layer-specific `flowDetails`.
+- **REQ-29 (OKR-1, OKR-2) — Offline PWA Service Worker & Branded 404 Page:** `@angular/service-worker` (`ngsw-config.json`) shall cache app shell and static assets for offline use, and unknown routes shall render `NotFoundComponent` with quick navigation links.
 
 ## Story Coverage Matrix
 
@@ -90,6 +92,7 @@ Visitors experience an accessible, light/dark-themed Executive Engineering portf
 | **15** | Mode-specific 2D Digivice pixel-art sprites (`kn-character-*.png`) switching on click | REQ-23 | INV-1, INV-2 | OKR-2 |
 | **16** | Sprite pre-warming, `/notes/:id` sitemap, expanded branch coverage, Node 24 Actions & Lighthouse CI gate | REQ-24, REQ-25 | INV-1, INV-2 | OKR-1, OKR-2 |
 | **17** | Digivice telemetry strip, 2 new Technical Notes + tag filter, and `manifest.webmanifest` | REQ-26, REQ-27 | INV-1, INV-2 | OKR-2 |
+| **18** | Project deep-linking (`?project=`), clickable flow layers, offline Service Worker, and branded 404 | REQ-28, REQ-29 | INV-1, INV-2 | OKR-1, OKR-2 |
 
 ## Done when
 

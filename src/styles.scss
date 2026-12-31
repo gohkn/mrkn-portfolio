@@ -489,3 +489,25 @@ textarea:focus-visible {
   color: var(--accent-deep);
   text-align: center;
 }
+
+button.flow-node {
+  cursor: pointer;
+
+  &:hover,
+  &.active {
+    border-color: var(--accent-deep);
+    color: var(--accent-deep);
+    background: var(--pastel-cyan);
+  }
+}
+
+.flow-detail {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--pastel-cyan-border);
+  background: var(--pastel-cyan);
+  color: var(--pastel-cyan-ink);
+  font-size: 12px;
+  line-height: 1.5;
+}

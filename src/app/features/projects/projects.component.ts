@@ -1,8 +1,17 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { DOCUMENT } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  afterNextRender,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { PROJECTS } from '@core/data/projects.data';
-import { ProjectCategory } from '@core/models/era.model';
+import { ProjectCategory, ProjectItem } from '@core/models/era.model';
 import { IconComponent } from '@shared/components/era-card/icon.component';
 
 interface CategoryOption {
@@ -39,14 +48,30 @@ const SAMPLE_EQUITIES: readonly SampleEquity[] = [
   styleUrl: './projects.component.scss',
 })
 export class ProjectsComponent {
+  private readonly route = inject(ActivatedRoute);
+  private readonly document = inject(DOCUMENT);
+  private readonly snackBar = inject(MatSnackBar);
+
   protected readonly categories = CATEGORY_OPTIONS;
   protected readonly selectedCategory = signal<ProjectCategory>('all');
   protected readonly selectedTag = signal<string | null>(null);
-  protected readonly expandedId = signal<string | null>(PROJECTS[0]?.id ?? null);
+  protected readonly expandedId = signal<string | null>(this.resolveInitialExpandedId());
+  protected readonly selectedFlowNode = signal<string | null>(null);
 
   protected readonly peWeight = signal(40);
   protected readonly pbWeight = signal(30);
   protected readonly roeWeight = signal(30);
+
+  constructor() {
+    const queryProject = this.route.snapshot.queryParamMap.get('project');
+    if (queryProject && PROJECTS.some((p) => p.id === queryProject)) {
+      afterNextRender(() => {
+        this.document
+          .getElementById(`project-${queryProject}`)
+          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  }
 
   protected readonly scoredEquities = computed(() => {
     const wPe = this.peWeight();
@@ -97,7 +122,28 @@ export class ProjectsComponent {
   }
 
   toggleDetails(projectId: string): void {
+    this.selectedFlowNode.set(null);
     this.expandedId.update((current) => (current === projectId ? null : projectId));
+  }
+
+  selectFlowNode(node: string): void {
+    this.selectedFlowNode.update((current) => (current === node ? null : node));
+  }
+
+  activeFlowDetail(project: ProjectItem): string | null {
+    const node = this.selectedFlowNode();
+    if (!node || !project.flowDetails) {
+      return null;
+    }
+    return project.flowDetails[node] ?? null;
+  }
+
+  async copyProjectLink(projectId: string): Promise<void> {
+    const win = this.document.defaultView;
+    const base = win ? `${win.location.origin}${win.location.pathname}` : '/projects';
+    const url = `${base}?project=${encodeURIComponent(projectId)}`;
+    await win?.navigator.clipboard?.writeText(url);
+    this.snackBar.open('Copied case study link to clipboard.', 'OK', { duration: 2500 });
   }
 
   countFor(category: ProjectCategory): number {
@@ -105,5 +151,13 @@ export class ProjectsComponent {
       return PROJECTS.length;
     }
     return PROJECTS.filter((project) => project.category === category).length;
+  }
+
+  private resolveInitialExpandedId(): string | null {
+    const queryProject = this.route.snapshot.queryParamMap.get('project');
+    if (queryProject && PROJECTS.some((p) => p.id === queryProject)) {
+      return queryProject;
+    }
+    return PROJECTS[0]?.id ?? null;
   }
 }

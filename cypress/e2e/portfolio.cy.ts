@@ -48,6 +48,8 @@ describe('mrkn-portfolio E2E', () => {
     cy.get('.project-card').should('have.length', 1);
 
     cy.contains('button', 'Case study & architecture +').click();
+    cy.contains('button.flow-node', 'Pandas Normalization').click();
+    cy.get('.flow-detail').should('contain.text', 'Pandas Normalization');
     cy.contains('INTERACTIVE SCORING SANDBOX').should('be.visible');
     cy.contains('.weight-ctrl', 'ROE (30%)').contains('button', '+').click();
     cy.contains('.weight-ctrl', 'ROE (40%)').should('be.visible');
@@ -101,5 +103,11 @@ describe('mrkn-portfolio E2E', () => {
     cy.get('h1').should('have.length', 1);
     cy.get('a[href="khai-ning.vcf"]').should('exist');
     cy.contains('button', 'Copy Hiring Pitch').should('be.visible');
+
+    cy.window().then((win) => {
+      win.history.pushState({}, '', '/nonexistent-route-check');
+      win.dispatchEvent(new win.PopStateEvent('popstate'));
+    });
+    cy.get('.nf-kicker').should('contain.text', '404');
   });
 });

@@ -46,5 +46,10 @@ export const routes: Routes = [
       import('./features/contact/contact.component').then((m) => m.ContactComponent),
     title: 'Contact — Khai Ning (Mr KN)',
   },
-  { path: '**', redirectTo: '' },
+  {
+    path: '**',
+    loadComponent: () =>
+      import('./features/not-found/not-found.component').then((m) => m.NotFoundComponent),
+    title: 'Page Not Found — Khai Ning (Mr KN)',
+  },
 ];
