@@ -64,6 +64,8 @@ Visitors experience an accessible, light/dark-themed Executive Engineering portf
 - **REQ-21 (OKR-2) — Interactive Digivice Sprite States & Mini-CLI:** WHEN visitors click the Digivice telemetry bezel or pixel sprite in `ProfileCardComponent`, it shall cycle status readouts with a reduced-motion-safe hop animation; WHEN visitors type `>` or click `>_ CLI` in `CommandPaletteComponent`, it shall execute built-in terminal commands (`whoami`, `stack`, `certs`, `cv`, `contact`, `help`, `clear`).
 - **REQ-22 (OKR-1, OKR-2) — Dynamic Per-Route SEO, Print Polish & A11y E2E Gate:** WHEN navigating across routes (including `/notes/:id`), `SeoService` shall update `<meta name="description">`, OpenGraph, Twitter, and canonical link tags; `/resume` shall format cleanly for A4 printing (`@page` + `break-inside: avoid`), and Cypress E2E shall assert `h1`, meta, and `img[alt]` integrity.
 - **REQ-23 (OKR-2) — Mode-Specific Digivice 2D Character Sprites:** WHEN visitors click the Digivice telemetry bezel or character sprite in `ProfileCardComponent`, both the mode label and the 2D pixel-art sprite (`kn-character.png`, `kn-character-angular.png`, `kn-character-ops.png`, `kn-character-open.png`) shall switch in sync.
+- **REQ-24 (OKR-2) — Sprite Pre-Warming & Note Permalink Sitemap:** `ProfileCardComponent` shall pre-warm secondary mode sprites after initial render (`afterNextRender`), and `public/sitemap.xml` shall include all `/notes/:id` permalinks.
+- **REQ-25 (OKR-1) — Branch Coverage, Node 24 Actions & Lighthouse CI Gate:** Unit test branch coverage shall be expanded across `ProjectsComponent`, `NotesComponent`, `CommandPaletteComponent`, and `SeoService`; GitHub Actions shall use Node 24-native action majors (`checkout@v7`, `setup-node@v7`, `upload-artifact@v7`, `cache@v6`, `deploy-pages@v5`), and `ci.yml` shall enforce Lighthouse thresholds.
 
 ## Story Coverage Matrix
 
@@ -84,6 +86,7 @@ Visitors experience an accessible, light/dark-themed Executive Engineering portf
 | **13** | Custom 16-bit pixel-art digital character (`public/kn-character.png`) in `ProfileCardComponent` | REQ-20 | INV-1, INV-2 | OKR-2 |
 | **14** | Interactive Digivice sprite states, Mini-CLI Easter egg, `SeoService` per-route metadata, A4 print & A11y gate | REQ-21, REQ-22 | INV-1, INV-2 | OKR-1, OKR-2 |
 | **15** | Mode-specific 2D Digivice pixel-art sprites (`kn-character-*.png`) switching on click | REQ-23 | INV-1, INV-2 | OKR-2 |
+| **16** | Sprite pre-warming, `/notes/:id` sitemap, expanded branch coverage, Node 24 Actions & Lighthouse CI gate | REQ-24, REQ-25 | INV-1, INV-2 | OKR-1, OKR-2 |
 
 ## Done when
 

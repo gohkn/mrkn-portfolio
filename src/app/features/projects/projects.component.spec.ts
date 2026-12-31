@@ -88,4 +88,40 @@ describe('ProjectsComponent', () => {
     fixture.detectChanges();
     expect(el.querySelectorAll('.project-card').length).toBe(PROJECTS.length);
   });
+
+  it('should toggle tag off, clearTag, collapse details, and clamp sandbox weights', () => {
+    const fixture = TestBed.createComponent(ProjectsComponent);
+    const cmp = fixture.componentInstance;
+    const el = fixture.nativeElement as HTMLElement;
+
+    cmp.selectTag('Angular');
+    fixture.detectChanges();
+    expect(el.querySelector('.tag-filter-banner')?.textContent).toContain('Angular');
+    cmp.selectTag('Angular');
+    fixture.detectChanges();
+    expect(el.querySelector('.tag-filter-banner')).toBeNull();
+
+    cmp.selectTag('Docker');
+    fixture.detectChanges();
+    expect(el.querySelector('.tag-filter-banner')?.textContent).toContain('Docker');
+    cmp.clearTag();
+    fixture.detectChanges();
+    expect(el.querySelector('.tag-filter-banner')).toBeNull();
+
+    const screenerId = PROJECTS[2]?.id ?? '';
+    cmp.toggleDetails(screenerId);
+    fixture.detectChanges();
+    expect(el.querySelectorAll('.project-details').length).toBe(1);
+
+    cmp.adjustWeight('roe', 500);
+    cmp.adjustWeight('pe', -500);
+    cmp.adjustWeight('pb', 10);
+    fixture.detectChanges();
+    expect(el.textContent).toContain('ROE (80%)');
+    expect(el.textContent).toContain('P/E (10%)');
+
+    cmp.toggleDetails(screenerId);
+    fixture.detectChanges();
+    expect(el.querySelectorAll('.project-details').length).toBe(0);
+  });
 });

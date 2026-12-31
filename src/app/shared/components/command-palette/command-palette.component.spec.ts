@@ -54,5 +54,42 @@ describe('CommandPaletteComponent', () => {
     await fixture.componentInstance.onInputKeydown(new KeyboardEvent('keydown', { key: 'Enter' }));
     fixture.detectChanges();
     expect(el.querySelector('.cli-console')?.textContent).toContain('Angular 22');
+
+    fixture.componentInstance.query.set('> certs');
+    await fixture.componentInstance.onInputKeydown(new KeyboardEvent('keydown', { key: 'Enter' }));
+    fixture.detectChanges();
+    expect(el.querySelector('.cli-console')?.textContent).toContain('Cloud');
+
+    fixture.componentInstance.query.set('> help');
+    await fixture.componentInstance.onInputKeydown(new KeyboardEvent('keydown', { key: 'Enter' }));
+    fixture.detectChanges();
+    expect(el.querySelector('.cli-console')?.textContent).toContain('Available commands');
+
+    fixture.componentInstance.query.set('> bogus');
+    await fixture.componentInstance.onInputKeydown(new KeyboardEvent('keydown', { key: 'Enter' }));
+    fixture.detectChanges();
+    expect(el.querySelector('.cli-console')?.textContent).toContain('Unknown command');
+
+    fixture.componentInstance.query.set('> clear');
+    await fixture.componentInstance.onInputKeydown(new KeyboardEvent('keydown', { key: 'Enter' }));
+    expect(fixture.componentInstance.cliOutput()).toBeNull();
+  });
+
+  it('should toggle CLI mode and execute quick actions', async () => {
+    const fixture = TestBed.createComponent(CommandPaletteComponent);
+    const cmp = fixture.componentInstance;
+    fixture.componentRef.setInput('isOpen', true);
+    fixture.detectChanges();
+
+    cmp.toggleCliMode();
+    expect(cmp.isCliMode()).toBeTrue();
+    cmp.toggleCliMode();
+    expect(cmp.isCliMode()).toBeFalse();
+
+    const themeItem = cmp.filteredItems().find((i) => i.action === 'toggle-theme');
+    if (themeItem) {
+      await cmp.runItem(themeItem);
+    }
+    expect(cmp.query()).toBe('');
   });
 });

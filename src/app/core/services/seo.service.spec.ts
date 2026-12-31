@@ -37,4 +37,13 @@ describe('SeoService', () => {
     service.applyForUrl('/notes/zoneless-angular-strict-csp');
     expect(meta.getTag('property="og:title"')?.content).toContain('Zoneless Angular');
   });
+
+  it('should initialize once and fall back to default metadata for unknown paths', () => {
+    service.init();
+    service.init();
+    service.applyForUrl('/unknown-route');
+    expect(meta.getTag('property="og:title"')?.content).toBe(
+      'Khai Ning (Mr KN) — Senior Full-Stack Engineer'
+    );
+  });
 });

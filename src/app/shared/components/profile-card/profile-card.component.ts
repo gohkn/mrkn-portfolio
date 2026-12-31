@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  afterNextRender,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { CERTIFICATIONS } from '@core/data/certifications.data';
@@ -64,6 +72,7 @@ const PROFILE_ROWS: readonly ProfileMatrixRow[] = [
   styleUrl: './profile-card.component.scss',
 })
 export class ProfileCardComponent {
+  private readonly document = inject(DOCUMENT);
   protected readonly meta = SITE_META;
   protected readonly rows = PROFILE_ROWS;
   protected readonly certs = CERTIFICATIONS;
@@ -72,6 +81,21 @@ export class ProfileCardComponent {
   protected readonly activeMode = computed(
     () => DIGIVICE_MODES[this.statusIndex()] ?? DEFAULT_DIGIVICE_MODE
   );
+
+  constructor() {
+    afterNextRender(() => {
+      const win = this.document.defaultView;
+      if (!win || typeof win.Image === 'undefined') {
+        return;
+      }
+      setTimeout(() => {
+        for (const mode of DIGIVICE_MODES.slice(1)) {
+          const img = new win.Image();
+          img.src = mode.image;
+        }
+      }, 400);
+    });
+  }
 
   protected cycleStatus(): void {
     this.statusIndex.update((i) => (i + 1) % DIGIVICE_MODES.length);

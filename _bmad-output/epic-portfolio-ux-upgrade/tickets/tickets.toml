@@ -225,5 +225,21 @@ hitl = false
 risk = "low"
 refine = true
 
+[[entry]]
+id = 16
+type = "story"
+title = "Sprite pre-warming, note sitemap, branch coverage, Node 24 Actions, and Lighthouse CI"
+description = "Pre-warm Digivice mode sprites in ProfileCardComponent, add /notes/:id permalinks to public/sitemap.xml, expand unit test branch coverage, upgrade GitHub Actions to Node 24-native versions, and add Lighthouse audit gate in ci.yml."
+verify = "Run `npm run lint && npm run format:check && npm run test:ci && npm run build:gh && npm run build:docker && npm run audit && npm run bmad:check` and verify CI + Pages deploy."
+covers = ["REQ-24", "REQ-25"]
+okrs = ["OKR-1", "OKR-2"]
+invariants = ["INV-1", "INV-2"]
+context = ["src/app/shared/components/profile-card/profile-card.component.ts", "public/sitemap.xml", ".github/workflows/ci.yml", ".github/workflows/deploy.yml"]
+after = [15]
+hitl = false
+risk = "low"
+refine = true
+
+
 
 

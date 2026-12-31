@@ -28,5 +28,27 @@ describe('NotesComponent', () => {
     fixture.componentInstance.toggleNote(secondId);
     fixture.detectChanges();
     expect(el.textContent).toContain('lcov.info');
+
+    fixture.componentInstance.toggleNote(secondId);
+    expect(fixture.componentInstance.expandedId()).toBeNull();
+  });
+
+  it('should expand note matching ActivatedRoute id param', async () => {
+    const targetId = TECHNICAL_NOTES[2]?.id ?? '';
+    TestBed.resetTestingModule();
+    await TestBed.configureTestingModule({
+      imports: [NotesComponent],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter([]),
+        {
+          provide: (await import('@angular/router')).ActivatedRoute,
+          useValue: { snapshot: { paramMap: { get: () => targetId } } },
+        },
+      ],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(NotesComponent);
+    expect(fixture.componentInstance.expandedId()).toBe(targetId);
   });
 });
