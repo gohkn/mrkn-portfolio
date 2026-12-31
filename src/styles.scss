@@ -477,3 +477,15 @@ textarea:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+.lcd-telemetry {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px dashed var(--card-border);
+  background: var(--card-muted);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--accent-deep);
+  text-align: center;
+}

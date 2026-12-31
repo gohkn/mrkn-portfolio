@@ -1,0 +1,21 @@
+{
+  "name": "Khai Ning (Mr KN) — Senior Full-Stack Engineer",
+  "short_name": "Mr KN",
+  "description": "Personal engineering portfolio for Khai Ning (Mr KN): Angular, .NET Core, SQL Server, Kubernetes, and Control-M.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f4f8f9",
+  "theme_color": "#0e7490",
+  "icons": [
+    {
+      "src": "kn-character.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

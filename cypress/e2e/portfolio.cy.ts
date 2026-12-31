@@ -63,6 +63,7 @@ describe('mrkn-portfolio E2E', () => {
   it('verifies Contact channels, downloadable assets, and zero overflow across desktop & mobile', () => {
     cy.request('/khai-ning-resume.pdf').its('status').should('eq', 200);
     cy.request('/khai-ning.vcf').its('status').should('eq', 200);
+    cy.request('/manifest.webmanifest').its('status').should('eq', 200);
 
     const routes = ['/', '/story', '/projects', '/capabilities', '/notes', '/resume', '/contact'];
     for (const [width, height] of [

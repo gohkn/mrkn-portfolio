@@ -5,8 +5,15 @@
     gates, and hardened container hosting.
   </p>
 
+  @if (selectedTag(); as tag) {
+    <div class="tag-filter-banner mono">
+      <span>FILTERED BY TAG: {{ tag }}</span>
+      <button type="button" class="clear-tag-btn mono" (click)="clearTag()">Clear ×</button>
+    </div>
+  }
+
   <div class="notes-list">
-    @for (note of notes; track note.id) {
+    @for (note of filteredNotes(); track note.id) {
       <article class="note-card">
         <div class="note-meta mono">{{ note.topic }} · {{ note.readTime }}</div>
         <h2 class="note-title">{{ note.title }}</h2>
@@ -14,7 +21,14 @@
 
         <div class="pill-tags">
           @for (tag of note.tags; track tag) {
-            <span class="pill-tag">{{ tag }}</span>
+            <button
+              type="button"
+              class="pill-tag"
+              [class.active]="selectedTag() === tag"
+              (click)="selectTag(tag)"
+            >
+              {{ tag }}
+            </button>
           }
         </div>
 

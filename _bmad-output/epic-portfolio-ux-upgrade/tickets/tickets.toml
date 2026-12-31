@@ -240,6 +240,22 @@ hitl = false
 risk = "low"
 refine = true
 
+[[entry]]
+id = 17
+type = "story"
+title = "Digivice telemetry strip, 2 new Technical Notes with tag filter, and Web App Manifest"
+description = "Add mode-adaptive .lcd-telemetry strip to ProfileCardComponent, add 2 new engineering notes and clickable tag filtering to NotesComponent + sitemap.xml, and add public/manifest.webmanifest linked in src/index.html."
+verify = "Run `npm run lint && npm run format:check && npm run test:ci && npm run build:gh && npm run build:docker && npm run e2e && npm run audit && npm run bmad:check`."
+covers = ["REQ-26", "REQ-27"]
+okrs = ["OKR-2"]
+invariants = ["INV-1", "INV-2"]
+context = ["src/app/shared/components/profile-card/profile-card.component.ts", "src/app/core/data/notes.data.ts", "src/app/features/notes/notes.component.ts", "public/manifest.webmanifest"]
+after = [16]
+hitl = false
+risk = "low"
+refine = true
+
+
 
 
 

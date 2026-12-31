@@ -22,12 +22,14 @@ interface DigiviceMode {
   readonly status: string;
   readonly image: string;
   readonly alt: string;
+  readonly telemetry: string;
 }
 
 const DEFAULT_DIGIVICE_MODE: DigiviceMode = {
   status: 'KN-LINK // READY',
   image: 'kn-character.png',
   alt: 'Khai Ning (Mr KN) pixel-art digital character — Ready mode',
+  telemetry: 'EXP: 10+ YRS · CERTS: 5 · CVES: 0',
 };
 
 const DIGIVICE_MODES: readonly DigiviceMode[] = [
@@ -36,16 +38,19 @@ const DIGIVICE_MODES: readonly DigiviceMode[] = [
     status: 'KN-LINK // ANGULAR 22',
     image: 'kn-character-angular.png',
     alt: 'Khai Ning (Mr KN) pixel-art character coding on a cyan laptop — Angular 22 mode',
+    telemetry: 'ZONELESS · SIGNALS · CSP STRICT',
   },
   {
     status: 'KN-LINK // .NET + K8S',
     image: 'kn-character-ops.png',
     alt: 'Khai Ning (Mr KN) pixel-art character with cloud server and wrench — .NET and Kubernetes mode',
+    telemetry: 'KUBERNETES · DOCKER · CONTROL-M',
   },
   {
     status: 'KN-LINK // OPEN TO WORK',
     image: 'kn-character-open.png',
     alt: 'Khai Ning (Mr KN) pixel-art character waving cheerfully — Open to Work mode',
+    telemetry: 'SENIOR FULL-STACK · PLATFORM',
   },
 ] as const;
 

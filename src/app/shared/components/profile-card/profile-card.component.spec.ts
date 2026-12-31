@@ -36,10 +36,13 @@ describe('ProfileCardComponent', () => {
 
     const statusBtn = el.querySelector('.lcd-status') as HTMLButtonElement | null;
     const spriteBtn = el.querySelector('.sprite-btn') as HTMLButtonElement | null;
+    expect(el.querySelector('.lcd-telemetry')?.textContent).toContain('EXP: 10+ YRS');
+
     statusBtn?.click();
     fixture.detectChanges();
     expect(statusBtn?.textContent).toContain('KN-LINK // ANGULAR 22');
     expect(sprite?.getAttribute('src')).toBe('kn-character-angular.png');
+    expect(el.querySelector('.lcd-telemetry')?.textContent).toContain('ZONELESS');
 
     spriteBtn?.click();
     fixture.detectChanges();

@@ -43,4 +43,32 @@ export const TECHNICAL_NOTES: readonly TechnicalNote[] = [
     ],
     tags: ['Nginx', 'Docker', 'Trivy', 'Security Headers'],
   },
+  {
+    id: 'cypress-lighthouse-github-pages-ci',
+    topic: 'QUALITY ENGINEERING',
+    readTime: '3 MIN READ',
+    title: 'Deterministic Cypress E2E & Lighthouse Gates for Angular',
+    summary:
+      'Testing production Angular bundles against a local static server with viewport overflow checks, screenshot artifacts, and automated Lighthouse thresholds.',
+    takeaways: [
+      'Serve dist/<app>/browser with --base-href / before running Cypress so routing, CSP headers, and static assets match production.',
+      'Assert zero horizontal overflow at both desktop (1280x800) and mobile (390x844) viewports across every lazy-loaded route.',
+      'Gate CI on Lighthouse Accessibility, Best Practices, and SEO >= 90 alongside Performance >= 80 with job summary reporting.',
+    ],
+    tags: ['Cypress', 'Lighthouse', 'GitHub Actions', 'CI/CD'],
+  },
+  {
+    id: 'dotnet-controlm-batch-resilience',
+    topic: 'BACKEND & OPS',
+    readTime: '4 MIN READ',
+    title: 'Idempotent .NET Core Batch & Control-M Recovery Patterns',
+    summary:
+      'Designing financial EOD jobs and downstream SQL Server pipelines so failed Control-M steps can be safely re-run without duplicate settlements.',
+    takeaways: [
+      'Key every batch unit by business date + deterministic correlation ID so retries upsert cleanly instead of duplicating ledger rows.',
+      'Separate fast validation gates from heavy set-based SQL Server stored procedures with explicit transaction boundaries.',
+      'Emit structured exit codes and concise runbook diagnostics so L3 operations can triage and rerun from the exact failed step.',
+    ],
+    tags: ['.NET Core', 'Control-M', 'SQL Server', 'Resilience'],
+  },
 ] as const;

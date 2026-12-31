@@ -51,4 +51,19 @@ describe('NotesComponent', () => {
     const fixture = TestBed.createComponent(NotesComponent);
     expect(fixture.componentInstance.expandedId()).toBe(targetId);
   });
+
+  it('should filter notes by clickable tag and clear filter', () => {
+    const fixture = TestBed.createComponent(NotesComponent);
+    const cmp = fixture.componentInstance;
+    const el = fixture.nativeElement as HTMLElement;
+
+    cmp.selectTag('Cypress');
+    fixture.detectChanges();
+    expect(el.querySelectorAll('.note-card').length).toBe(1);
+    expect(el.querySelector('.tag-filter-banner')?.textContent).toContain('Cypress');
+
+    cmp.clearTag();
+    fixture.detectChanges();
+    expect(el.querySelectorAll('.note-card').length).toBe(TECHNICAL_NOTES.length);
+  });
 });
