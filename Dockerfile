@@ -22,7 +22,7 @@ COPY package.json package-lock.json* ./
 RUN npm ci --no-audit --no-fund --ignore-scripts
 
 # Copy source after deps (better cache)
-COPY tsconfig.json tsconfig.app.json angular.json ./
+COPY tsconfig.json tsconfig.app.json angular.json ngsw-config.json ./
 COPY src ./src
 COPY public ./public
 
