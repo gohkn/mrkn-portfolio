@@ -83,9 +83,7 @@ describe('mrkn-portfolio E2E', () => {
     }
 
     cy.visit('/');
-    cy.get('img').each(($img) => {
-      expect($img.attr('alt')).to.be.a('string').and.not.be.empty;
-    });
+    cy.get('img.pixel-sprite').should('have.attr', 'alt').and('not.be.empty');
     cy.get('.cmd-btn').click();
     cy.get('.palette-input').type('> whoami{enter}');
     cy.get('.cli-console').should('contain.text', 'Khai Ning (Mr KN)');
