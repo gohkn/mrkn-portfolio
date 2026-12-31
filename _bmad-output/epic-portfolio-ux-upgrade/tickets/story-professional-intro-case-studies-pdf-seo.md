@@ -3,8 +3,10 @@ type: story
 epic: epic-portfolio-ux-upgrade
 id: 5
 title: "Location-free professional intro, case studies, PDF resume, and SEO metadata"
-status: built
-state: review
+status: done
+state: done
+after:
+  - 4
 covers:
   - REQ-09
   - REQ-10

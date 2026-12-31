@@ -1,7 +1,7 @@
 ---
 title: "Executive Engineering redesign, branding update, and security hardening"
 ticket: "4"
-status: built
+status: done
 interactive: true
 review: "high"
 baseline_revision: "8cb34c9d0a5c38360e57d4732b6ab8ce6e6546de"

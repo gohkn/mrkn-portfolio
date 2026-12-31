@@ -1,5 +1,7 @@
 ---
 id: 2
+status: done
+state: done
 type: story
 title: "Add Selected Work, printable Resume, and navigation UX polish"
 parent: epic-portfolio-ux-upgrade

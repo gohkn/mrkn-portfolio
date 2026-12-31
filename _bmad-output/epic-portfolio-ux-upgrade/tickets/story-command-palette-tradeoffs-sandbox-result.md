@@ -3,7 +3,7 @@ type: result
 epic: epic-portfolio-ux-upgrade
 story: 9
 title: "Command Palette (Ctrl+K / Cmd+K), Key Trade-Offs, and Interactive Scoring Sandbox"
-status: built
+status: done
 covers:
   - REQ-16
 okrs:

@@ -3,7 +3,7 @@ type: result
 epic: epic-portfolio-ux-upgrade
 story: 10
 title: "UI/UX & accessibility polish: Command Palette keyboard nav, empty state, tablet header, LCD texture"
-status: built
+status: done
 covers:
   - REQ-17
 okrs:

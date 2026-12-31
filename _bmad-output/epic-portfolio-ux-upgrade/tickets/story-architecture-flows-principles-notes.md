@@ -3,8 +3,10 @@ type: story
 epic: epic-portfolio-ux-upgrade
 id: 6
 title: "Role scope, architecture flows, KN monogram, Engineering Principles, and Technical Notes"
-status: built
-state: review
+status: done
+state: done
+after:
+  - 5
 covers:
   - REQ-11
   - REQ-12

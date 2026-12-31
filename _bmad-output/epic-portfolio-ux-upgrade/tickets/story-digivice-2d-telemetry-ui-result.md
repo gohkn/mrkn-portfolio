@@ -3,7 +3,7 @@ type: result
 epic: epic-portfolio-ux-upgrade
 story: 8
 title: "Digivice 2D telemetry card, pixel sprite, Home mode switcher, and tactile UI"
-status: built
+status: done
 covers:
   - REQ-15
 okrs:

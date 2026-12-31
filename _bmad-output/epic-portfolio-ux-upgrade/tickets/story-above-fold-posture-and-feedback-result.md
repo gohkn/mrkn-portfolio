@@ -3,7 +3,7 @@ type: result
 epic: epic-portfolio-ux-upgrade
 story: 12
 title: "Hero above-the-fold fit, Command Palette toast, and Engineering Posture strip"
-status: built
+status: done
 covers:
   - REQ-19
 okrs:

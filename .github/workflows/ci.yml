@@ -61,16 +61,10 @@ jobs:
           npm audit --omit=dev --audit-level=low
           npm audit --audit-level=high
 
-      - name: BMAD ticket traceability check
+      - name: BMAD ticket traceability & drift check
         run: |
           python3 -m pip install --quiet pyyaml
-          python3 - <<'EOF'
-          import json, subprocess
-          out = subprocess.check_output(['python3', '_bmad/method/scripts/tickets.py', 'trace'], text=True)
-          data = json.loads(out)
-          assert data.get('clean') is True, f"BMAD trace not clean: {out}"
-          print("BMAD trace clean:", data.get('declared_ids'))
-          EOF
+          npm run bmad:check
 
   docker-build:
     name: Docker Build & Scan

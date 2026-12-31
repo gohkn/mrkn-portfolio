@@ -1,5 +1,7 @@
 ---
 id: 3
+status: done
+state: done
 type: story
 title: "Wire interactive Contact card and complete BMAD v7.3.0 setup"
 parent: epic-portfolio-ux-upgrade

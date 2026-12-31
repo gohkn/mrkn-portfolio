@@ -1,5 +1,7 @@
 ---
 id: 4
+status: done
+state: done
 type: story
 title: "Executive Engineering redesign, branding update, and security hardening"
 parent: epic-portfolio-ux-upgrade

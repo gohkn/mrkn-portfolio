@@ -3,8 +3,10 @@ type: story
 epic: epic-portfolio-ux-upgrade
 id: 11
 title: "Cypress E2E testing suite and CI pipeline integration"
-status: built
-state: review
+status: done
+state: done
+after:
+  - 10
 covers:
   - REQ-18
 okrs:

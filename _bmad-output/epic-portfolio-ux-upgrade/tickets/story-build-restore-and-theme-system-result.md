@@ -1,7 +1,7 @@
 ---
 title: "Restore Angular build and add light/dark theme system"
 ticket: "1"
-status: built
+status: done
 interactive: true
 review: "medium"
 baseline_revision: "8cb34c9d0a5c38360e57d4732b6ab8ce6e6546de"

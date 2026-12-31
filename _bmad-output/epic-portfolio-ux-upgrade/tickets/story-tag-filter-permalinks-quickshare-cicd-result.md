@@ -3,7 +3,7 @@ type: result
 epic: epic-portfolio-ux-upgrade
 story: 7
 title: "Tech-tag filter, artifact previews, note permalinks, recruiter quick-share, and CI/CD gates"
-status: built
+status: done
 covers:
   - REQ-13
   - REQ-14

@@ -22,6 +22,7 @@
     "format": "prettier --write \"src/**/*.{ts,html,scss,json}\"",
     "format:check": "prettier --check \"src/**/*.{ts,html,scss,json}\"",
     "audit": "npm audit --omit=dev --audit-level=low && npm audit --audit-level=high",
+    "bmad:check": "python3 scripts/bmad-check.py",
     "deploy:gh": "npm run build:gh && npx angular-cli-ghpages --dir=dist/mr-kn-portfolio/browser"
   },
   "dependencies": {

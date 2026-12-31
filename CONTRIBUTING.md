@@ -93,13 +93,15 @@ All epics and stories live under `_bmad-output/epic-portfolio-ux-upgrade/`:
 When adding a new feature/story (Story 14+):
 1. Add a new `REQ-XX` line and Story row to `epic-portfolio-ux-upgrade.md`.
 2. Add a matching `[[entry]]` in `tickets.toml` referencing the `REQ-XX` ID and modified `context` files.
-3. Verify traceability is clean:
+3. Create both `story-<slug>.md` (with matching `after:` frontmatter, `status: done`, `state: done`) and `story-<slug>-result.md` under `tickets/`.
+4. Verify traceability, zero frontmatter drift, and file completeness in one command:
 
 ```bash
-uv run --no-cache _bmad/method/scripts/tickets.py trace
-# Expect: "clean": true, "refined": true
+npm run bmad:check
+# Expect: [bmad-check] OK — epic=epic-portfolio-ux-upgrade, counts={'total': 15, 'done': 15}, reqs=23, drift=0
 ```
 
+For large new feature tracks beyond `epic-portfolio-ux-upgrade` (now 15/15 `done`), create a new epic/initiative folder and update `active_initiative` in `_bmad/config.toml`.
 Skip `_bmad-output/archive/`, `_bmad-output/**/archive-v6/`, and `.v6-v7-migration-backup-*/` in searches unless explicitly requested.
 
 ---
@@ -107,7 +109,7 @@ Skip `_bmad-output/archive/`, `_bmad-output/**/archive-v6/`, and `.v6-v7-migrati
 ## 6. CI/CD & Deployment
 
 - **`.github/workflows/ci.yml`** runs on pushes/PRs to `main`:
-  1. `Lint, Test & Audit` (ESLint, Prettier, Karma, `build` + `build:gh`, `npm audit`, BMAD `tickets.py trace`)
+  1. `Lint, Test & Audit` (ESLint, Prettier, Karma, `build` + `build:gh`, `npm audit`, `npm run bmad:check`)
   2. `SonarQube Analysis` (when configured)
   3. `Docker Build & Scan` (Nginx container runtime CSP/404 smoke test + pinned Trivy scan)
   4. `Cypress E2E` (builds production bundle, runs `cypress/e2e/portfolio.cy.ts`, uploads screenshot artifacts)

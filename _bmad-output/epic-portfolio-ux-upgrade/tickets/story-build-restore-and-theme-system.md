@@ -1,5 +1,7 @@
 ---
 id: 1
+status: done
+state: done
 type: story
 title: "Restore Angular build and add light/dark theme system"
 parent: epic-portfolio-ux-upgrade

@@ -1,7 +1,7 @@
 ---
 title: "Wire interactive Contact card and complete BMAD v7.3.0 setup"
 ticket: "3"
-status: built
+status: done
 interactive: true
 review: "medium"
 baseline_revision: "8cb34c9d0a5c38360e57d4732b6ab8ce6e6546de"

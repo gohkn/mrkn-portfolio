@@ -20,12 +20,12 @@ Personal portfolio for Khai Ning (Mr KN) (`kn.code.dev@gmail.com`) built with An
 - Adding SVG icons: add path arrays in `src/app/core/services/icon-registry.service.ts` and add the key to `IconKey` in `src/app/core/models/era.model.ts` (update `icon-registry.service.spec.ts`).
 - Updating static assets (`kn-character.png`, PDF CV, `favicon.svg`, `robots.txt`): place in `public/` and reference with relative paths (`src="kn-character.png"`) so both `/` and `/mrkn-portfolio/` base-hrefs work.
 - Updating Nginx security headers: edit `nginx/security-headers.conf` (included across `server` and nested `location` blocks in `nginx/default.conf` so `add_header` never drops in nested locations).
-- Running BMAD workflows or reading ticket trees: skills live in `.agents/skills/`, config in `_bmad/config.toml`, and ticket status/traceability runs via `uv run --no-cache _bmad/method/scripts/tickets.py trace`.
+- Running BMAD workflows or reading ticket trees: skills live in `.agents/skills/`, config in `_bmad/config.toml`, and ticket status/traceability/drift checks run via `npm run bmad:check` (`scripts/bmad-check.py`).
 
 ## Running and verifying
 
 - Required tools: Node.js `>=22.0.0`, npm `>=10.0.0`, `uv` (for BMAD Python scripts), and Chrome/Chromium (Karma + Cypress).
-- Verify changes before committing: `npm run lint && npm run format:check && npm run test:ci && npm run build:gh && npm run build:docker && npm run audit` (plus `npm run e2e` against `dist/mr-kn-portfolio/browser` on `http://127.0.0.1:4300`).
+- Verify changes before committing: `npm run lint && npm run format:check && npm run test:ci && npm run build:gh && npm run build:docker && npm run audit && npm run bmad:check` (plus `npm run e2e` against `dist/mr-kn-portfolio/browser` on `http://127.0.0.1:4300`).
 - Use `npm run build:gh` for GitHub Pages (`--base-href /mrkn-portfolio/`) and `npm run build:docker` for container/Cypress builds (`--base-href /`).
 - `optimization.fonts` is `false` in `angular.json` so builds never fail offline or behind proxies; `src/index.html` retains the Google Fonts `<link>` for browser runtime loading.
 
