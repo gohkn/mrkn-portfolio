@@ -12,7 +12,8 @@ import { RouterLink } from '@angular/router';
 
 import { CERTIFICATIONS } from '@core/data/certifications.data';
 import { SITE_META } from '@core/data/site-config.data';
-import { IconComponent } from '@shared/components/era-card/icon.component';
+import { createTimedFlag } from '@core/utils/timed-flag';
+import { IconComponent } from '@shared/components/icon/icon.component';
 
 interface ProfileMatrixRow {
   readonly label: string;
@@ -81,13 +82,13 @@ export class ProfileCardComponent {
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
   private preloadTimerId: ReturnType<typeof setTimeout> | null = null;
-  private hopTimerId: ReturnType<typeof setTimeout> | null = null;
+  private readonly hopFlag = createTimedFlag(360);
 
   protected readonly meta = SITE_META;
   protected readonly rows = PROFILE_ROWS;
   protected readonly certs = CERTIFICATIONS;
   protected readonly statusIndex = signal(0);
-  protected readonly spriteHopping = signal(false);
+  protected readonly spriteHopping = this.hopFlag.active;
   protected readonly activeMode = computed(
     () => DIGIVICE_MODES[this.statusIndex()] ?? DEFAULT_DIGIVICE_MODE
   );
@@ -96,9 +97,6 @@ export class ProfileCardComponent {
     this.destroyRef.onDestroy(() => {
       if (this.preloadTimerId !== null) {
         clearTimeout(this.preloadTimerId);
-      }
-      if (this.hopTimerId !== null) {
-        clearTimeout(this.hopTimerId);
       }
     });
 
@@ -119,13 +117,6 @@ export class ProfileCardComponent {
 
   protected cycleStatus(): void {
     this.statusIndex.update((i) => (i + 1) % DIGIVICE_MODES.length);
-    this.spriteHopping.set(true);
-    if (this.hopTimerId !== null) {
-      clearTimeout(this.hopTimerId);
-    }
-    this.hopTimerId = setTimeout(() => {
-      this.spriteHopping.set(false);
-      this.hopTimerId = null;
-    }, 360);
+    this.hopFlag.trigger();
   }
 }

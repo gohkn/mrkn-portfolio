@@ -2,6 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   afterNextRender,
   computed,
   inject,
@@ -11,11 +12,13 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { TECHNICAL_NOTES } from '@core/data/notes.data';
+import { SITE_META } from '@core/data/site-config.data';
 import { ClipboardService } from '@core/services/clipboard.service';
+import { TagFilterBannerComponent } from '@shared/components/tag-filter-banner/tag-filter-banner.component';
 
 @Component({
   selector: 'app-notes',
-  imports: [RouterLink],
+  imports: [RouterLink, TagFilterBannerComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './notes.component.html',
   styleUrl: './notes.component.scss',
@@ -24,6 +27,8 @@ export class NotesComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly document = inject(DOCUMENT);
   private readonly clipboard = inject(ClipboardService);
+  private readonly destroyRef = inject(DestroyRef);
+  private scrollTimerId: ReturnType<typeof setTimeout> | null = null;
 
   protected readonly notes = TECHNICAL_NOTES;
   readonly expandedId = signal<string | null>(this.resolveInitialId());
@@ -36,6 +41,12 @@ export class NotesComponent {
   });
 
   constructor() {
+    this.destroyRef.onDestroy(() => {
+      if (this.scrollTimerId !== null) {
+        clearTimeout(this.scrollTimerId);
+      }
+    });
+
     this.route.paramMap?.pipe(takeUntilDestroyed()).subscribe((params) => {
       const paramId = params.get('id');
       if (paramId && TECHNICAL_NOTES.some((note) => note.id === paramId)) {
@@ -64,15 +75,19 @@ export class NotesComponent {
   }
 
   async copyNoteLink(noteId: string): Promise<void> {
-    const url = `https://gohkn.github.io/mrkn-portfolio/notes/${encodeURIComponent(noteId)}`;
+    const url = `${SITE_META.canonicalOrigin}/notes/${encodeURIComponent(noteId)}`;
     await this.clipboard.copy(url, 'Copied note permalink to clipboard.', url, 2500);
   }
 
   private scrollToNote(noteId: string): void {
-    setTimeout(() => {
+    if (this.scrollTimerId !== null) {
+      clearTimeout(this.scrollTimerId);
+    }
+    this.scrollTimerId = setTimeout(() => {
       this.document
         .getElementById(`note-${noteId}`)
         ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      this.scrollTimerId = null;
     }, 0);
   }
 

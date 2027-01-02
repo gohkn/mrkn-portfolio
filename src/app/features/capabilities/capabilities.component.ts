@@ -5,7 +5,7 @@ import { CAPABILITIES } from '@core/data/capabilities.data';
 import { CERTIFICATIONS } from '@core/data/certifications.data';
 import { SITE_POSTURE } from '@core/data/site-config.data';
 import { EraCardComponent } from '@shared/components/era-card/era-card.component';
-import { IconComponent } from '@shared/components/era-card/icon.component';
+import { IconComponent } from '@shared/components/icon/icon.component';
 
 @Component({
   selector: 'app-capabilities',

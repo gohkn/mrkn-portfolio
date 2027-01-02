@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { EraIconColor, IconKey } from '@core/models/era.model';
-import { IconComponent } from './icon.component';
+import { IconComponent } from '@shared/components/icon/icon.component';
 
 /**
  * Reusable card used by both the Story and Capabilities pages.

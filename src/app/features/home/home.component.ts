@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 
@@ -20,7 +13,8 @@ import {
 } from '@core/data/site-config.data';
 import { EraIconColor, IconKey, RoleFitId } from '@core/models/era.model';
 import { ClipboardService } from '@core/services/clipboard.service';
-import { IconComponent } from '@shared/components/era-card/icon.component';
+import { createTimedFlag } from '@core/utils/timed-flag';
+import { IconComponent } from '@shared/components/icon/icon.component';
 import { ProfileCardComponent } from '@shared/components/profile-card/profile-card.component';
 
 interface HomePathway {
@@ -71,8 +65,7 @@ const COPY_FEEDBACK_MS = 2200;
 })
 export class HomeComponent {
   private readonly clipboard = inject(ClipboardService);
-  private readonly destroyRef = inject(DestroyRef);
-  private briefTimerId: ReturnType<typeof setTimeout> | null = null;
+  private readonly briefCopiedFlag = createTimedFlag(COPY_FEEDBACK_MS);
 
   protected readonly aboutHighlights = ABOUT_HIGHLIGHTS;
   protected readonly principles = ENGINEERING_PRINCIPLES;
@@ -83,7 +76,7 @@ export class HomeComponent {
   protected readonly pathways = HOME_PATHWAYS;
   protected readonly activeMode = signal<'about' | 'principles' | 'role-fit'>('about');
   protected readonly selectedRoleFit = signal<RoleFitId>('fintech');
-  protected readonly copiedBrief = signal(false);
+  protected readonly copiedBrief = this.briefCopiedFlag.active;
 
   protected readonly activeRoleProfile = computed(
     () =>
@@ -91,21 +84,13 @@ export class HomeComponent {
       this.roleProfiles[0]
   );
 
-  constructor() {
-    this.destroyRef.onDestroy(() => {
-      if (this.briefTimerId !== null) {
-        clearTimeout(this.briefTimerId);
-      }
-    });
-  }
-
   setMode(mode: 'about' | 'principles' | 'role-fit'): void {
     this.activeMode.set(mode);
   }
 
   selectRoleFit(roleId: RoleFitId): void {
     this.selectedRoleFit.set(roleId);
-    this.copiedBrief.set(false);
+    this.briefCopiedFlag.reset();
   }
 
   async copyRoleBrief(): Promise<void> {
@@ -118,7 +103,7 @@ export class HomeComponent {
       profile.title,
       profile.summary,
       `Key Stack: ${profile.stack.join(' · ')}`,
-      `Case Study: https://gohkn.github.io/mrkn-portfolio/projects?project=${profile.projectId}`,
+      `Case Study: ${this.meta.canonicalOrigin}/projects?project=${profile.projectId}`,
       `Contact: ${this.meta.emailAddress} | ${this.meta.linkedinUrl}`,
     ].join('\n');
 
@@ -128,14 +113,7 @@ export class HomeComponent {
       'Clipboard unavailable — visit Contact or Resume to copy summary.'
     );
     if (ok) {
-      this.copiedBrief.set(true);
-      if (this.briefTimerId !== null) {
-        clearTimeout(this.briefTimerId);
-      }
-      this.briefTimerId = setTimeout(() => {
-        this.copiedBrief.set(false);
-        this.briefTimerId = null;
-      }, COPY_FEEDBACK_MS);
+      this.briefCopiedFlag.trigger();
     }
   }
 }

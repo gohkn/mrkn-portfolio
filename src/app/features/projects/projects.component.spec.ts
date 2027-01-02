@@ -53,7 +53,7 @@ describe('ProjectsComponent', () => {
     expect(details[0]?.textContent).toContain('Azure DevOps');
   });
 
-  it('should filter by clickable tech tag and render artifact preview when present', () => {
+  it('should filter by clickable tech tag and render ScoringSandboxComponent & artifact preview', () => {
     const fixture = TestBed.createComponent(ProjectsComponent);
     fixture.detectChanges();
 
@@ -67,12 +67,15 @@ describe('ProjectsComponent', () => {
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
     expect(el.textContent).toContain('KEY TRADE-OFF');
-    expect(el.querySelector('.sandbox-card')).toBeTruthy();
+    expect(el.querySelector('app-scoring-sandbox')).toBeTruthy();
     expect(el.querySelector('.artifact-code')).toBeTruthy();
 
-    fixture.componentInstance.adjustWeight('roe', 20);
+    const increaseRoe = el.querySelector(
+      'button[aria-label="Increase ROE weight"]'
+    ) as HTMLButtonElement | null;
+    increaseRoe?.click();
     fixture.detectChanges();
-    expect(el.textContent).toContain('ROE (50%)');
+    expect(el.textContent).toContain('ROE (40%)');
   });
 
   it('should render empty state on incompatible filters and reset cleanly', () => {
@@ -89,7 +92,7 @@ describe('ProjectsComponent', () => {
     expect(el.querySelectorAll('.project-card').length).toBe(PROJECTS.length);
   });
 
-  it('should toggle tag off, clearTag, collapse details, and clamp sandbox weights', () => {
+  it('should toggle tag off, clearTag, and collapse details cleanly', () => {
     const fixture = TestBed.createComponent(ProjectsComponent);
     const cmp = fixture.componentInstance;
     const el = fixture.nativeElement as HTMLElement;
@@ -112,13 +115,6 @@ describe('ProjectsComponent', () => {
     cmp.toggleDetails(screenerId);
     fixture.detectChanges();
     expect(el.querySelectorAll('.project-details').length).toBe(1);
-
-    cmp.adjustWeight('roe', 500);
-    cmp.adjustWeight('pe', -500);
-    cmp.adjustWeight('pb', 10);
-    fixture.detectChanges();
-    expect(el.textContent).toContain('ROE (80%)');
-    expect(el.textContent).toContain('P/E (10%)');
 
     cmp.toggleDetails(screenerId);
     fixture.detectChanges();

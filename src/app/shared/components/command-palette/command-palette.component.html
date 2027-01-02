@@ -30,7 +30,12 @@
         [value]="query()"
         (input)="onSearch($event)"
         (keydown)="onInputKeydown($event)"
+        role="combobox"
         aria-label="Search commands"
+        aria-autocomplete="list"
+        [attr.aria-expanded]="!isCliMode()"
+        [attr.aria-controls]="isCliMode() ? null : 'palette-listbox'"
+        [attr.aria-activedescendant]="activeDescendantId()"
       />
 
       @if (isCliMode()) {
@@ -40,13 +45,16 @@
           }
         </div>
       } @else {
-        <ul class="palette-list">
+        <ul id="palette-listbox" class="palette-list" role="listbox" aria-label="Palette commands">
           @for (item of filteredItems(); track item.id; let i = $index) {
-            <li>
+            <li role="none">
               <button
                 type="button"
+                role="option"
+                [id]="'cmd-opt-' + item.id"
                 class="palette-item"
                 [class.selected]="i === selectedIndex()"
+                [attr.aria-selected]="i === selectedIndex()"
                 (click)="runItem(item)"
               >
                 <span class="item-group mono">{{ item.group }}</span>
@@ -55,7 +63,7 @@
               </button>
             </li>
           } @empty {
-            <li class="palette-empty mono">No matching commands found.</li>
+            <li class="palette-empty mono" role="none">No matching commands found.</li>
           }
         </ul>
       }

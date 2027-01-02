@@ -31,7 +31,8 @@ module.exports = function (config) {
     },
     sonarQubeUnitReporter: {
       sonarQubeVersion: 'LATEST',
-      outputFile: 'coverage/mr-kn-portfolio/sonar-report.xml',
+      outputDir: require('path').join(__dirname, './coverage/mr-kn-portfolio'),
+      outputFile: 'sonar-report.xml',
       overrideTestDescription: true,
       testPaths: ['./src'],
       testFilePattern: '.spec.ts',

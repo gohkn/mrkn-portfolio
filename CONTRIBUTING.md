@@ -40,8 +40,9 @@ Welcome! This guide is written so any developer—or AI coding assistant startin
 
 ## 3. Where to Edit What
 
-- **Portfolio content** (eras, projects, role-fit briefs, posture, capabilities, certifications, notes, links, stats): edit `src/app/core/data/*.data.ts` and `src/app/core/models/era.model.ts`.
-- **Icons:** Add SVG path arrays in `src/app/core/services/icon-registry.service.ts` and register the key in `IconKey` (`src/app/core/models/era.model.ts`), then update `icon-registry.service.spec.ts`.
+- **Portfolio content** (eras, projects, role-fit briefs, posture, capabilities, certifications, notes, links, stats): edit `src/app/core/data/*.data.ts` and `src/app/core/models/era.model.ts` (validated by `data-integrity.spec.ts`).
+- **Icons & Shared UI:** Add SVG path arrays in `src/app/core/services/icon-registry.service.ts` and register the key in `IconKey` (`src/app/core/models/era.model.ts`), then update `icon-registry.service.spec.ts`. Shared UI components live under `src/app/shared/components/` (`icon/`, `tag-filter-banner/`, `era-card/`, `header/`, `bottom-nav/`, `profile-card/`, `command-palette/`).
+- **Feature Subcomponents & Helpers:** Project equity scoring lives in `src/app/features/projects/scoring-sandbox/`; Command Palette items and Mini-CLI commands live in `src/app/shared/components/command-palette/command-palette.catalog.ts`; reusable `DestroyRef` timer flags live in `src/app/core/utils/timed-flag.ts`.
 - **Static assets** (avatar sprites `kn-character*.png`, `khai-ning-resume.pdf`, `khai-ning.vcf`, `favicon.svg`, `manifest.webmanifest`, `robots.txt`): place in `public/` and reference with relative paths (e.g. `src="kn-character.png"`) so both `--base-href /` (Docker/Cypress) and `--base-href /mrkn-portfolio/` (GitHub Pages) resolve cleanly.
 - **Nginx headers / routing / PWA caching:** edit `nginx/security-headers.conf` and `nginx/default.conf` (keeps `ngsw-worker.js` and `ngsw.json` uncached).
 - **E2E tests:** edit `cypress/e2e/portfolio.cy.ts` (and keep `cypress.config.ts` aligned).

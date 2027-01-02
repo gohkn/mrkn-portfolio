@@ -2,6 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   afterNextRender,
   computed,
   inject,
@@ -13,7 +14,9 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { PROJECTS } from '@core/data/projects.data';
 import { ProjectCategory, ProjectItem } from '@core/models/era.model';
 import { ClipboardService } from '@core/services/clipboard.service';
-import { IconComponent } from '@shared/components/era-card/icon.component';
+import { IconComponent } from '@shared/components/icon/icon.component';
+import { TagFilterBannerComponent } from '@shared/components/tag-filter-banner/tag-filter-banner.component';
+import { ScoringSandboxComponent } from './scoring-sandbox/scoring-sandbox.component';
 
 interface CategoryOption {
   readonly id: ProjectCategory;
@@ -28,22 +31,9 @@ const CATEGORY_OPTIONS: readonly CategoryOption[] = [
   { id: 'side-builds', label: 'Side Builds' },
 ] as const;
 
-export interface SampleEquity {
-  readonly ticker: string;
-  readonly pe: number;
-  readonly pb: number;
-  readonly roe: number;
-}
-
-const SAMPLE_EQUITIES: readonly SampleEquity[] = [
-  { ticker: 'EQUITY_A', pe: 9.4, pb: 0.85, roe: 14.2 },
-  { ticker: 'EQUITY_B', pe: 11.1, pb: 1.02, roe: 16.8 },
-  { ticker: 'EQUITY_C', pe: 14.5, pb: 1.35, roe: 19.4 },
-] as const;
-
 @Component({
   selector: 'app-projects',
-  imports: [RouterLink, IconComponent],
+  imports: [RouterLink, IconComponent, TagFilterBannerComponent, ScoringSandboxComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.scss',
@@ -52,6 +42,8 @@ export class ProjectsComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly document = inject(DOCUMENT);
   private readonly clipboard = inject(ClipboardService);
+  private readonly destroyRef = inject(DestroyRef);
+  private scrollTimerId: ReturnType<typeof setTimeout> | null = null;
 
   protected readonly categories = CATEGORY_OPTIONS;
   protected readonly selectedCategory = signal<ProjectCategory>('all');
@@ -59,11 +51,13 @@ export class ProjectsComponent {
   protected readonly expandedId = signal<string | null>(this.resolveInitialExpandedId());
   protected readonly selectedFlowNode = signal<string | null>(null);
 
-  protected readonly peWeight = signal(40);
-  protected readonly pbWeight = signal(30);
-  protected readonly roeWeight = signal(30);
-
   constructor() {
+    this.destroyRef.onDestroy(() => {
+      if (this.scrollTimerId !== null) {
+        clearTimeout(this.scrollTimerId);
+      }
+    });
+
     this.route.queryParamMap?.pipe(takeUntilDestroyed()).subscribe((params) => {
       const targetId = params.get('project');
       if (targetId && PROJECTS.some((p) => p.id === targetId)) {
@@ -81,21 +75,6 @@ export class ProjectsComponent {
     }
   }
 
-  protected readonly scoredEquities = computed(() => {
-    const wPe = this.peWeight();
-    const wPb = this.pbWeight();
-    const wRoe = this.roeWeight();
-    const totalW = Math.max(1, wPe + wPb + wRoe);
-    return SAMPLE_EQUITIES.map((eq) => {
-      const peScore = Math.max(0, 100 - eq.pe * 4);
-      const pbScore = Math.max(0, 100 - eq.pb * 35);
-      const roeScore = Math.min(100, eq.roe * 4.5);
-      const score =
-        Math.round(((peScore * wPe + pbScore * wPb + roeScore * wRoe) / totalW) * 10) / 10;
-      return { ...eq, score };
-    }).sort((a, b) => b.score - a.score);
-  });
-
   protected readonly filteredProjects = computed(() => {
     const category = this.selectedCategory();
     const tag = this.selectedTag();
@@ -105,12 +84,6 @@ export class ProjectsComponent {
       return matchesCat && matchesTag;
     });
   });
-
-  adjustWeight(factor: 'pe' | 'pb' | 'roe', delta: number): void {
-    const target =
-      factor === 'pe' ? this.peWeight : factor === 'pb' ? this.pbWeight : this.roeWeight;
-    target.update((v) => Math.min(80, Math.max(10, v + delta)));
-  }
 
   selectCategory(category: ProjectCategory): void {
     this.selectedCategory.set(category);
@@ -161,10 +134,14 @@ export class ProjectsComponent {
   }
 
   private scrollToProject(projectId: string): void {
-    setTimeout(() => {
+    if (this.scrollTimerId !== null) {
+      clearTimeout(this.scrollTimerId);
+    }
+    this.scrollTimerId = setTimeout(() => {
       this.document
         .getElementById(`project-${projectId}`)
         ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      this.scrollTimerId = null;
     }, 0);
   }
 

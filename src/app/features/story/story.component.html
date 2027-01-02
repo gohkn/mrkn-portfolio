@@ -33,7 +33,7 @@
     @for (era of filteredEras(); track era.date) {
       <div class="timeline-row">
         <div class="timeline-rail" aria-hidden="true">
-          <span class="timeline-node" [class]="era.iconColor"></span>
+          <span [class]="'timeline-node ' + era.iconColor"></span>
           <span class="timeline-line"></span>
         </div>
         <div class="timeline-card">

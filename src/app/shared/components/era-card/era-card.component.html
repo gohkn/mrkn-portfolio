@@ -1,7 +1,7 @@
 <article class="era-card">
   <div class="era-card-header">
     <div class="era-date">{{ date() }}</div>
-    <div class="era-icon-box" [class]="iconColor()">
+    <div [class]="'era-icon-box ' + iconColor()">
       <app-icon [name]="iconKey()" [size]="32" />
     </div>
   </div>
@@ -11,7 +11,7 @@
 
   <div class="pill-tags">
     @for (tag of tags(); track tag) {
-      <span class="pill-tag">{{ tag }}</span>
+      <span class="pill-tag static-pill">{{ tag }}</span>
     }
   </div>
 

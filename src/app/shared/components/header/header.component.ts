@@ -4,7 +4,7 @@ import { MatRippleModule } from '@angular/material/core';
 
 import { SITE_META } from '@core/data/site-config.data';
 import { ThemeService } from '@core/services/theme.service';
-import { IconComponent } from '@shared/components/era-card/icon.component';
+import { IconComponent } from '@shared/components/icon/icon.component';
 
 interface NavRoute {
   readonly label: string;

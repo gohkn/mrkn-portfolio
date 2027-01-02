@@ -41,3 +41,27 @@ after = [1]
 hitl = false
 risk = "low"
 refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Reorganize shared modules, fix SonarQube Karma path, tighten ESLint, and upgrade compatible packages"
+description = "Move IconComponent to shared/components/icon/, extract TagFilterBannerComponent, ScoringSandboxComponent, command-palette.catalog.ts, createTimedFlag, and SITE_META.canonicalOrigin; eliminate all NG0956/duplicate-class/SCSS-budget warnings; upgrade Material/CDK 22.3.6, angular-eslint 22.9.1, jasmine-core 5.13, karma reporters, eslint, and prettier; fix karma-sonarqube-unit-reporter outputDir; and add data-integrity specs."
+verify = "Run `npm run format:check && npm run lint && npm run test:ci && npm run build:gh && npm run build:docker && npm run e2e && npm run audit && npm run bmad:check`."
+covers = ["REQ-04"]
+okrs = ["OKR-1", "OKR-2"]
+invariants = ["INV-1", "INV-2"]
+context = [
+  "src/app/shared/components/icon/icon.component.ts",
+  "src/app/shared/components/tag-filter-banner/tag-filter-banner.component.ts",
+  "src/app/features/projects/scoring-sandbox/scoring-sandbox.component.ts",
+  "src/app/shared/components/command-palette/command-palette.catalog.ts",
+  "src/app/core/utils/timed-flag.ts",
+  "karma.conf.js",
+  "eslint.config.js",
+  "package.json"
+]
+after = [2]
+hitl = false
+risk = "low"
+refine = true

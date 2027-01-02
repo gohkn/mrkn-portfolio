@@ -146,5 +146,6 @@ export const SITE_META = {
   linkedinUrl: 'https://linkedin.com/in/gohkhaining',
   githubUrl: 'https://github.com/gohkn',
   repoUrl: 'https://github.com/gohkn/mrkn-portfolio',
+  canonicalOrigin: 'https://gohkn.github.io/mrkn-portfolio',
   yearsExperience: 10,
 } as const;

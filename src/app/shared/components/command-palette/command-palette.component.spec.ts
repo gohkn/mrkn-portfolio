@@ -47,11 +47,13 @@ describe('CommandPaletteComponent', () => {
       new KeyboardEvent('keydown', { key: 'ArrowDown' })
     );
     expect(fixture.componentInstance.selectedIndex()).toBe(1);
+    expect(fixture.componentInstance.activeDescendantId()).toBe('cmd-opt-act-pdf');
 
     await fixture.componentInstance.onInputKeydown(
       new KeyboardEvent('keydown', { key: 'ArrowUp' })
     );
     expect(fixture.componentInstance.selectedIndex()).toBe(0);
+    expect(fixture.componentInstance.activeDescendantId()).toBe('cmd-opt-nav-resume');
 
     await fixture.componentInstance.onInputKeydown(new KeyboardEvent('keydown', { key: 'Enter' }));
     expect(navSpy).toHaveBeenCalledWith('/resume');

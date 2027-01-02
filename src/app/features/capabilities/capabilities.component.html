@@ -50,7 +50,7 @@
     @for (cert of certifications; track cert.name) {
       <a class="cert-card" [href]="cert.credentialUrl" target="_blank" rel="noopener noreferrer">
         <div class="cert-top">
-          <div class="cert-icon-box" [class]="cert.iconColor">
+          <div [class]="'cert-icon-box ' + cert.iconColor">
             <app-icon [name]="cert.iconKey" [size]="20" />
           </div>
           <span class="cert-link">View credential →</span>

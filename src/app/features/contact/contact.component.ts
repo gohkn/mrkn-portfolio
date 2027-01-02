@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -8,7 +8,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 
 import { CONTACT_LINKS, SITE_META } from '@core/data/site-config.data';
 import { ClipboardService } from '@core/services/clipboard.service';
-import { IconComponent } from '@shared/components/era-card/icon.component';
+import { createTimedFlag } from '@core/utils/timed-flag';
+import { IconComponent } from '@shared/components/icon/icon.component';
 
 type InquiryTopic = 'Role Inquiry' | 'Architecture Review' | 'Platform / Cloud' | 'General Inquiry';
 
@@ -45,27 +46,15 @@ export class ContactComponent {
   private readonly fb = inject(FormBuilder);
   private readonly snackBar = inject(MatSnackBar);
   private readonly clipboard = inject(ClipboardService);
-  private readonly destroyRef = inject(DestroyRef);
-  private copyEmailTimerId: ReturnType<typeof setTimeout> | null = null;
-  private copyPitchTimerId: ReturnType<typeof setTimeout> | null = null;
+  private readonly emailCopiedFlag = createTimedFlag(COPY_FEEDBACK_MS);
+  private readonly pitchCopiedFlag = createTimedFlag(COPY_FEEDBACK_MS);
 
   protected readonly topics = TOPICS;
   protected readonly contactLinks = CONTACT_LINKS;
   protected readonly meta = SITE_META;
   protected readonly activeTopic = signal<InquiryTopic>('Role Inquiry');
-  protected readonly copiedEmail = signal(false);
-  protected readonly copiedPitch = signal(false);
-
-  constructor() {
-    this.destroyRef.onDestroy(() => {
-      if (this.copyEmailTimerId !== null) {
-        clearTimeout(this.copyEmailTimerId);
-      }
-      if (this.copyPitchTimerId !== null) {
-        clearTimeout(this.copyPitchTimerId);
-      }
-    });
-  }
+  protected readonly copiedEmail = this.emailCopiedFlag.active;
+  protected readonly copiedPitch = this.pitchCopiedFlag.active;
 
   protected readonly form = this.fb.nonNullable.group({
     name: [
@@ -117,14 +106,7 @@ export class ContactComponent {
       SNACKBAR_DURATION_MS
     );
     if (ok) {
-      this.copiedEmail.set(true);
-      if (this.copyEmailTimerId !== null) {
-        clearTimeout(this.copyEmailTimerId);
-      }
-      this.copyEmailTimerId = setTimeout(() => {
-        this.copiedEmail.set(false);
-        this.copyEmailTimerId = null;
-      }, COPY_FEEDBACK_MS);
+      this.emailCopiedFlag.trigger();
     }
   }
 
@@ -132,7 +114,7 @@ export class ContactComponent {
     const pitch = [
       `${this.meta.displayName} — ${this.meta.role} (${this.meta.yearsExperience}+ years)`,
       this.meta.tagline,
-      `Portfolio: https://gohkn.github.io/mrkn-portfolio/ | Resume PDF: https://gohkn.github.io/mrkn-portfolio/khai-ning-resume.pdf`,
+      `Portfolio: ${this.meta.canonicalOrigin}/ | Resume PDF: ${this.meta.canonicalOrigin}/khai-ning-resume.pdf`,
       `Email: ${this.meta.emailAddress} | LinkedIn: ${this.meta.linkedinUrl} | GitHub: ${this.meta.githubUrl}`,
     ].join('\n');
 
@@ -143,14 +125,7 @@ export class ContactComponent {
       SNACKBAR_DURATION_MS
     );
     if (ok) {
-      this.copiedPitch.set(true);
-      if (this.copyPitchTimerId !== null) {
-        clearTimeout(this.copyPitchTimerId);
-      }
-      this.copyPitchTimerId = setTimeout(() => {
-        this.copiedPitch.set(false);
-        this.copyPitchTimerId = null;
-      }, COPY_FEEDBACK_MS);
+      this.pitchCopiedFlag.trigger();
     }
   }
 

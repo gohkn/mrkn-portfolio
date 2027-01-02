@@ -5,12 +5,7 @@
     gates, and hardened container hosting.
   </p>
 
-  @if (selectedTag(); as tag) {
-    <div class="tag-filter-banner mono">
-      <span>FILTERED BY TAG: {{ tag }}</span>
-      <button type="button" class="clear-tag-btn mono" (click)="clearTag()">Clear ×</button>
-    </div>
-  }
+  <app-tag-filter-banner label="FILTERED BY TAG" [tag]="selectedTag()" (cleared)="clearTag()" />
 
   <div class="notes-list">
     @for (note of filteredNotes(); track note.id) {

@@ -29,31 +29,37 @@
 
   <div class="mode-bar" role="tablist" aria-label="Profile highlights mode">
     <button
+      id="tab-about"
       type="button"
       role="tab"
       class="filter-chip"
       [class.active]="activeMode() === 'about'"
       [attr.aria-selected]="activeMode() === 'about'"
+      aria-controls="panel-about"
       (click)="setMode('about')"
     >
       01 · ABOUT ME
     </button>
     <button
+      id="tab-principles"
       type="button"
       role="tab"
       class="filter-chip"
       [class.active]="activeMode() === 'principles'"
       [attr.aria-selected]="activeMode() === 'principles'"
+      aria-controls="panel-principles"
       (click)="setMode('principles')"
     >
       02 · HOW I WORK
     </button>
     <button
+      id="tab-role-fit"
       type="button"
       role="tab"
       class="filter-chip"
       [class.active]="activeMode() === 'role-fit'"
       [attr.aria-selected]="activeMode() === 'role-fit'"
+      aria-controls="panel-role-fit"
       (click)="setMode('role-fit')"
     >
       03 · ROLE FIT
@@ -61,7 +67,7 @@
   </div>
 
   @if (activeMode() === 'about') {
-    <div class="about-grid">
+    <div id="panel-about" role="tabpanel" aria-labelledby="tab-about" class="about-grid">
       @for (item of aboutHighlights; track item.label) {
         <article class="about-card">
           <div class="pathway-label mono">{{ item.label }}</div>
@@ -71,7 +77,12 @@
       }
     </div>
   } @else if (activeMode() === 'principles') {
-    <div class="principles-grid">
+    <div
+      id="panel-principles"
+      role="tabpanel"
+      aria-labelledby="tab-principles"
+      class="principles-grid"
+    >
       @for (item of principles; track item.label) {
         <article class="about-card">
           <div class="pathway-label mono">{{ item.label }}</div>
@@ -81,7 +92,12 @@
       }
     </div>
   } @else if (activeRoleProfile(); as role) {
-    <article class="role-fit-panel">
+    <article
+      id="panel-role-fit"
+      role="tabpanel"
+      aria-labelledby="tab-role-fit"
+      class="role-fit-panel"
+    >
       <div class="role-fit-top">
         <div class="role-fit-chips" role="group" aria-label="Target role focus">
           @for (item of roleProfiles; track item.id) {
@@ -103,7 +119,7 @@
       <h2 class="pathway-title">{{ role.title }}</h2>
       <p class="pathway-summary">{{ role.summary }}</p>
       <div class="pill-tags">
-        @for (tech of role.stack; track tech) {
+        @for (tech of role.stack; track $index) {
           <span class="pill-tag static-pill">{{ tech }}</span>
         }
       </div>
@@ -145,7 +161,7 @@
       <a [routerLink]="item.route" class="pathway-card">
         <div class="pathway-top">
           <span class="pathway-label mono">{{ item.label }}</span>
-          <span class="pathway-icon" [class]="item.iconColor">
+          <span [class]="'pathway-icon ' + item.iconColor">
             <app-icon [name]="item.iconKey" [size]="18" />
           </span>
         </div>

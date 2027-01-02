@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 
@@ -8,7 +8,8 @@ import { CERTIFICATIONS } from '@core/data/certifications.data';
 import { ERAS } from '@core/data/eras.data';
 import { SITE_META } from '@core/data/site-config.data';
 import { ClipboardService } from '@core/services/clipboard.service';
-import { IconComponent } from '@shared/components/era-card/icon.component';
+import { createTimedFlag } from '@core/utils/timed-flag';
+import { IconComponent } from '@shared/components/icon/icon.component';
 
 const COPY_FEEDBACK_MS = 2500;
 
@@ -22,22 +23,13 @@ const COPY_FEEDBACK_MS = 2500;
 export class ResumeComponent {
   private readonly document = inject(DOCUMENT);
   private readonly clipboard = inject(ClipboardService);
-  private readonly destroyRef = inject(DestroyRef);
-  private copyTimerId: ReturnType<typeof setTimeout> | null = null;
+  private readonly copiedFlag = createTimedFlag(COPY_FEEDBACK_MS);
 
   protected readonly meta = SITE_META;
   protected readonly eras = ERAS;
   protected readonly capabilities = CAPABILITIES;
   protected readonly certifications = CERTIFICATIONS;
-  protected readonly copied = signal(false);
-
-  constructor() {
-    this.destroyRef.onDestroy(() => {
-      if (this.copyTimerId !== null) {
-        clearTimeout(this.copyTimerId);
-      }
-    });
-  }
+  protected readonly copied = this.copiedFlag.active;
 
   printResume(): void {
     this.document.defaultView?.print();
@@ -57,14 +49,7 @@ export class ResumeComponent {
       'Could not copy automatically — use Print / Save PDF.'
     );
     if (ok) {
-      this.copied.set(true);
-      if (this.copyTimerId !== null) {
-        clearTimeout(this.copyTimerId);
-      }
-      this.copyTimerId = setTimeout(() => {
-        this.copied.set(false);
-        this.copyTimerId = null;
-      }, COPY_FEEDBACK_MS);
+      this.copiedFlag.trigger();
     }
   }
 }

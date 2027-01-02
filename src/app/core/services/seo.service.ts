@@ -5,13 +5,14 @@ import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 
 import { TECHNICAL_NOTES } from '@core/data/notes.data';
+import { SITE_META } from '@core/data/site-config.data';
 
 interface RouteSeo {
   readonly title: string;
   readonly description: string;
 }
 
-const BASE_CANONICAL = 'https://gohkn.github.io/mrkn-portfolio';
+const BASE_CANONICAL = SITE_META.canonicalOrigin;
 
 const ROUTE_SEO: Record<string, RouteSeo> = {
   '/': {
