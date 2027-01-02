@@ -1,8 +1,9 @@
-import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
 import { provideZonelessChangeDetection } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { provideRouter } from '@angular/router';
 
+import { ClipboardService } from '@core/services/clipboard.service';
 import { HomeComponent } from './home.component';
 
 describe('HomeComponent', () => {
@@ -32,7 +33,10 @@ describe('HomeComponent', () => {
     expect(cards.length).toBe(3);
   });
 
-  it('should render About Me highlights by default, switch to How I Work, and show Latest Note', () => {
+  it('should render About Me highlights by default, switch to How I Work and Role Fit, and copy brief', async () => {
+    const clipboard = TestBed.inject(ClipboardService);
+    const copySpy = spyOn(clipboard, 'copy').and.resolveTo(true);
+
     const fixture = TestBed.createComponent(HomeComponent);
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
@@ -43,5 +47,19 @@ describe('HomeComponent', () => {
     fixture.componentInstance.setMode('principles');
     fixture.detectChanges();
     expect(el.querySelectorAll('.principles-grid .about-card').length).toBe(4);
+
+    fixture.componentInstance.setMode('role-fit');
+    fixture.detectChanges();
+    expect(el.querySelector('.role-fit-panel')).toBeTruthy();
+    expect(el.textContent).toContain('Trading-Floor');
+
+    fixture.componentInstance.selectRoleFit('platform');
+    fixture.detectChanges();
+    expect(el.textContent).toContain('Kubernetes Migration');
+
+    await fixture.componentInstance.copyRoleBrief();
+    fixture.detectChanges();
+    expect(copySpy).toHaveBeenCalled();
+    expect(el.textContent).toContain('Brief Copied');
   });
 });

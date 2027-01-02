@@ -12,7 +12,7 @@ sources:
   - SETUP.md
 companions:
   - DESIGN.md
-status: in-progress
+status: done
 refined: true
 risk: low
 ---

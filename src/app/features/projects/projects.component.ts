@@ -7,11 +7,12 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { PROJECTS } from '@core/data/projects.data';
 import { ProjectCategory, ProjectItem } from '@core/models/era.model';
+import { ClipboardService } from '@core/services/clipboard.service';
 import { IconComponent } from '@shared/components/era-card/icon.component';
 
 interface CategoryOption {
@@ -50,7 +51,7 @@ const SAMPLE_EQUITIES: readonly SampleEquity[] = [
 export class ProjectsComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly document = inject(DOCUMENT);
-  private readonly snackBar = inject(MatSnackBar);
+  private readonly clipboard = inject(ClipboardService);
 
   protected readonly categories = CATEGORY_OPTIONS;
   protected readonly selectedCategory = signal<ProjectCategory>('all');
@@ -63,13 +64,20 @@ export class ProjectsComponent {
   protected readonly roeWeight = signal(30);
 
   constructor() {
-    const queryProject = this.route.snapshot.queryParamMap.get('project');
+    this.route.queryParamMap?.pipe(takeUntilDestroyed()).subscribe((params) => {
+      const targetId = params.get('project');
+      if (targetId && PROJECTS.some((p) => p.id === targetId)) {
+        this.selectedCategory.set('all');
+        this.selectedTag.set(null);
+        this.selectedFlowNode.set(null);
+        this.expandedId.set(targetId);
+        this.scrollToProject(targetId);
+      }
+    });
+
+    const queryProject = this.route.snapshot?.queryParamMap?.get('project');
     if (queryProject && PROJECTS.some((p) => p.id === queryProject)) {
-      afterNextRender(() => {
-        this.document
-          .getElementById(`project-${queryProject}`)
-          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
+      afterNextRender(() => this.scrollToProject(queryProject));
     }
   }
 
@@ -142,8 +150,7 @@ export class ProjectsComponent {
     const win = this.document.defaultView;
     const base = win ? `${win.location.origin}${win.location.pathname}` : '/projects';
     const url = `${base}?project=${encodeURIComponent(projectId)}`;
-    await win?.navigator.clipboard?.writeText(url);
-    this.snackBar.open('Copied case study link to clipboard.', 'OK', { duration: 2500 });
+    await this.clipboard.copy(url, 'Copied case study link to clipboard.', url, 2500);
   }
 
   countFor(category: ProjectCategory): number {
@@ -153,8 +160,16 @@ export class ProjectsComponent {
     return PROJECTS.filter((project) => project.category === category).length;
   }
 
+  private scrollToProject(projectId: string): void {
+    setTimeout(() => {
+      this.document
+        .getElementById(`project-${projectId}`)
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 0);
+  }
+
   private resolveInitialExpandedId(): string | null {
-    const queryProject = this.route.snapshot.queryParamMap.get('project');
+    const queryProject = this.route.snapshot?.queryParamMap?.get('project');
     if (queryProject && PROJECTS.some((p) => p.id === queryProject)) {
       return queryProject;
     }

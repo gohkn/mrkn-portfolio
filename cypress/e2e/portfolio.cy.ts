@@ -1,7 +1,7 @@
 import { checkNoOverflow } from '../support/e2e';
 
 describe('mrkn-portfolio E2E', () => {
-  it('renders Home Digivice card, mode switcher, Latest Note, and persists theme', () => {
+  it('renders Home Digivice card, 3-mode switcher incl. Role Fit, Latest Note, and persists theme', () => {
     cy.visit('/');
     cy.get('.lcd-bar').should('contain.text', 'KN-LINK // READY');
     cy.get('img.pixel-sprite').should('have.attr', 'src', 'kn-character.png');
@@ -15,6 +15,11 @@ describe('mrkn-portfolio E2E', () => {
     cy.get('.about-grid .about-card').should('have.length', 3);
     cy.contains('button', '02 · HOW I WORK').click();
     cy.get('.principles-grid .about-card').should('have.length', 4);
+
+    cy.contains('button', '03 · ROLE FIT').click();
+    cy.get('.role-fit-panel').should('be.visible');
+    cy.contains('button', 'Platform & Cloud Ops').click();
+    cy.get('.role-fit-panel').should('contain.text', 'Kubernetes Migration');
 
     cy.get('.theme-btn').click();
     cy.get('html').should('have.attr', 'data-theme', 'dark');
@@ -32,15 +37,15 @@ describe('mrkn-portfolio E2E', () => {
     cy.contains('KEY TAKEAWAYS').should('be.visible');
   });
 
-  it('supports Command Palette keyboard navigation to Projects, filtering, and Scoring Sandbox', () => {
+  it('supports Command Palette Case Study jump, Projects filtering, and Scoring Sandbox', () => {
     cy.visit('/');
     cy.get('.cmd-btn').click();
     cy.get('.palette-dialog').should('be.visible');
-    cy.get('.palette-input').type('Selected Work');
+    cy.get('.palette-input').type('Trading-Floor Applications');
     cy.get('.palette-item').should('have.length', 1);
     cy.get('.palette-input').type('{enter}');
 
-    cy.url().should('include', '/projects');
+    cy.url().should('include', '/projects?project=trading-floor-platform');
     cy.contains('KEY TRADE-OFF').should('be.visible');
 
     cy.contains('button.pill-tag', 'Pandas').click();
@@ -62,7 +67,7 @@ describe('mrkn-portfolio E2E', () => {
     cy.get('.project-card').should('have.length', 5);
   });
 
-  it('verifies Contact channels, downloadable assets, and zero overflow across desktop & mobile', () => {
+  it('verifies Contact channels, downloadable assets, Mini-CLI, and zero overflow across desktop & mobile', () => {
     cy.request('/khai-ning-resume.pdf').its('status').should('eq', 200);
     cy.request('/khai-ning.vcf').its('status').should('eq', 200);
     cy.request('/manifest.webmanifest').its('status').should('eq', 200);
@@ -74,6 +79,7 @@ describe('mrkn-portfolio E2E', () => {
     ] as const) {
       cy.viewport(width, height);
       cy.visit('/');
+      cy.get('h1').should('be.visible');
       checkNoOverflow();
       if (width === 390) {
         cy.screenshot('04-mobile-home', { capture: 'viewport', overwrite: true });
@@ -81,6 +87,7 @@ describe('mrkn-portfolio E2E', () => {
       for (const route of routes.slice(1)) {
         cy.get(`a[href="${route}"]`).first().click({ force: true });
         cy.url().should('include', route);
+        cy.get('h1').should('be.visible');
         checkNoOverflow();
       }
     }
@@ -88,8 +95,8 @@ describe('mrkn-portfolio E2E', () => {
     cy.visit('/');
     cy.get('img.pixel-sprite').should('have.attr', 'alt').and('not.be.empty');
     cy.get('.cmd-btn').click();
-    cy.get('.palette-input').type('> whoami{enter}');
-    cy.get('.cli-console').should('contain.text', 'Khai Ning (Mr KN)');
+    cy.get('.palette-input').type('> projects{enter}');
+    cy.get('.cli-console').should('contain.text', 'Trading-Floor');
     cy.get('.esc-btn').last().click();
 
     cy.get('a[href="/projects"]').first().click({ force: true });

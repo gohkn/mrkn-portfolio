@@ -74,11 +74,20 @@ describe('ContactComponent', () => {
     expect(href).toContain(encodeURIComponent('Reply-to: lead@example.com'));
   });
 
-  it('should render vCard download link and copy hiring pitch', async () => {
+  it('should render vCard download link and copy email and hiring pitch', async () => {
+    const { ClipboardService } = await import('@core/services/clipboard.service');
+    const clipboard = TestBed.inject(ClipboardService);
+    const copySpy = spyOn(clipboard, 'copy').and.resolveTo(true);
+
     const fixture = TestBed.createComponent(ContactComponent);
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('a[href="khai-ning.vcf"]')).toBeTruthy();
-    await expectAsync(fixture.componentInstance.copyPitch()).toBeResolved();
+
+    await fixture.componentInstance.copyEmail();
+    await fixture.componentInstance.copyPitch();
+    fixture.detectChanges();
+    expect(copySpy).toHaveBeenCalledTimes(2);
+    expect(el.textContent).toContain('Pitch Copied');
   });
 });

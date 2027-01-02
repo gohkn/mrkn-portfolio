@@ -3,8 +3,8 @@ import { computed, inject, Injectable, signal } from '@angular/core';
 import { ThemeMode } from '../models/era.model';
 
 const STORAGE_KEY = 'mrkn-theme';
-const LIGHT_THEME_COLOR = '#4cc9e0';
-const DARK_THEME_COLOR = '#121417';
+const LIGHT_THEME_COLOR = '#0e7490';
+const DARK_THEME_COLOR = '#0b0f17';
 
 /**
  * Signal-based Light/Dark theme controller.

@@ -1,7 +1,7 @@
 [core]
 project_name = "mrkn-portfolio"
 output_folder = "{project-root}/_bmad-output"
-active_initiative = "epic-portfolio-ux-upgrade"
+active_initiative = "epic-portfolio-v2"
 
 [modules.core-tools]
 design_system = "DESIGN.md"

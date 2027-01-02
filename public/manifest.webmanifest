@@ -4,7 +4,7 @@
   "description": "Personal engineering portfolio for Khai Ning (Mr KN): Angular, .NET Core, SQL Server, Kubernetes, and Control-M.",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#f4f8f9",
+  "background_color": "#f8fafc",
   "theme_color": "#0e7490",
   "icons": [
     {

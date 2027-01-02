@@ -14,17 +14,18 @@
 
   <div class="notes-list">
     @for (note of filteredNotes(); track note.id) {
-      <article class="note-card">
+      <article class="note-card" [id]="'note-' + note.id">
         <div class="note-meta mono">{{ note.topic }} · {{ note.readTime }}</div>
         <h2 class="note-title">{{ note.title }}</h2>
         <p class="note-summary">{{ note.summary }}</p>
 
-        <div class="pill-tags">
+        <div class="pill-tags" role="group" aria-label="Filter notes by topic tag">
           @for (tag of note.tags; track tag) {
             <button
               type="button"
               class="pill-tag"
               [class.active]="selectedTag() === tag"
+              [attr.aria-pressed]="selectedTag() === tag"
               (click)="selectTag(tag)"
             >
               {{ tag }}
@@ -41,7 +42,12 @@
           >
             {{ expandedId() === note.id ? 'Hide takeaways −' : 'Read key takeaways +' }}
           </button>
-          <a [routerLink]="['/notes', note.id]" class="text-link">Permalink →</a>
+          <div class="note-action-links">
+            <button type="button" class="note-toggle" (click)="copyNoteLink(note.id)">
+              Copy link
+            </button>
+            <a [routerLink]="['/notes', note.id]" class="text-link">Permalink →</a>
+          </div>
         </div>
 
         @if (expandedId() === note.id) {
@@ -55,6 +61,11 @@
           </div>
         }
       </article>
+    } @empty {
+      <div class="empty-state">
+        <p class="empty-text">No technical notes match the selected tag filter.</p>
+        <button type="button" class="note-toggle" (click)="clearTag()">Reset filter</button>
+      </div>
     }
   </div>
 

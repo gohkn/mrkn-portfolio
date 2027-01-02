@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 
 import { CAPABILITIES } from '@core/data/capabilities.data';
 import { CERTIFICATIONS } from '@core/data/certifications.data';
+import { SITE_POSTURE } from '@core/data/site-config.data';
 import { EraCardComponent } from '@shared/components/era-card/era-card.component';
 import { IconComponent } from '@shared/components/era-card/icon.component';
 
@@ -16,6 +17,7 @@ import { IconComponent } from '@shared/components/era-card/icon.component';
 export class CapabilitiesComponent {
   protected readonly capabilities = CAPABILITIES;
   protected readonly certifications = CERTIFICATIONS;
+  protected readonly postureItems = SITE_POSTURE;
   protected readonly selectedDomain = signal<string>('all');
 
   protected readonly filteredCapabilities = computed(() => {

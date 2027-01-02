@@ -1,6 +1,7 @@
-import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
 import { provideZonelessChangeDetection } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { provideRouter } from '@angular/router';
 
 import { AppComponent } from './app.component';
 import { routes } from './app.routes';
@@ -9,7 +10,11 @@ describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AppComponent],
-      providers: [provideZonelessChangeDetection(), provideRouter(routes)],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter(routes),
+        provideAnimationsAsync(),
+      ],
     }).compileComponents();
   });
 
@@ -45,5 +50,21 @@ describe('AppComponent', () => {
     const event = new MouseEvent('click');
     fixture.componentInstance.focusMain(event);
     expect(focusSpy).toHaveBeenCalled();
+  });
+
+  it('should toggle command palette on Ctrl+K and close on Escape', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+
+    expect(el.querySelector('.palette-dialog')).toBeNull();
+
+    fixture.componentInstance.onKeydown(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }));
+    fixture.detectChanges();
+    expect(el.querySelector('.palette-dialog')).toBeTruthy();
+
+    fixture.componentInstance.onKeydown(new KeyboardEvent('keydown', { key: 'Escape' }));
+    fixture.detectChanges();
+    expect(el.querySelector('.palette-dialog')).toBeNull();
   });
 });

@@ -12,22 +12,27 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { MatSnackBar } from '@angular/material/snack-bar';
 
 import { CERTIFICATIONS } from '@core/data/certifications.data';
 import { TECHNICAL_NOTES } from '@core/data/notes.data';
+import { PROJECTS } from '@core/data/projects.data';
 import { SITE_META } from '@core/data/site-config.data';
+import { ClipboardService } from '@core/services/clipboard.service';
 import { ThemeService } from '@core/services/theme.service';
 
 export interface PaletteItem {
   readonly id: string;
-  readonly group: 'NAVIGATION' | 'TECHNICAL NOTES' | 'QUICK ACTIONS';
+  readonly group: 'NAVIGATION' | 'CASE STUDIES' | 'TECHNICAL NOTES' | 'QUICK ACTIONS';
   readonly label: string;
   readonly hint: string;
+  readonly keywords?: string;
   readonly route?: string;
   readonly href?: string;
   readonly action?: 'toggle-theme' | 'copy-email';
 }
+
+const CLI_HELP_TEXT =
+  'Available commands: whoami, stack, projects, notes, certs, email, theme, cv, contact, help, clear';
 
 const PALETTE_ITEMS: readonly PaletteItem[] = [
   { id: 'nav-home', group: 'NAVIGATION', label: 'Overview', hint: '/', route: '/' },
@@ -67,11 +72,20 @@ const PALETTE_ITEMS: readonly PaletteItem[] = [
     route: '/resume',
   },
   { id: 'nav-contact', group: 'NAVIGATION', label: 'Contact', hint: '/contact', route: '/contact' },
+  ...PROJECTS.map((project) => ({
+    id: `project-${project.id}`,
+    group: 'CASE STUDIES' as const,
+    label: project.title,
+    hint: project.categoryLabel,
+    keywords: `${project.period} ${project.tags.join(' ')}`,
+    route: `/projects?project=${project.id}`,
+  })),
   ...TECHNICAL_NOTES.map((note) => ({
     id: `note-${note.id}`,
     group: 'TECHNICAL NOTES' as const,
     label: note.title,
     hint: note.topic,
+    keywords: note.tags.join(' '),
     route: `/notes/${note.id}`,
   })),
   {
@@ -113,9 +127,10 @@ const PALETTE_ITEMS: readonly PaletteItem[] = [
 export class CommandPaletteComponent {
   private readonly router = inject(Router);
   private readonly theme = inject(ThemeService);
+  private readonly clipboard = inject(ClipboardService);
   private readonly document = inject(DOCUMENT);
-  private readonly snackBar = inject(MatSnackBar);
   private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
+  private previousFocus: HTMLElement | null = null;
 
   readonly isOpen = input.required<boolean>();
   readonly closed = output<void>();
@@ -134,13 +149,18 @@ export class CommandPaletteComponent {
       (item) =>
         item.label.toLowerCase().includes(q) ||
         item.hint.toLowerCase().includes(q) ||
-        item.group.toLowerCase().includes(q)
+        item.group.toLowerCase().includes(q) ||
+        (item.keywords?.toLowerCase().includes(q) ?? false)
     );
   });
 
   constructor() {
     effect(() => {
       if (this.isOpen()) {
+        const active = this.document.activeElement;
+        if (active instanceof HTMLElement) {
+          this.previousFocus = active;
+        }
         this.selectedIndex.set(0);
         setTimeout(() => this.searchInput()?.nativeElement.focus(), 0);
       }
@@ -154,8 +174,8 @@ export class CommandPaletteComponent {
     } else {
       this.query.set('> ');
       this.cliOutput.set([
-        'KN-CLI v1.0 // Type a command and press Enter:',
-        'whoami · stack · certs · cv · contact · help · clear',
+        'KN-CLI v1.1 // Type a command and press Enter:',
+        'whoami · stack · projects · notes · certs · email · theme · cv · contact · help · clear',
       ]);
     }
     setTimeout(() => this.searchInput()?.nativeElement.focus(), 0);
@@ -183,9 +203,11 @@ export class CommandPaletteComponent {
     if (event.key === 'ArrowDown') {
       event.preventDefault();
       this.selectedIndex.update((i) => (i + 1) % items.length);
+      this.scrollSelectedIntoView();
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
       this.selectedIndex.update((i) => (i - 1 + items.length) % items.length);
+      this.scrollSelectedIntoView();
     } else if (event.key === 'Enter') {
       event.preventDefault();
       const target = items[this.selectedIndex()];
@@ -200,6 +222,10 @@ export class CommandPaletteComponent {
     this.selectedIndex.set(0);
     this.cliOutput.set(null);
     this.closed.emit();
+    if (this.previousFocus?.isConnected) {
+      this.previousFocus.focus();
+    }
+    this.previousFocus = null;
   }
 
   async runItem(item: PaletteItem): Promise<void> {
@@ -210,12 +236,20 @@ export class CommandPaletteComponent {
     } else if (item.action === 'toggle-theme') {
       this.theme.toggle();
     } else if (item.action === 'copy-email') {
-      await this.document.defaultView?.navigator.clipboard?.writeText(SITE_META.emailAddress);
-      this.snackBar.open(`Copied ${SITE_META.emailAddress} to clipboard.`, 'OK', {
-        duration: 2500,
-      });
+      await this.clipboard.copy(
+        SITE_META.emailAddress,
+        `Copied ${SITE_META.emailAddress} to clipboard.`,
+        `Email: ${SITE_META.emailAddress}`,
+        2500
+      );
     }
     this.close();
+  }
+
+  private scrollSelectedIntoView(): void {
+    setTimeout(() => {
+      this.document.querySelector('.palette-item.selected')?.scrollIntoView({ block: 'nearest' });
+    }, 0);
   }
 
   private async executeCliCommand(cmd: string): Promise<void> {
@@ -232,8 +266,32 @@ export class CommandPaletteComponent {
           'OPS: SQL Server · Kubernetes · Docker · Control-M · Azure DevOps · GitLab CI',
         ]);
         break;
+      case 'projects':
+        this.cliOutput.set(PROJECTS.map((p) => `• ${p.title} (${p.period})`));
+        break;
+      case 'notes':
+        this.cliOutput.set(TECHNICAL_NOTES.map((n) => `• ${n.title} [${n.readTime}]`));
+        break;
       case 'certs':
         this.cliOutput.set(CERTIFICATIONS.map((c) => `• ${c.name} (${c.date})`));
+        break;
+      case 'email': {
+        const ok = await this.clipboard.copy(
+          SITE_META.emailAddress,
+          `Copied ${SITE_META.emailAddress} to clipboard.`,
+          `Email: ${SITE_META.emailAddress}`,
+          2500
+        );
+        this.cliOutput.set([
+          ok
+            ? `Copied ${SITE_META.emailAddress} to clipboard.`
+            : `Email: ${SITE_META.emailAddress}`,
+        ]);
+        break;
+      }
+      case 'theme':
+        this.theme.toggle();
+        this.cliOutput.set([`Theme switched to ${this.theme.theme().toUpperCase()} mode.`]);
         break;
       case 'cv':
         await this.router.navigateByUrl('/resume');
@@ -249,12 +307,10 @@ export class CommandPaletteComponent {
         break;
       case 'help':
       case '':
-        this.cliOutput.set(['Available commands: whoami, stack, certs, cv, contact, help, clear']);
+        this.cliOutput.set([CLI_HELP_TEXT]);
         break;
       default:
-        this.cliOutput.set([
-          `Unknown command "${cmd}". Try: whoami, stack, certs, cv, contact, help`,
-        ]);
+        this.cliOutput.set([`Unknown command "${cmd}". ${CLI_HELP_TEXT}`]);
     }
   }
 }

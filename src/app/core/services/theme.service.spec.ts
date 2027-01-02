@@ -7,6 +7,7 @@ import { ThemeService } from './theme.service';
 describe('ThemeService', () => {
   let service: ThemeService;
   let doc: Document;
+  let themeMeta: HTMLMetaElement;
 
   beforeEach(() => {
     localStorage.removeItem('mrkn-theme');
@@ -16,12 +17,16 @@ describe('ThemeService', () => {
     service = TestBed.inject(ThemeService);
     doc = TestBed.inject(DOCUMENT);
     delete doc.documentElement.dataset['theme'];
+    themeMeta = doc.createElement('meta');
+    themeMeta.setAttribute('name', 'theme-color');
+    doc.head.appendChild(themeMeta);
   });
 
   afterEach(() => {
     localStorage.removeItem('mrkn-theme');
     delete doc.documentElement.dataset['theme'];
     doc.documentElement.style.colorScheme = '';
+    themeMeta.remove();
   });
 
   it('should default to light when no preference is stored', () => {
@@ -30,6 +35,7 @@ describe('ThemeService', () => {
     expect(service.theme()).toBe('light');
     expect(service.isDark()).toBe(false);
     expect(doc.documentElement.dataset['theme']).toBe('light');
+    expect(themeMeta.getAttribute('content')).toBe('#0e7490');
   });
 
   it('should honor stored dark theme preference', () => {
@@ -38,6 +44,7 @@ describe('ThemeService', () => {
     expect(service.theme()).toBe('dark');
     expect(service.isDark()).toBe(true);
     expect(doc.documentElement.dataset['theme']).toBe('dark');
+    expect(themeMeta.getAttribute('content')).toBe('#0b0f17');
   });
 
   it('should toggle between light and dark and persist selection', () => {
@@ -45,9 +52,11 @@ describe('ThemeService', () => {
     service.toggle();
     expect(service.theme()).toBe('dark');
     expect(localStorage.getItem('mrkn-theme')).toBe('dark');
+    expect(themeMeta.getAttribute('content')).toBe('#0b0f17');
 
     service.toggle();
     expect(service.theme()).toBe('light');
     expect(localStorage.getItem('mrkn-theme')).toBe('light');
+    expect(themeMeta.getAttribute('content')).toBe('#0e7490');
   });
 });

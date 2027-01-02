@@ -296,14 +296,16 @@ textarea:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
   .page-enter {
     animation: none;
-  }
-  body {
-    transition: none;
   }
 }
 
@@ -323,7 +325,8 @@ textarea:focus-visible {
 }
 
 @each $c in 'cyan', 'green', 'orange', 'purple', 'pink' {
-  .project-icon-box.#{$c} {
+  .project-icon-box.#{$c},
+  .pathway-icon.#{$c} {
     background: var(--pastel-#{$c});
     border-color: var(--pastel-#{$c}-border);
     color: var(--pastel-#{$c}-ink);
@@ -353,6 +356,147 @@ textarea:focus-visible {
   background: currentColor;
   margin-right: 7px;
   vertical-align: middle;
+}
+
+.tag-filter-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--pastel-cyan-border);
+  border-bottom-width: 2px;
+  background: var(--pastel-cyan);
+  color: var(--pastel-cyan-ink);
+  font-size: 12px;
+}
+
+.clear-tag-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.pill-tag {
+  appearance: none;
+  padding: 5px 12px;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  background: var(--card-muted);
+  cursor: pointer;
+
+  &:hover,
+  &.active {
+    border-color: var(--accent-deep);
+    color: var(--accent-deep);
+  }
+
+  &.static-pill {
+    cursor: default;
+
+    &:hover,
+    &:active {
+      transform: none;
+      border-color: var(--card-border);
+      color: var(--ink-soft);
+    }
+  }
+}
+
+.details-toggle {
+  appearance: none;
+  background: var(--card-muted);
+  color: var(--ink);
+  border: 1px solid var(--tag-border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--accent-deep);
+  }
+}
+
+.details-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--ink-mute);
+  margin-bottom: 8px;
+}
+
+.cta-note {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.cta-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.text-link {
+  color: var(--accent-deep);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.note-action-links {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.role-fit-panel {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-bottom-width: 3px;
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin: 14px 0 42px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.role-fit-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.role-fit-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .tradeoff-box,
@@ -428,17 +572,6 @@ textarea:focus-visible {
   font-size: 14px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
 .posture-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -488,6 +621,16 @@ textarea:focus-visible {
   letter-spacing: 0.12em;
   color: var(--accent-deep);
   text-align: center;
+}
+
+@keyframes sprite-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-5px) scale(1.04);
+  }
 }
 
 button.flow-node {

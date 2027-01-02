@@ -1,4 +1,3 @@
-import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -8,6 +7,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 import { CONTACT_LINKS, SITE_META } from '@core/data/site-config.data';
+import { ClipboardService } from '@core/services/clipboard.service';
 import { IconComponent } from '@shared/components/era-card/icon.component';
 
 type InquiryTopic = 'Role Inquiry' | 'Architecture Review' | 'Platform / Cloud' | 'General Inquiry';
@@ -44,9 +44,10 @@ const MAX_MESSAGE_LENGTH = 2000;
 export class ContactComponent {
   private readonly fb = inject(FormBuilder);
   private readonly snackBar = inject(MatSnackBar);
-  private readonly document = inject(DOCUMENT);
+  private readonly clipboard = inject(ClipboardService);
   private readonly destroyRef = inject(DestroyRef);
-  private copyTimerId: ReturnType<typeof setTimeout> | null = null;
+  private copyEmailTimerId: ReturnType<typeof setTimeout> | null = null;
+  private copyPitchTimerId: ReturnType<typeof setTimeout> | null = null;
 
   protected readonly topics = TOPICS;
   protected readonly contactLinks = CONTACT_LINKS;
@@ -57,8 +58,11 @@ export class ContactComponent {
 
   constructor() {
     this.destroyRef.onDestroy(() => {
-      if (this.copyTimerId !== null) {
-        clearTimeout(this.copyTimerId);
+      if (this.copyEmailTimerId !== null) {
+        clearTimeout(this.copyEmailTimerId);
+      }
+      if (this.copyPitchTimerId !== null) {
+        clearTimeout(this.copyPitchTimerId);
       }
     });
   }
@@ -106,31 +110,21 @@ export class ContactComponent {
   }
 
   async copyEmail(): Promise<void> {
-    const clipboard = this.document.defaultView?.navigator.clipboard;
-    if (!clipboard) {
-      this.snackBar.open(`Email: ${this.meta.emailAddress}`, 'OK', {
-        duration: SNACKBAR_DURATION_MS,
-      });
-      return;
-    }
-
-    try {
-      await clipboard.writeText(this.meta.emailAddress);
+    const ok = await this.clipboard.copy(
+      this.meta.emailAddress,
+      `Copied ${this.meta.emailAddress} to clipboard.`,
+      `Email: ${this.meta.emailAddress}`,
+      SNACKBAR_DURATION_MS
+    );
+    if (ok) {
       this.copiedEmail.set(true);
-      this.snackBar.open(`Copied ${this.meta.emailAddress} to clipboard.`, 'OK', {
-        duration: SNACKBAR_DURATION_MS,
-      });
-      if (this.copyTimerId !== null) {
-        clearTimeout(this.copyTimerId);
+      if (this.copyEmailTimerId !== null) {
+        clearTimeout(this.copyEmailTimerId);
       }
-      this.copyTimerId = setTimeout(() => {
+      this.copyEmailTimerId = setTimeout(() => {
         this.copiedEmail.set(false);
-        this.copyTimerId = null;
+        this.copyEmailTimerId = null;
       }, COPY_FEEDBACK_MS);
-    } catch {
-      this.snackBar.open(`Email: ${this.meta.emailAddress}`, 'OK', {
-        duration: SNACKBAR_DURATION_MS,
-      });
     }
   }
 
@@ -142,25 +136,21 @@ export class ContactComponent {
       `Email: ${this.meta.emailAddress} | LinkedIn: ${this.meta.linkedinUrl} | GitHub: ${this.meta.githubUrl}`,
     ].join('\n');
 
-    const clipboard = this.document.defaultView?.navigator.clipboard;
-    if (!clipboard) {
-      this.snackBar.open('Clipboard unavailable in this browser.', 'OK', {
-        duration: SNACKBAR_DURATION_MS,
-      });
-      return;
-    }
-
-    try {
-      await clipboard.writeText(pitch);
+    const ok = await this.clipboard.copy(
+      pitch,
+      'Hiring-manager summary copied to clipboard.',
+      'Clipboard unavailable in this browser.',
+      SNACKBAR_DURATION_MS
+    );
+    if (ok) {
       this.copiedPitch.set(true);
-      this.snackBar.open('Hiring-manager summary copied to clipboard.', 'OK', {
-        duration: SNACKBAR_DURATION_MS,
-      });
-      setTimeout(() => this.copiedPitch.set(false), COPY_FEEDBACK_MS);
-    } catch {
-      this.snackBar.open('Could not copy automatically.', 'OK', {
-        duration: SNACKBAR_DURATION_MS,
-      });
+      if (this.copyPitchTimerId !== null) {
+        clearTimeout(this.copyPitchTimerId);
+      }
+      this.copyPitchTimerId = setTimeout(() => {
+        this.copiedPitch.set(false);
+        this.copyPitchTimerId = null;
+      }, COPY_FEEDBACK_MS);
     }
   }
 

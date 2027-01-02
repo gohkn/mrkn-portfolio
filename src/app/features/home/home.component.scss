@@ -148,22 +148,6 @@ h1 {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-
-  &.cyan {
-    background: var(--pastel-cyan);
-    border-color: var(--pastel-cyan-border);
-    color: var(--pastel-cyan-ink);
-  }
-  &.green {
-    background: var(--pastel-green);
-    border-color: var(--pastel-green-border);
-    color: var(--pastel-green-ink);
-  }
-  &.orange {
-    background: var(--pastel-orange);
-    border-color: var(--pastel-orange-border);
-    color: var(--pastel-orange-ink);
-  }
 }
 
 .pathway-title {

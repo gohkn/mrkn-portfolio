@@ -126,3 +126,22 @@ export interface TechnicalNote {
   readonly takeaways: readonly string[];
   readonly tags: readonly string[];
 }
+
+export type RoleFitId = 'fintech' | 'frontend' | 'platform';
+
+export interface RoleFitProfile {
+  readonly id: RoleFitId;
+  readonly label: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly stack: readonly string[];
+  readonly projectId: string;
+  readonly projectTitle: string;
+  readonly noteId: string;
+  readonly noteTitle: string;
+}
+
+export interface PostureItem {
+  readonly label: string;
+  readonly value: string;
+}

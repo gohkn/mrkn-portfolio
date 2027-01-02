@@ -2,9 +2,10 @@ import { TestBed } from '@angular/core/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
 
-import { CapabilitiesComponent } from './capabilities.component';
 import { CAPABILITIES } from '@core/data/capabilities.data';
 import { CERTIFICATIONS } from '@core/data/certifications.data';
+import { SITE_POSTURE } from '@core/data/site-config.data';
+import { CapabilitiesComponent } from './capabilities.component';
 
 describe('CapabilitiesComponent', () => {
   beforeEach(async () => {
@@ -37,10 +38,11 @@ describe('CapabilitiesComponent', () => {
     expect(cards.length).toBe(1);
   });
 
-  it('should render all certification cards', () => {
+  it('should render all certification cards and engineering posture items', () => {
     const fixture = TestBed.createComponent(CapabilitiesComponent);
     fixture.detectChanges();
-    const certs = (fixture.nativeElement as HTMLElement).querySelectorAll('.cert-card');
-    expect(certs.length).toBe(CERTIFICATIONS.length);
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelectorAll('.cert-card').length).toBe(CERTIFICATIONS.length);
+    expect(el.querySelectorAll('.posture-item').length).toBe(SITE_POSTURE.length);
   });
 });

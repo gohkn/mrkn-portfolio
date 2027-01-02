@@ -2,7 +2,8 @@ import { DOCUMENT } from '@angular/common';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Meta } from '@angular/platform-browser';
-import { provideRouter } from '@angular/router';
+import { NavigationEnd, Router, provideRouter } from '@angular/router';
+import { Subject } from 'rxjs';
 
 import { SeoService } from './seo.service';
 
@@ -38,11 +39,31 @@ describe('SeoService', () => {
     expect(meta.getTag('property="og:title"')?.content).toContain('Zoneless Angular');
   });
 
-  it('should initialize once and fall back to default metadata for unknown paths', () => {
-    service.init();
-    service.init();
-    service.applyForUrl('/unknown-route');
-    expect(meta.getTag('property="og:title"')?.content).toBe(
+  it('should initialize once and react to Router NavigationEnd events', () => {
+    const events$ = new Subject<NavigationEnd>();
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideZonelessChangeDetection(),
+        {
+          provide: Router,
+          useValue: { url: '/', events: events$.asObservable() },
+        },
+      ],
+    });
+
+    const localSeo = TestBed.inject(SeoService);
+    const localMeta = TestBed.inject(Meta);
+    localSeo.init();
+    localSeo.init();
+
+    events$.next(new NavigationEnd(1, '/capabilities', '/capabilities'));
+    expect(localMeta.getTag('property="og:title"')?.content).toBe(
+      'Capabilities — Khai Ning (Mr KN)'
+    );
+
+    localSeo.applyForUrl('/unknown-route');
+    expect(localMeta.getTag('property="og:title"')?.content).toBe(
       'Khai Ning (Mr KN) — Senior Full-Stack Engineer'
     );
   });

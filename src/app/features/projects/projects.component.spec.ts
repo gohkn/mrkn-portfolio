@@ -125,8 +125,15 @@ describe('ProjectsComponent', () => {
     expect(el.querySelectorAll('.project-details').length).toBe(0);
   });
 
-  it('should toggle architecture flow node detail and expand project from query param', async () => {
-    const targetId = PROJECTS[1]?.id ?? '';
+  it('should toggle architecture flow node detail and expand project from reactive query param', async () => {
+    const { ActivatedRoute, convertToParamMap } = await import('@angular/router');
+    const { BehaviorSubject } = await import('rxjs');
+    const { ClipboardService } = await import('@core/services/clipboard.service');
+
+    const firstId = PROJECTS[1]?.id ?? '';
+    const secondId = PROJECTS[2]?.id ?? '';
+    const queryParams$ = new BehaviorSubject(convertToParamMap({ project: firstId }));
+
     TestBed.resetTestingModule();
     await TestBed.configureTestingModule({
       imports: [ProjectsComponent],
@@ -134,11 +141,17 @@ describe('ProjectsComponent', () => {
         provideZonelessChangeDetection(),
         provideRouter([]),
         {
-          provide: (await import('@angular/router')).ActivatedRoute,
-          useValue: { snapshot: { queryParamMap: { get: () => targetId } } },
+          provide: ActivatedRoute,
+          useValue: {
+            snapshot: { queryParamMap: convertToParamMap({ project: firstId }) },
+            queryParamMap: queryParams$.asObservable(),
+          },
         },
       ],
     }).compileComponents();
+
+    const clipboard = TestBed.inject(ClipboardService);
+    const copySpy = spyOn(clipboard, 'copy').and.resolveTo(true);
 
     const fixture = TestBed.createComponent(ProjectsComponent);
     fixture.detectChanges();
@@ -152,5 +165,15 @@ describe('ProjectsComponent', () => {
     fixture.componentInstance.selectFlowNode('React.js SPA');
     fixture.detectChanges();
     expect(el.querySelector('.flow-detail')).toBeNull();
+
+    // Verify reactive switch clears prior filters and expands newly deep-linked project
+    fixture.componentInstance.selectCategory('banking');
+    queryParams$.next(convertToParamMap({ project: secondId }));
+    fixture.detectChanges();
+    expect(el.querySelectorAll('.project-card').length).toBe(PROJECTS.length);
+    expect(el.textContent).toContain('INTERACTIVE SCORING SANDBOX');
+
+    await fixture.componentInstance.copyProjectLink(secondId);
+    expect(copySpy).toHaveBeenCalled();
   });
 });

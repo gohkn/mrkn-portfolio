@@ -1,0 +1,43 @@
+# Breakdown for epic-portfolio-v2
+
+[[entry]]
+id = 1
+type = "story"
+title = "Shared Clipboard & SwUpdate services, Nginx SW cache fix, reactive params, SCSS/doc cleanup, and Node 24 Actions"
+description = "Introduce ClipboardService and SwUpdateService, prevent immutable caching of ngsw-worker.js/ngsw.json in Nginx, make Projects and Notes route params reactive, extract duplicate SCSS into src/styles.scss under the 4 KB budget, move SITE_POSTURE to data, align ThemeService/package.json/CONTRIBUTING.md, and upgrade Docker/SonarQube CI actions to Node 24."
+verify = "Run `npm run lint && npm run test:ci && npm run build:gh && npm run build:docker && npm run bmad:check`."
+covers = ["REQ-01", "REQ-02"]
+okrs = ["OKR-1", "OKR-2"]
+invariants = ["INV-1", "INV-2"]
+context = [
+  "src/app/core/services/clipboard.service.ts",
+  "src/app/core/services/sw-update.service.ts",
+  "nginx/default.conf",
+  "src/styles.scss",
+  ".github/workflows/ci.yml"
+]
+after = []
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Home Role-Fit brief switcher, Command Palette Case Study search, expanded Mini-CLI, and comprehensive tests"
+description = "Add 03 Role Fit interactive brief tab and Copy Tailored Brief to HomeComponent, index PROJECTS in CommandPaletteComponent with scrollIntoView and focus restoration, expand Mini-CLI (projects, notes, email, theme), add Notes Copy link and empty reset, and expand unit and Cypress E2E coverage."
+verify = "Run `npm run format:check && npm run lint && npm run test:ci && npm run build:docker && npm run e2e && npm run audit && npm run bmad:check`."
+covers = ["REQ-03"]
+okrs = ["OKR-1", "OKR-2"]
+invariants = ["INV-1", "INV-2"]
+context = [
+  "src/app/features/home/home.component.ts",
+  "src/app/shared/components/command-palette/command-palette.component.ts",
+  "src/app/core/data/site-config.data.ts",
+  "src/app/features/notes/notes.component.html",
+  "cypress/e2e/portfolio.cy.ts"
+]
+after = [1]
+hitl = false
+risk = "low"
+refine = true

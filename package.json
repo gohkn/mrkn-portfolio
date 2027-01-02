@@ -1,11 +1,11 @@
 {
   "name": "mr-kn-portfolio",
   "version": "1.0.0",
-  "description": "Mr KN — Full-Stack Engineer portfolio. Angular 21 + Material, deployed to GitHub Pages or Docker/Nginx.",
+  "description": "Mr KN — Full-Stack Engineer portfolio. Angular 22 + Material 3, deployed to GitHub Pages or Docker/Nginx.",
   "license": "MIT",
   "private": true,
   "engines": {
-    "node": ">=20.19.0",
+    "node": ">=22.0.0",
     "npm": ">=10.0.0"
   },
   "scripts": {

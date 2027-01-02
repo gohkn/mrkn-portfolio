@@ -2,6 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   afterNextRender,
   computed,
   inject,
@@ -78,6 +79,10 @@ const PROFILE_ROWS: readonly ProfileMatrixRow[] = [
 })
 export class ProfileCardComponent {
   private readonly document = inject(DOCUMENT);
+  private readonly destroyRef = inject(DestroyRef);
+  private preloadTimerId: ReturnType<typeof setTimeout> | null = null;
+  private hopTimerId: ReturnType<typeof setTimeout> | null = null;
+
   protected readonly meta = SITE_META;
   protected readonly rows = PROFILE_ROWS;
   protected readonly certs = CERTIFICATIONS;
@@ -88,16 +93,26 @@ export class ProfileCardComponent {
   );
 
   constructor() {
+    this.destroyRef.onDestroy(() => {
+      if (this.preloadTimerId !== null) {
+        clearTimeout(this.preloadTimerId);
+      }
+      if (this.hopTimerId !== null) {
+        clearTimeout(this.hopTimerId);
+      }
+    });
+
     afterNextRender(() => {
       const win = this.document.defaultView;
       if (!win || typeof win.Image === 'undefined') {
         return;
       }
-      setTimeout(() => {
+      this.preloadTimerId = setTimeout(() => {
         for (const mode of DIGIVICE_MODES.slice(1)) {
           const img = new win.Image();
           img.src = mode.image;
         }
+        this.preloadTimerId = null;
       }, 400);
     });
   }
@@ -105,6 +120,12 @@ export class ProfileCardComponent {
   protected cycleStatus(): void {
     this.statusIndex.update((i) => (i + 1) % DIGIVICE_MODES.length);
     this.spriteHopping.set(true);
-    setTimeout(() => this.spriteHopping.set(false), 360);
+    if (this.hopTimerId !== null) {
+      clearTimeout(this.hopTimerId);
+    }
+    this.hopTimerId = setTimeout(() => {
+      this.spriteHopping.set(false);
+      this.hopTimerId = null;
+    }, 360);
   }
 }

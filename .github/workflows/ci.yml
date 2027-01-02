@@ -79,10 +79,10 @@ jobs:
           persist-credentials: false
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Build image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           push: false
@@ -100,6 +100,7 @@ jobs:
             sleep 1
           done
           curl -fsSI http://127.0.0.1:18080/ | grep -qi "Content-Security-Policy"
+          curl -fsSI http://127.0.0.1:18080/ngsw-worker.js | grep -qi "no-cache"
           curl -fsSI http://127.0.0.1:18080/khai-ning-resume.pdf | grep -qi "200"
           code=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:18080/nonexistent.js)
           [ "$code" = "404" ]
@@ -246,7 +247,7 @@ jobs:
 
       - name: SonarQube Scan
         if: steps.sonar-config.outputs.enabled == 'true'
-        uses: SonarSource/sonarqube-scan-action@v4
+        uses: SonarSource/sonarqube-scan-action@v9
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}

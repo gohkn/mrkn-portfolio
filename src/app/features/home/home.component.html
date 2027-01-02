@@ -48,6 +48,16 @@
     >
       02 · HOW I WORK
     </button>
+    <button
+      type="button"
+      role="tab"
+      class="filter-chip"
+      [class.active]="activeMode() === 'role-fit'"
+      [attr.aria-selected]="activeMode() === 'role-fit'"
+      (click)="setMode('role-fit')"
+    >
+      03 · ROLE FIT
+    </button>
   </div>
 
   @if (activeMode() === 'about') {
@@ -60,7 +70,7 @@
         </article>
       }
     </div>
-  } @else {
+  } @else if (activeMode() === 'principles') {
     <div class="principles-grid">
       @for (item of principles; track item.label) {
         <article class="about-card">
@@ -70,6 +80,46 @@
         </article>
       }
     </div>
+  } @else if (activeRoleProfile(); as role) {
+    <article class="role-fit-panel">
+      <div class="role-fit-top">
+        <div class="role-fit-chips" role="group" aria-label="Target role focus">
+          @for (item of roleProfiles; track item.id) {
+            <button
+              type="button"
+              class="filter-chip"
+              [class.active]="selectedRoleFit() === item.id"
+              [attr.aria-pressed]="selectedRoleFit() === item.id"
+              (click)="selectRoleFit(item.id)"
+            >
+              {{ item.label }}
+            </button>
+          }
+        </div>
+        <button type="button" class="details-toggle mono" (click)="copyRoleBrief()">
+          {{ copiedBrief() ? 'Brief Copied ✓' : 'Copy Tailored Brief' }}
+        </button>
+      </div>
+      <h2 class="pathway-title">{{ role.title }}</h2>
+      <p class="pathway-summary">{{ role.summary }}</p>
+      <div class="pill-tags">
+        @for (tech of role.stack; track tech) {
+          <span class="pill-tag static-pill">{{ tech }}</span>
+        }
+      </div>
+      <div class="cta-links">
+        <a
+          [routerLink]="['/projects']"
+          [queryParams]="{ project: role.projectId }"
+          class="text-link"
+        >
+          Case Study: {{ role.projectTitle }} →
+        </a>
+        <a [routerLink]="['/notes', role.noteId]" class="text-link">
+          Note: {{ role.noteTitle }} →
+        </a>
+      </div>
+    </article>
   }
 
   <div class="section-label" aria-hidden="true">▸ AT A GLANCE</div>

@@ -17,6 +17,7 @@ import { provideServiceWorker } from '@angular/service-worker';
 
 import { routes } from './app.routes';
 import { SeoService } from '@core/services/seo.service';
+import { SwUpdateService } from '@core/services/sw-update.service';
 import { ThemeService } from '@core/services/theme.service';
 
 export const appConfig: ApplicationConfig = {
@@ -26,6 +27,7 @@ export const appConfig: ApplicationConfig = {
     provideAppInitializer(() => {
       inject(ThemeService).init();
       inject(SeoService).init();
+      inject(SwUpdateService).init();
     }),
     provideRouter(
       routes,

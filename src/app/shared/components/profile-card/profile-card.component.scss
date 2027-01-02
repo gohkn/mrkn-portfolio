@@ -106,22 +106,6 @@
   }
 }
 
-@keyframes sprite-hop {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  45% {
-    transform: translateY(-5px) scale(1.04);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pixel-sprite.hopping {
-    animation: none;
-  }
-}
-
 .profile-kicker {
   font-size: 11px;
   letter-spacing: 0.14em;

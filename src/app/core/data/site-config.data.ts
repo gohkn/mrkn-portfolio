@@ -1,4 +1,10 @@
-import { AboutHighlight, ContactLink, StatItem } from '../models/era.model';
+import {
+  AboutHighlight,
+  ContactLink,
+  PostureItem,
+  RoleFitProfile,
+  StatItem,
+} from '../models/era.model';
 
 /**
  * Single source of truth for content that appears across multiple components.
@@ -48,6 +54,52 @@ export const ENGINEERING_PRINCIPLES: readonly AboutHighlight[] = [
     title: 'Requirements to Production',
     description: 'Partner closely with stakeholders from system design through live deployment.',
   },
+] as const;
+
+export const ROLE_FIT_PROFILES: readonly RoleFitProfile[] = [
+  {
+    id: 'fintech',
+    label: 'Fintech & Banking',
+    title: 'Trading-Floor & Regulated Delivery',
+    summary:
+      'High-availability Angular applications backed by .NET Core APIs, SQL Server ledgers, audit-trailed controls, and idempotent Control-M overnight batch recovery.',
+    stack: ['Angular', '.NET Core', 'C#', 'SQL Server', 'Control-M', 'OAuth 2.0 / OIDC'],
+    projectId: 'trading-floor-platform',
+    projectTitle: 'Trading-Floor Applications & Batch Layer',
+    noteId: 'dotnet-controlm-batch-resilience',
+    noteTitle: 'Idempotent .NET Core Batch & Control-M Recovery Patterns',
+  },
+  {
+    id: 'frontend',
+    label: 'Senior Frontend',
+    title: 'Zoneless Angular 22 & Strict CSP UI Architecture',
+    summary:
+      'Signals-first Angular and React.js engineering with Material 3 tokens, WCAG AA contrast, zero-any TypeScript, SonarQube coverage gates, and Cypress + Lighthouse E2E.',
+    stack: ['Angular 22', 'TypeScript 6', 'Signals', 'React.js', 'Strict CSP', 'Cypress'],
+    projectId: 'angular-sonarqube-skill',
+    projectTitle: 'Reusable Angular SonarQube Test Kit',
+    noteId: 'zoneless-angular-strict-csp',
+    noteTitle: 'Zoneless Angular 22 with Strict CSP (script-src self)',
+  },
+  {
+    id: 'platform',
+    label: 'Platform & Cloud Ops',
+    title: 'Kubernetes Migration, Hardened Containers & CI/CD',
+    summary:
+      'Moving stateless web/API tiers onto Kubernetes and unprivileged Alpine Nginx containers via Azure DevOps YAML, GitLab CI, Trivy scanning, and runbook-first L3 ops.',
+    stack: ['Kubernetes', 'Docker', 'Azure DevOps', 'GitLab CI', 'SonarQube', 'Trivy'],
+    projectId: 'mrkn-portfolio-bmad',
+    projectTitle: 'Hardened Angular 22 Portfolio & BMAD Delivery',
+    noteId: 'unprivileged-nginx-spa-containers',
+    noteTitle: 'Hardening Static SPA Containers with Unprivileged Nginx',
+  },
+] as const;
+
+export const SITE_POSTURE: readonly PostureItem[] = [
+  { label: 'QUALITY GATES', value: 'Karma + Cypress + Lighthouse CI' },
+  { label: 'SUPPLY CHAIN', value: '0 npm CVEs · Trivy Scanned' },
+  { label: 'CONTENT SECURITY', value: "Strict script-src 'self' CSP" },
+  { label: 'CONTAINER RUNTIME', value: 'Non-root Read-Only Nginx' },
 ] as const;
 
 export const SITE_STATS: readonly StatItem[] = [
